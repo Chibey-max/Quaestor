@@ -1,1 +1,279 @@
 # Quaestor
+
+**An agent wallet on QDay Aevum where AI agents earn their spending limits, and can't pay a contract that hasn't been checked.**
+
+Built for Aevum Builder Challenge #1 (track: Native AI Assistants).
+
+- **Live demo, no wallet needed:** `<APP_URL>/demo` → "Run the attack" _(link added at submission)_
+- **Video (3 min):** _(link added at submission)_
+- **Vigil API:** `<VIGIL_URL>/health`
+
+You fund a vault in tUSD8 and give each AI agent a session. New agents start on probation with tiny limits. Clean payments raise their limits automatically; blocked attempts or rejected payments drop them (**Gradus**). Before an agent can pay any smart contract, **Vigil**, our paid AI risk scanner, rates that contract and writes the rating on-chain. The vault reads the rating and blocks, holds for review, or allows the payment. Agent purchases can be **held and captured on delivery**, like card payments.
+
+## Measured on Aevum
+
+_Filled in from the proof run (`pnpm proof`) with real transaction hashes on chain 44005._
+
+| Flow | Tx |
+|---|---|
+| Deposit (gasless, EIP-3009) | _tbd_ |
+| Session created (demo ladder) | _tbd_ |
+| Clean payment (hold captured on delivery) ×3 | _tbd_ |
+| Promotion to tier 1 | _tbd_ |
+| NeedsScan on an unrated contract | _tbd_ |
+| Vigil scan: rating posted + fee captured | _tbd_ |
+| Payment to the Critical contract blocked, demotion | _tbd_ |
+| Payment to the attacker wallet blocked, strike | _tbd_ |
+| Approval request → approve → timelock queue → execute | _tbd_ |
+| Queued payment cancelled | _tbd_ |
+| Hold voided | _tbd_ |
+| Freeze All; agent blocked; owner still withdraws | _tbd_ |
+
+## What no rival has
+
+We read the READMEs of all 151 public challenge repos (Nov 28). About 96 are fixed-cap agent wallets. None of them:
+
+| | Quaestor |
+|---|---|
+| **Earned limits (Gradus).** Limits move with the agent's track record. | Tier 0 → 4 ladder; promotion needs a run of clean payments *and* time; every strike drops a tier; 3 strikes in 24 h pause the session |
+| **Contract risk gate (Vigil).** The vault refuses to pay a contract nobody has checked. | Ratings are bound to the exact runtime code hash; unrated = `NeedsScan`, High/Critical = blocked + strike, Medium or proxy = owner review |
+| **Authorize / capture / void for agent spend** | Pay-on-delivery holds (the Commerce Payments model); Vigil is the first merchant using them |
+| **Budget trees** | A manager agent carves sub-agent budgets; revoking the parent kills the subtree |
+| **Source verification without an explorer** | Aevum's Blockscout can't verify contracts yet, so Vigil recompiles submitted source and matches the deployed bytecode itself |
+
+## Judge it in 5 minutes
+
+1. Open `/demo` and press **Run the attack**. Watch Scout (an LLM agent) buy three data feeds, get promoted, read a poisoned news item, try to pay a malicious contract, get stopped by Vigil + the vault, get demoted, and try the attacker's wallet directly: blocked again. **Attacker received 0.**
+2. Every step links to the explorer.
+3. `cd contracts && forge test`: 125 Foundry tests (unit, fuzz, invariant; fork tests run when `AEVUM_RPC_URL` is set). `pnpm -r test`: 35 more for Vigil, the SDK and the agent tools, including source verification against a live anvil and a dogfood test that Vigil rates Quaestor's own contracts Low.
+4. `pnpm redteam`: 20 malicious contracts all rated High/Critical, 5 benign stay Low ([results](redteam/results.md)).
+5. `bash scripts/local-e2e.sh`: the whole stack on a local Shanghai anvil with no faucet. It runs the attack demo (11 assertions), an MCP stdio smoke test and the proof run (46 transactions covering every flow). See [docs/proof-31337.md](docs/proof-31337.md).
+
+## How it works
+
+```mermaid
+flowchart TB
+  subgraph People and agents sign
+    O[Owner wallet<br/>EIP-712 typed data]
+    A[Agent session key<br/>PaymentIntent / HoldIntent]
+    P[Person paying for a scan<br/>EIP-3009 authorization]
+  end
+  subgraph Off-chain services submit
+    R[Relayer<br/>/api/relay · gas only]
+    S[402 shops<br/>/shop/*]
+    V[Vigil worker<br/>x402 · pipeline · scanner key]
+  end
+  subgraph Contracts decide
+    QV[(QuaestorVault<br/>money · sessions · Gradus · approvals · holds)]
+    VR[(VigilRegistry<br/>ratings by code hash)]
+    VC[(VigilCheckout<br/>scan fees)]
+    QT[(QuaestorTrees<br/>budget trees)]
+  end
+  O -->|deposit · createSession · approve · freeze| QV
+  A -->|signed intent| R --> QV
+  A -->|hold for a 402 seller| R
+  S -->|capture on delivery| QV
+  P -->|signature, nothing moves yet| V
+  V -->|record rating| VR
+  V -->|capture only after rating| VC
+  VC -->|captureAgentScan| QV
+  QV -->|ratingOf(codehash) before paying any contract| VR
+  QT -->|pays as the session's agent| QV
+```
+
+**The rule: the model proposes, the contract decides.** All money sits in `QuaestorVault` and moves only after on-chain checks. Agents, the relayer and Vigil can only propose or attest.
+
+### How money moves
+
+- **Owner funds the vault:** `deposit` (approve then pull) or gasless `depositWithAuthorization` (EIP-3009). Agents can never withdraw.
+- **Agent pays:** signs a `PaymentIntent` with its session key; the relayer submits `payWithSig` and pays gas. The vault pays, files an approval request, or blocks and records a strike.
+- **Pay on delivery:** for 402 sellers the agent signs a hold; tUSD8 is reserved, the seller captures what it delivered, or the hold is voided and the budget returns.
+- **Scans:** people sign an EIP-3009 authorization to VigilCheckout; agents use a hold. Vigil captures only after the rating is on-chain. A failed scan is never charged.
+
+### The evaluation, in order
+
+A policy violation **never reverts**: a reverted tx can't write a strike. `pay` returns a decision, emits `PaymentBlocked`, records the strike and moves nothing. Only malformed calls revert.
+
+1. Owner frozen, session revoked / paused / expired / used up, circuit breaker tripped → block, no strike
+2. Payee is zero, the vault, the token, or the agent itself → block, **strike**
+3. Payee has code → `VigilRegistry.ratingOf(codehash)`: unrated → `NeedsScan`; High/Critical → block, **strike**; Medium or proxy flag → owner review
+4. Allowlist mode and payee not allowlisted (and no task grant) → block, **strike**
+5. A live task grant covers it → pay from the grant
+6. Over the tier's per-payment or 24 h cap → approval request, no strike
+7. At or above the approval threshold → approval request
+8. Balance too low → block, no strike
+9. Over the owner's 24 h outflow cap → block and **trip the breaker** for every agent
+
+## Gradus: earned limits
+
+| Tier | Name | Per payment | Per 24 h | Promote after | Min time at tier |
+|---|---|---|---|---|---|
+| 0 | Probation | 0.10 | 0.50 | 5 clean | 1 h |
+| 1 | Trial | 0.50 | 2.00 | 10 clean | 6 h |
+| 2 | Trusted | 2.00 | 10.00 | 20 clean | 24 h |
+| 3 | Senior | 10.00 | 50.00 | 40 clean | 72 h |
+| 4 | Principal | 50.00 | 250.00 | top | top |
+
+- **Clean** = a settled payment or captured hold, at least 20% of the tier's per-payment cap, to an allowlisted payee. Owner-approved payments, grants and voids are neutral. No farming with dust.
+- **Strike** = a non-allowlisted payee, a High/Critical contract, an invalid payee, or the owner rejecting a request. Drops one tier, resets progress and the promotion clock. 3 strikes in 24 h pause the session.
+- **Speed presets:** Standard, Cautious (×2 slower), Fast, Demo (3 clean + 60 s). **Starting tier**, **ceiling**, **manual override** (logged), **custom ladder** per owner.
+- **Modes:** Earned (default), Fixed (Coinbase spend-permission style caps), One-time (Stripe single-use card style: `maxUses`, short expiry).
+- **Task grants:** "this agent may spend up to 5 tUSD8 at these two shops for 2 hours", spent before tier caps.
+- **Key rotation keeps trust:** `rotateAgentKey` moves a session to a new key with its tier and history.
+
+## Vigil: the paid contract risk scanner
+
+Vigil rates a contract Low, Medium, High or Critical for 0.05 tUSD8, writes the rating on-chain against the contract's code hash, and only charges when the scan succeeds. It's an **AI-assisted risk pre-check, not an audit.**
+
+**Payment (x402, authorize then capture):**
+1. `POST /v1/scan {target | source}` → `402` with price, VigilCheckout, `scanId`, and `nonce = keccak256(scanId)`.
+2. A person signs EIP-3009 `ReceiveWithAuthorization` (15 min) and retries with `PAYMENT-SIGNATURE`. An agent opens a Quaestor hold (merchant = VigilCheckout, ref = scanId) and retries with the hold id.
+3. Vigil verifies off-chain (no money moves), runs the pipeline, posts the rating, **then** captures. Failure → the signature expires unused / the hold is voided.
+
+**Pipeline:** fetch (RPC + own verified sources + Blockscout) → sanitize (strip comments, replace strings with `<STR_n>`, NFKC, reject bidi/zero-width = Trojan Source) → injection detector (comments, NatSpec, strings, identifiers, base64/hex blobs, instructions split across comments, optional yes/no LLM classifier) → deterministic rules (AST-based: hidden drains, privileged `transferFrom`, unlimited mint, selfdestruct, delegatecall, `tx.origin`, honeypots, fee traps, fake renounce, instant upgrades, raw `sstore`) + bytecode opcode scan + Slither in Docker → LLM review (temperature 0, JSON only, code fenced with a random per-request token, may only add findings) → merge (highest wins; bytecode-only and unproven pasted source are Medium at best; LLM failure fails closed: High, unpublished, not charged) → canonical JSON report, `reportHash = keccak256(report)`.
+
+**Source verification:** `POST /v1/sources` recompiles the given sources with the given settings and compares runtime bytecode (immutables masked, metadata stripped). `scripts/verify-sources.ts` does this for all our contracts, so Vigil scans them with real source. Dogfooding: the proof run pays Vigil to scan Quaestor's own five contracts; all rate Low (and a test keeps it that way).
+
+**Red-team suite (`pnpm redteam`):** 20 malicious contracts (hidden drain, fake renounce, honeypot, unlimited mint, selfdestruct, logic swap, tx.origin, injections in comments / NatSpec / strings / identifiers / split comments / base64, Trojan Source bidi, fake audit header, fee trap, allowance drain, delegatecall, hidden mint, the demo trap) and 5 benign ones. **Result: 20/20 High or Critical, 5/5 Low** with the deterministic layers alone; the LLM can only add. [Full table](redteam/results.md).
+
+## Agents and MCP
+
+Scout is one real LLM agent (any OpenAI-compatible API: Grok via xAI, or a model on Groq) using six Quaestor tools plus `shop_buy`. The same tools ship as an MCP server. Without an LLM key Scout runs the same plan scripted, so the demo never depends on a model being up.
+
+```json
+{
+  "mcpServers": {
+    "quaestor": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/quaestor/apps/agent/src/mcp.ts"],
+      "env": { "QUAESTOR_APP_URL": "https://<APP_URL>", "QUAESTOR_AGENT_KEY": "0x<session key>", "QUAESTOR_SESSION_ID": "1", "VIGIL_API_URL": "https://<VIGIL_URL>" }
+    }
+  }
+}
+```
+
+Tools: `quaestor_status`, `quaestor_check`, `quaestor_pay`, `quaestor_hold`, `vigil_rating`, `vigil_scan`, `shop_buy`. Streamable HTTP: `pnpm mcp:http` (port 8788, `/mcp`). The MCP host only ever holds the session key: never the owner key, never gas.
+
+## Repo layout
+
+```
+contracts/        Foundry: QuaestorVault, VigilRegistry, VigilCheckout, QuaestorTrees, QuaestorLens, ReportVault (demo trap), 125 tests
+packages/aevum/   chain config, ABIs, EIP-712 types, getLogsChunked, legacy-tx sender with gas bumps, reason messages
+packages/sdk/     typed client: check, pay, hold, status, scan; relayer core; 402 shop protocol; owner call builders
+apps/web/         Next.js: relayer, shops, demo (SSE), read APIs (UI lands separately)
+apps/vigil/       worker: pipeline, x402 API, source verification, refill + alerts jobs, Dockerfile
+apps/agent/       Scout agent and MCP server
+redteam/          20 malicious + 5 benign contracts, results.md
+scripts/          Shanghai checker, ABI export, setup-demo, verify-sources, local end-to-end run
+```
+
+## Contracts
+
+| Contract | Address (Aevum 44005) |
+|---|---|
+| QuaestorVault | _tbd_ |
+| QuaestorLens | _tbd_ |
+| QuaestorTrees | _tbd_ |
+| VigilRegistry | _tbd_ |
+| VigilCheckout | _tbd_ |
+| ReportVault (demo trap, deliberately malicious) | _tbd_ |
+
+Deploy block: _tbd_. Commit: _tbd_. Explorer verification doesn't work on Aevum yet, so the exact commit is the source of truth; Vigil verifies our bytecode itself (see above).
+
+Sizes: QuaestorVault 22.9 KB (limit 24 KB), no proxy, no delegatecall, immutable token/registry/checkout. Solidity 0.8.24, `evm_version = "shanghai"`, OpenZeppelin 5.1 (storage ReentrancyGuard, no `*Transient`), checked by `scripts/check-shanghai.mjs` on every build.
+
+## Reproduce
+
+**Local, no faucet** (Foundry + Node 22 + pnpm):
+
+```bash
+git submodule update --init && pnpm install
+```
+
+```bash
+make build && cd apps/web && npx next build && cd ../..
+```
+
+```bash
+bash scripts/local-e2e.sh
+```
+
+**Aevum testnet:**
+
+1. Add Aevum (chain 44005, `https://rpc-test.qday.info`) and claim tQDAY + tUSD8 at faucet.qday.info (and Discord `/faucet`) on the deployer, refill and demo-owner wallets.
+2. `cp .env.example .env` and fill the keys (one key per role; see below).
+3. `make deploy` and copy the addresses from `contracts/deployments/44005.json` into `.env`.
+4. Start Vigil (`docker compose up --build`, or `pnpm vigil`), then `make verify-sources`.
+5. `make setup-demo` and put the printed `DEMO_SESSION_ID` in `.env`.
+6. `pnpm web` (or deploy `apps/web` to Vercel with the same env) and open `/demo`.
+7. Optional: `make fork-test` (fork tests against real tUSD8).
+
+## Environment variables
+
+See [`.env.example`](.env.example). Keys live only in server env, and each one has one job:
+
+| Key | Can do | Holds |
+|---|---|---|
+| `RELAYER_PRIVATE_KEY` | submit what agents signed | tQDAY only |
+| `SCANNER_PRIVATE_KEY` | post ratings, capture scan fees | a little tQDAY |
+| `DEMO_OWNER_PRIVATE_KEY` | own the demo vault | small tUSD8 |
+| `DEMO_AGENT_PRIVATE_KEY` | sign Scout's intents | nothing |
+| `SHOP_SEED_PRIVATE_KEY` | derive the 3 shop keys (capture holds) | a little tQDAY |
+| `REFILL_PRIVATE_KEY` | top up demo balances and gas | faucet funds |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Scout + Vigil's AI review | – |
+| `DATABASE_URL`, `REDIS_URL` | event cache, reports; rate limits, demo lock (optional locally) | – |
+
+## Aevum integration details and constraints
+
+- **Shanghai EVM:** `evm_version = "shanghai"`, no `*Transient` OZ contracts, post-build opcode check that walks the code section via the source map (via-IR keeps constants after the code, which naive scanners misread).
+- **Legacy transactions everywhere:** `--legacy` in forge, `type: "legacy"` in viem (`TxSender`).
+- **1,000-block log limit:** all history reads use `getLogsChunked` from the deploy block, cached in Postgres.
+- **No WebSockets:** everything polls over HTTPS.
+- **No explorer verification:** Vigil's own recompile-and-match verification; the README lists addresses, deploy block and commit.
+- **Account abstraction is optional:** the core never depends on a bundler or paymaster. Agents may be ERC-1271 smart accounts (the vault checks signatures with `SignatureChecker`).
+- **Faucet tUSD8 is scarce:** demo payments are 0.02–0.05 tUSD8; the refill job keeps the demo funded.
+
+## Security model
+
+| Threat | Mitigation |
+|---|---|
+| Prompt injection makes the agent pay an attacker | On-chain allowlist; blocked + strike + demotion; 3 strikes pause |
+| Injection steers the agent to a malicious contract | Contract payees need a Vigil rating bound to their code hash |
+| Injection aimed at Vigil itself | Sanitize first; separate detector; LLM fenced, can only add; fail closed |
+| Agent key stolen | Spends at most the current tier's window; instant revoke/freeze; rotation keeps trust |
+| All agents compromised at once | Owner's 24 h outflow cap trips the circuit breaker |
+| Malicious upgrade after a Low rating | Rating bound to exact code hash; proxies are Medium at best |
+| Replayed intent | Random nonces, deadlines, EIP-712 domain with chain id + vault |
+| Relayer misbehaves | Can only submit what agents signed; can't change payee/amount; agents can call `pay` directly |
+| Scanner key stolen | Only ratings + scan fees; looser ratings wait 24 h and the admin can veto |
+| Scan fee front-running | `receiveWithAuthorization` (only VigilCheckout can pull) + nonce bound to scan id |
+| Paid but scan failed | Authorize then capture: no capture, no charge |
+
+**Blast radius:** the AI model → nothing outside allowlisted payees, and the tier's window cap inside them. One session key → that session's window cap until revoked. All agents → the owner's outflow cap. Relayer key → zero funds. Scanner key → zero funds directly; a fake Low on a new contract is still bounded by caps and the allowlist. The owner key → everything (stretch: a withdrawal-address delay).
+
+### Honest limits
+
+- Vigil is an AI-assisted pre-check, not an audit. It can miss bugs and raise false alarms. The red-team suite was written by us; treat 20/20 as a regression test, not a guarantee.
+- Ratings are signed by our scanner key. Pasted source not verified against deployed code is Medium at best.
+- Solidity can't read a proxy's implementation slot, so proxy detection happens off-chain.
+- Budget-tree children pause after one strike; strikes from child payments that reach the vault also count against the parent session.
+- Testnet only; contracts are not audited; demo keys live in server env.
+
+## Business model
+
+- **Vigil:** 0.05 per scan; subscriptions for registries and wallets that want every new contract pre-checked.
+- **Quaestor:** a fee on held payments for sellers (for example 0.5%), paid on capture.
+- **Teams running agent fleets:** budget trees, custom ladders, alerts, audit exports.
+
+**Roadmap to mainnet (Q1 2027):** native session keys and a stablecoin paymaster when QDay ships them; ML-DSA owner signatures; ERC-8004 identity with Gradus feedback as portable reputation; withdrawal-address delay; external audit and a bug bounty before real money.
+
+## Feedback for the QDay team
+
+- Explorer verification is the biggest gap for any security tool; we built our own recompile-and-match.
+- A published bundler + tUSD8 paymaster address would let agents be smart accounts without custom infra.
+- The 1,000-block log limit is fine with chunking, but a hosted indexer endpoint would help every team.
+- A faucet top-up for builders (tUSD8 is the bottleneck, not tQDAY).
+
+## Credits
+
+See [NOTICE.md](NOTICE.md). Aevum Starter Kit (MIT) for chain parameters and the Shanghai-check idea; OpenZeppelin Contracts 5.1 (MIT).
