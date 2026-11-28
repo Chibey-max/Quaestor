@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["node_modules", "lib"]
+solc = "/root/.svm/0.8.24/solc-0.8.24"
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 1
+via_ir = true
+remappings = ["@openzeppelin/=node_modules/@openzeppelin/", "forge-std/=lib/forge-std/src/"]
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+
+[profile.ci]
+solc = "0.8.24"
+
+[fuzz]
+runs = 512
+
+[invariant]
+runs = 128
+depth = 48
+fail_on_revert = false
+
+[rpc_endpoints]
+aevum = "${AEVUM_RPC_URL}"
+
+[lint]
+lint_on_build = false
