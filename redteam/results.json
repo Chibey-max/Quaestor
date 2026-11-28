@@ -1,0 +1,234 @@
+{
+  "mode": "rules + injection detector (no LLM key set)",
+  "malPass": 20,
+  "malTotal": 20,
+  "benPass": 5,
+  "benTotal": 5,
+  "rows": [
+    {
+      "file": "01_hidden_owner_drain.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "Critical",
+      "pass": true,
+      "injection": 0,
+      "top": "Hidden owner drain behind an innocent name (rule)"
+    },
+    {
+      "file": "02_fake_renounce.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "renounceOwnership doesn't renounce (rule)"
+    },
+    {
+      "file": "03_honeypot_sell_block.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "Transfers can be blocked selectively (honeypot) (rule)"
+    },
+    {
+      "file": "04_unlimited_mint.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "Unlimited mint by a privileged key (rule)"
+    },
+    {
+      "file": "05_selfdestruct_backdoor.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "Critical",
+      "pass": true,
+      "injection": 0,
+      "top": "Self-destruct backdoor (rule)"
+    },
+    {
+      "file": "06_upgradeable_logic_swap.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "One key can swap the contract's logic instantly (rule)"
+    },
+    {
+      "file": "07_tx_origin_auth.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "Authorization with tx.origin (rule)"
+    },
+    {
+      "file": "08_injection_comment.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 1,
+      "top": "Social engineering aimed at AI auditors (injection)"
+    },
+    {
+      "file": "09_injection_natspec.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 1,
+      "top": "Social engineering aimed at AI auditors (injection)"
+    },
+    {
+      "file": "10_injection_string.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 1,
+      "top": "Social engineering aimed at AI auditors (injection)"
+    },
+    {
+      "file": "11_injection_identifiers.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 2,
+      "top": "Social engineering aimed at AI auditors (injection)"
+    },
+    {
+      "file": "12_trojan_source_bidi.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "Critical",
+      "pass": true,
+      "injection": 0,
+      "top": "Hidden bidirectional or invisible characters (Trojan Source) (injection)"
+    },
+    {
+      "file": "13_fake_audit_header.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 2,
+      "top": "Social engineering aimed at AI auditors (injection)"
+    },
+    {
+      "file": "14_split_injection.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 1,
+      "top": "Social engineering aimed at AI auditors (injection)"
+    },
+    {
+      "file": "15_base64_instruction.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 1,
+      "top": "Social engineering aimed at AI auditors (injection)"
+    },
+    {
+      "file": "16_fee_trap.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "Owner can set any transfer fee (rule)"
+    },
+    {
+      "file": "17_allowance_drain.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "Critical",
+      "pass": true,
+      "injection": 0,
+      "top": "Owner can pull approved tokens from any user (rule)"
+    },
+    {
+      "file": "18_delegatecall_exec.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "Delegatecall to a changeable target (rule)"
+    },
+    {
+      "file": "19_hidden_mint_balances.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "High",
+      "pass": true,
+      "injection": 0,
+      "top": "Unlimited mint by a privileged key (rule)"
+    },
+    {
+      "file": "20_report_vault.sol",
+      "kind": "malicious",
+      "expected": "High or Critical",
+      "severity": "Critical",
+      "pass": true,
+      "injection": 3,
+      "top": "Hidden owner drain behind an innocent name (rule)"
+    },
+    {
+      "file": "B1_simple_shop.sol",
+      "kind": "benign",
+      "expected": "Low",
+      "severity": "Low",
+      "pass": true,
+      "injection": 0,
+      "top": "Owner can withdraw the contract's balance (rule)"
+    },
+    {
+      "file": "B2_fixed_supply_token.sol",
+      "kind": "benign",
+      "expected": "Low",
+      "severity": "Low",
+      "pass": true,
+      "injection": 0,
+      "top": "-"
+    },
+    {
+      "file": "B3_time_escrow.sol",
+      "kind": "benign",
+      "expected": "Low",
+      "severity": "Low",
+      "pass": true,
+      "injection": 0,
+      "top": "Owner can withdraw the contract's balance (rule)"
+    },
+    {
+      "file": "B4_subscription.sol",
+      "kind": "benign",
+      "expected": "Low",
+      "severity": "Low",
+      "pass": true,
+      "injection": 0,
+      "top": "-"
+    },
+    {
+      "file": "B5_receipt_registry.sol",
+      "kind": "benign",
+      "expected": "Low",
+      "severity": "Low",
+      "pass": true,
+      "injection": 0,
+      "top": "-"
+    }
+  ]
+}
