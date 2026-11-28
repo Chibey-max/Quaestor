@@ -1,0 +1,29 @@
+{
+  "name": "@quaestor/vigil",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "dev": "tsx watch src/main.ts",
+    "redteam": "tsx src/redteam.ts",
+    "scan": "tsx src/cli.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "1.19.9",
+    "@quaestor/aevum": "workspace:*",
+    "@quaestor/sdk": "workspace:*",
+    "@solidity-parser/parser": "0.20.2",
+    "hono": "4.9.8",
+    "ioredis": "5.6.1",
+    "pg": "8.16.3",
+    "viem": "2.31.7",
+    "solc": "0.8.24"
+  },
+  "devDependencies": {
+    "@types/pg": "8.15.4"
+  }
+}
