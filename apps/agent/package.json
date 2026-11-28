@@ -1,0 +1,24 @@
+{
+  "name": "@quaestor/agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "bin": { "quaestor-mcp": "./src/mcp.ts" },
+  "scripts": {
+    "scout": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp.ts",
+    "mcp:http": "tsx src/mcp.ts --http",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.17.5",
+    "@quaestor/aevum": "workspace:*",
+    "@quaestor/sdk": "workspace:*",
+    "viem": "2.31.7",
+    "zod": "3.25.76"
+  }
+}
