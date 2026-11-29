@@ -44,6 +44,10 @@ export function publicConfig() {
     VIGIL_REGISTRY_ADDRESS: d.vigilRegistry,
     VIGIL_CHECKOUT_ADDRESS: d.vigilCheckout,
     REPORT_VAULT_ADDRESS: d.reportVault ?? "",
-    VIGIL_API_URL: process.env.VIGIL_API_URL ?? "",
+    VIGIL_API_URL: process.env.NEXT_PUBLIC_VIGIL_API_URL ?? process.env.VIGIL_API_URL ?? "",
+    DEMO_OWNER_ADDRESS: process.env.DEMO_OWNER_PRIVATE_KEY ? privateKeyToAccount(process.env.DEMO_OWNER_PRIVATE_KEY as Hex).address : "",
+    DEMO_SESSION_ID: process.env.DEMO_SESSION_ID ?? "",
+    SHOPS: JSON.stringify([...server().shops.entries()].map(([slug, s]) => ({ slug, address: s.address }))),
+    RELAYER: server().relayer ? "1" : "",
   };
 }
