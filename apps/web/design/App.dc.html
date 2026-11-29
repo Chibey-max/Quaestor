@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quaestor app</title>
+<script src="./support.js"></script>
+<script src="/_blob/0381fda84794516224ed1ee5bdc0f1b1"></script>
+<link rel="stylesheet" href="/_blob/d4b53e4ece8b7fb2bc9a19c5cc25bdcf">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&amp;family=Geist:wght@300..600&amp;family=Geist+Mono:wght@400..600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.vmodal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,8,12,.45);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.vwin{width:min(1100px,100%);max-height:calc(100vh - 40px);overflow:auto;border-radius:26px;background:var(--card2);border:1px solid var(--line);box-shadow:var(--hl)}
+.vbody{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.vbot{position:relative;min-height:440px;border-right:1px solid var(--line);overflow:hidden;background-color:var(--bg)}
+.vcode{position:relative;background:#0C0C0E;color:#D9D9DE;font-family:var(--fm);font-size:12.5px;line-height:1.8;padding:14px 0;overflow:hidden}
+.vcode .cl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:0 14px 0 10px;white-space:pre;transition:background .5s}
+.beam{position:absolute;left:0;right:0;height:56px;background:linear-gradient(180deg,rgba(45,212,191,0),rgba(45,212,191,.14) 75%,rgba(45,212,191,.65));border-bottom:1px solid #2DD4BF;animation:q-beam 2.4s cubic-bezier(.55,0,.45,1) infinite;pointer-events:none;z-index:2}
+@keyframes q-beam{0%{top:-56px}100%{top:100%}}
+@media (max-width:860px){.vbody{grid-template-columns:minmax(0,1fr)}.vbot{min-height:300px;border-right:0;border-bottom:1px solid var(--line)}}
+.tt{display:table;width:100%;border-collapse:collapse;font-size:14px}
+.tt .thg{display:table-header-group}.tt .tbg{display:table-row-group}.tt .tr{display:table-row;transition:background .15s}
+.tt .tbg .tr:hover{background:var(--bg2)}
+.tt .th{display:table-cell;text-align:left;font-family:var(--fm);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lab);font-weight:500;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tt .td{display:table-cell;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tt .tbg .tr:last-child .td{border-bottom:0}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" class="q app {{ tc }}" style="background: var(--bg); min-height: 100vh" onPointerMove="{{ onGlow }}">
+<aside class="side" aria-label="Vault navigation">
+<a href="Main.dc.html" class="hide-m" style="display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px">
+<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11.5" style="fill: none; stroke: var(--accF); stroke-width: 3.4"></circle><circle cx="15" cy="15" r="7.8" style="fill: #05070B"></circle><rect x="11.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect><rect x="16.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect></svg>
+<span class="disp" style="font-size: 20px; font-weight: 600; letter-spacing: -.045em">Quaestor</span>
+</a>
+<div class="hide-m card" style="padding: 12px; margin: 0 0 14px; display: flex; align-items: center; gap: 12px; border-radius: 14px">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: var(--inv); color: var(--invInk); display: flex; align-items: center; justify-content: center" class="mono">{{ vaultInit }}</span>
+<div style="min-width: 0"><div style="font-size: 14px; font-weight: 500">{{ vaultName }}</div><div class="mono" style="font-size: 11px; color: var(--lab)">{{ ownerLine }}</div></div>
+</div>
+<div class="lab hide-m" style="font-size: 10px; padding: 8px 12px 6px">Vault</div>
+<sc-for list="{{ nav1 }}" as="n" hint-placeholder-count="5">
+<button class="it" type="button" onClick="{{ n.go }}" aria-current="{{ n.cur }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="{{ n.ic }}"></path></svg>{{ n.t }}<sc-if value="{{ n.hasCt }}" hint-placeholder-val="{{ false }}"><span class="ct">{{ n.ct }}</span></sc-if></button>
+</sc-for>
+<div class="lab hide-m" style="font-size: 10px; padding: 16px 12px 6px">Vigil</div>
+<sc-for list="{{ nav2 }}" as="n" hint-placeholder-count="2">
+<button class="it" type="button" onClick="{{ n.go }}" aria-current="{{ n.cur }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="{{ n.ic }}"></path></svg>{{ n.t }}</button>
+</sc-for>
+<div class="lab hide-m" style="font-size: 10px; padding: 16px 12px 6px">Controls</div>
+<sc-for list="{{ nav3 }}" as="n" hint-placeholder-count="4">
+<button class="it" type="button" onClick="{{ n.go }}" aria-current="{{ n.cur }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="{{ n.ic }}"></path></svg>{{ n.t }}</button>
+</sc-for>
+<a class="it" href="Docs.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 4h9a5 5 0 0 1 5 5v11H10a5 5 0 0 1-5-5zM9 9h6M9 13h6"></path></svg>Docs<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; margin-left: auto; opacity: .6"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<div class="hide-m" style="margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 10px">
+<div class="card" style="padding: 14px; border-radius: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lab" style="font-size: 10px">24 h outflow</span><span class="mono num" style="font-size: 11px">{{ outTxt }}</span></div>
+<div class="bar" style="margin-top: 10px"><i style="width: {{ outW }}%"></i></div>
+</div>
+<button class="btn btn-d" type="button" onClick="{{ toggleFreeze }}" style="width: 100%"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"></path></svg>{{ freezeLabel }}</button>
+</div>
+</aside>
+
+<div class="main">
+<header class="topb">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span class="lab" style="font-size: 10px">{{ crumb }}</span>
+<span style="font-size: 18px; font-weight: 500; letter-spacing: -.02em">{{ title }}</span>
+</div>
+<label class="hide-m" style="margin-left: auto; position: relative; display: flex; align-items: center; flex: 0 1 300px">
+<span style="position: absolute; left: 12px; color: var(--lab); display: flex"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.2-4.2"></path></svg></span>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+<input class="inp" type="search" placeholder="Agents, payees, tx…" style="height: 40px; padding-left: 36px; font-size: 13px; border-radius: 999px">
+<span class="kbd" style="position: absolute; right: 10px">⌘K</span>
+</label>
+<span class="chip {{ chainC }} hide-m"><i></i>{{ chainLabel }}</span>
+<button class="btn btn-g btn-s btn-i" type="button" aria-label="{{ bellLabel }}" onClick="{{ goApprovals }}" style="position: relative"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"></path></svg><sc-if value="{{ hasPending }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--amberF)"></span></sc-if></button>
+<button class="btn btn-g btn-s btn-i tgl" type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<button class="btn btn-p btn-s" type="button" onClick="{{ walletClick }}"><span class="dot {{ walletDot }}" style="width: 7px; height: 7px; box-shadow: none"></span>{{ walletLabel }}</button>
+</header>
+
+<sc-if value="{{ frozen }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 28px; background: var(--redSoft); color: var(--red); border-bottom: 1px solid var(--line)">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"></path></svg><span style="font-weight: 500">Every agent is frozen.</span><span style="color: var(--ink); opacity: .75">Agents can't pay. You can still withdraw.</span>
+<button class="btn btn-g btn-s" type="button" onClick="{{ toggleFreeze }}" style="margin-left: auto">Unfreeze</button>
+</div>
+</sc-if>
+<sc-if value="{{ breaker }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 28px; background: var(--amberSoft); color: var(--amber); border-bottom: 1px solid var(--line)"><span style="font-weight: 500">Circuit breaker tripped.</span><span style="color: var(--ink); opacity: .75">Your agents hit the 24 h outflow cap. Every agent is paused until you reset it.</span><button class="btn btn-g btn-s" type="button" onClick="{{ resetBreaker }}" style="margin-left: auto">Reset breaker</button></div>
+</sc-if>
+<sc-if value="{{ readOnly }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 28px; background: var(--accSoft); border-bottom: 1px solid var(--line)"><span class="dot live" style="flex: none"></span><span style="font-weight: 500">{{ roTitle }}</span><span class="mut" style="font-size: 14px">{{ roBody }}</span><button class="btn btn-p btn-s" type="button" onClick="{{ walletClick }}" style="margin-left: auto">Connect wallet</button></div>
+</sc-if>
+<sc-if value="{{ wrongChain }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 28px; background: var(--amberSoft); color: var(--amber); border-bottom: 1px solid var(--line)"><span style="font-weight: 500">Wrong network.</span><span style="color: var(--ink); opacity: .75">Switch your wallet to {{ chainName }} to sign. Your next action will ask to switch.</span></div>
+</sc-if>
+
+<sc-if value="{{ pg.overview }}" hint-placeholder-val="{{ true }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div>
+<div class="lab">Vault · QuaestorVault</div>
+<h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Overview</h1>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn btn-a" type="button" onClick="{{ openDeposit }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M12 5v14M5 12h14"></path></svg>Deposit</button>
+<button class="btn btn-g" type="button" onClick="{{ openWithdraw }}">Withdraw</button>
+</div>
+</div>
+
+<div class="g4">
+<button class="card stat lift" type="button" onClick="{{ goActivity }}" style="text-align: left; cursor: pointer; font: inherit; color: inherit">
+<div style="display: flex; justify-content: space-between; width: 100%"><span class="lab">Vault balance</span><span class="chip ok">tUSD8</span></div>
+<div class="v num">{{ balTxt }}</div>
+<svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true" style="width: 100%; height: 40px"><path d="{{ spark }}" style="fill: none; stroke: var(--accF); stroke-width: 2; vector-effect: non-scaling-stroke"></path><path d="{{ sparkFill }}" style="fill: var(--accSoft)"></path></svg>
+</button>
+<button class="card stat lift" type="button" onClick="{{ goSettings }}" style="text-align: left; cursor: pointer; font: inherit; color: inherit">
+<div style="display: flex; justify-content: space-between; width: 100%"><span class="lab">24 h outflow</span><span class="chip">{{ capTxt }}</span></div>
+<div class="v num">{{ outNow }}</div>
+<div class="bar"><i style="width: {{ outW }}%"></i></div>
+<span class="mono" style="font-size: 11.5px; color: var(--lab)">Over the cap trips the breaker for every agent</span>
+</button>
+<button class="card stat lift" type="button" onClick="{{ goAgents }}" style="text-align: left; cursor: pointer; font: inherit; color: inherit">
+<div style="display: flex; justify-content: space-between; width: 100%"><span class="lab">Agents</span><span class="chip {{ agChipC }}"><i></i>{{ agChip }}</span></div>
+<div class="v num">{{ agentN }}</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">{{ nEarned }} earned</span><span class="chip">{{ nFixed }} fixed</span><span class="chip">{{ nOnce }} one-time</span></div>
+</button>
+<button class="card stat lift" type="button" onClick="{{ goApprovals }}" style="text-align: left; cursor: pointer; font: inherit; color: inherit">
+<div style="display: flex; justify-content: space-between; width: 100%"><span class="lab">Needs you</span><span class="chip rev"><i></i>review</span></div>
+<div class="v num">{{ pendingN }}</div>
+<span class="mut" style="font-size: 13.5px">approval requests waiting · {{ queuedN }} queued</span>
+</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="card" style="flex: 999 1 560px; min-width: 0; overflow: hidden">
+<div class="card-h"><div><div style="font-weight: 500">Sessions</div><div class="mut" style="font-size: 13px; margin-top: 2px">Limits move with each agent's record</div></div><button class="btn btn-g btn-s" type="button" onClick="{{ goAgents }}">All agents</button></div>
+<div class="scroll-x">
+<div class="tt" role="table">
+<div class="thg" role="rowgroup"><div class="tr" role="row"><div class="th" role="columnheader">Agent</div><div class="th" role="columnheader">Mode</div><div class="th" role="columnheader">Tier</div><div class="th" role="columnheader">Today</div><div class="th" role="columnheader">Strikes</div><div class="th" role="columnheader">Status</div></div></div>
+<div class="tbg" role="rowgroup">
+<sc-for list="{{ agents }}" as="a" hint-placeholder-count="5">
+<div class="tr" role="row">
+<div class="td" role="cell"><button type="button" onClick="{{ a.open }}" style="display: flex; align-items: center; gap: 12px; background: transparent; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" style="flex: none"><circle cx="20" cy="20" r="16" style="fill: none; stroke: {{ a.col }}; stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><rect x="14.6" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ a.col }}"></rect><rect x="22" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ a.col }}"></rect></svg><div><div style="font-weight: 500">{{ a.name }}</div><div class="mono" style="font-size: 11px; color: var(--lab)">{{ a.addr }}</div></div></button></div>
+<div class="td" role="cell"><span class="chip">{{ a.mode }}</span></div>
+<div class="td" role="cell"><div style="display: flex; align-items: center; gap: 10px"><span class="pips {{ a.pc }}"><b class="{{ a.p0 }}"></b><b class="{{ a.p1 }}"></b><b class="{{ a.p2 }}"></b><b class="{{ a.p3 }}"></b><b class="{{ a.p4 }}"></b></span><span class="mono" style="font-size: 12px">{{ a.tier }}</span></div></div>
+<div class="td" role="cell" style="min-width: 150px"><div class="mono num" style="font-size: 12px; margin-bottom: 6px">{{ a.spent }} / {{ a.cap }}</div><div class="bar {{ a.bc }}"><i style="width: {{ a.w }}%"></i></div></div>
+<div class="td mono num" role="cell">{{ a.strikes }}</div>
+<div class="td" role="cell"><span class="chip {{ a.sc }}"><i></i>{{ a.status }}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{ agentsEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 26px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap"><span class="mut">No agent sessions yet. New agents start on probation.</span><button class="btn btn-a btn-s" type="button" onClick="{{ goNew }}">New session</button></div></sc-if>
+</div>
+
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="card" style="padding: 20px; display: flex; gap: 16px; align-items: center; background: var(--inv); color: var(--invInk); border-color: transparent">
+<svg width="52" height="52" viewBox="0 0 40 40" aria-hidden="true" class="float" style="flex: none"><circle cx="20" cy="20" r="16" style="fill: none; stroke: var(--accF); stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><rect x="14.6" y="16" width="3.4" height="7.4" rx="1.7" style="fill: var(--accF)"></rect><rect x="22" y="16" width="3.4" height="7.4" rx="1.7" style="fill: var(--accF)"></rect></svg>
+<div><div class="lab" style="font-size: 10px; color: inherit; opacity: .7">Quaestor</div><div style="font-size: 15px; line-height: 1.45; margin-top: 4px">{{ tipTxt }}</div></div>
+</div>
+<div class="card" style="overflow: hidden">
+<div class="card-h"><span style="font-weight: 500">Live activity</span><span class="chip ok"><span class="dot live" style="width: 6px; height: 6px"></span>polling</span></div>
+<sc-for list="{{ feed }}" as="f" hint-placeholder-count="6">
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 20px; border-top: 1px solid var(--line)">
+<span class="dot {{ f.d }}" style="margin-top: 6px; flex: none"></span>
+<div style="min-width: 0; flex: 1"><div style="font-size: 14px">{{ f.t }}</div><div class="mono" style="font-size: 11px; color: var(--lab); margin-top: 3px">{{ f.m }}</div></div>
+<span class="mono num" style="font-size: 12px; white-space: nowrap">{{ f.v }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ feedEmpty }}" hint-placeholder-val="{{ false }}"><div class="mut" style="padding: 16px 20px; border-top: 1px solid var(--line); font-size: 14px">Nothing yet. Agent payments, holds and Vigil ratings land here as they happen.</div></sc-if>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ depositOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{ dTitle }}" style="position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(6,10,20,.45); backdrop-filter: blur(6px)">
+<div class="card fade-up" style="width: min(100%, 480px); padding: 28px; background: var(--card2); box-shadow: var(--shadow)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lab">{{ dLab }}</span><button class="btn btn-g btn-s btn-i" type="button" onClick="{{ closeDeposit }}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<h2 class="h-m" style="font-size: 28px; margin-top: 14px">{{ dTitle }}</h2>
+<div class="fld" style="margin-top: 22px"><label for="dep-amt">Amount</label><div style="position: relative"><input id="dep-amt" class="inp" defaultValue="{{ dDefault }}" onChange="{{ depAmt }}" inputMode="decimal" style="height: 58px; font-size: 22px"><span class="mono" style="position: absolute; right: 14px; top: 19px; color: var(--lab)">tUSD8</span></div><span class="mono" style="font-size: 11.5px; color: var(--lab)">{{ dBalTxt }}</span></div>
+<sc-if value="{{ dIsDeposit }}" hint-placeholder-val="{{ true }}"><div class="seg" role="group" aria-label="Deposit method" style="margin-top: 18px; width: 100%"><button type="button" aria-pressed="{{ dm0 }}" onClick="{{ dmGas }}" style="flex: 1">Gasless · EIP-3009</button><button type="button" aria-pressed="{{ dm1 }}" onClick="{{ dmPull }}" style="flex: 1">Approve + pull</button></div></sc-if>
+<p class="mut" style="font-size: 13.5px; line-height: 1.55; margin: 16px 0 0">{{ dDesc }}</p>
+<button class="btn btn-p" type="button" onClick="{{ doDeposit }}" style="width: 100%; margin-top: 22px">{{ dBtn }}</button>
+</div>
+</div>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.agents }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div><div class="lab">Sessions</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Agents</h1></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<div class="seg" role="group" aria-label="Filter agents"><sc-for list="{{ agentFilters }}" as="fl" hint-placeholder-count="4"><button type="button" aria-pressed="{{ fl.on }}" onClick="{{ fl.pick }}">{{ fl.t }}</button></sc-for></div>
+<button class="btn btn-a" type="button" onClick="{{ goNew }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M12 5v14M5 12h14"></path></svg>New session</button>
+</div>
+</div>
+<div class="g3">
+<sc-for list="{{ agentsF }}" as="a" hint-placeholder-count="5">
+<button class="card lift" type="button" onClick="{{ a.open }}" style="padding: 22px; text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%"><svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true" style="flex: none"><circle cx="20" cy="20" r="16" style="fill: none; stroke: {{ a.col }}; stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><rect x="14.6" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ a.col }}"></rect><rect x="22" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ a.col }}"></rect></svg><span class="chip {{ a.sc }}"><i></i>{{ a.status }}</span></div>
+<div><div style="font-size: 22px; font-weight: 500; letter-spacing: -.02em">{{ a.name }}</div><div class="mono" style="font-size: 11.5px; color: var(--lab); margin-top: 4px">{{ a.mode }} · {{ a.addr }}</div></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%">
+<span style="height: 6px; border-radius: 3px; background: {{ a.l0 }}"></span><span style="height: 6px; border-radius: 3px; background: {{ a.l1 }}"></span><span style="height: 6px; border-radius: 3px; background: {{ a.l2 }}"></span><span style="height: 6px; border-radius: 3px; background: {{ a.l3 }}"></span><span style="height: 6px; border-radius: 3px; background: {{ a.l4 }}"></span>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; width: 100%">
+<div><div class="lab" style="font-size: 9.5px">Tier</div><div class="mono" style="font-size: 13px; margin-top: 4px">{{ a.tier }}</div></div>
+<div><div class="lab" style="font-size: 9.5px">Per pay</div><div class="mono num" style="font-size: 13px; margin-top: 4px">{{ a.pp }}</div></div>
+<div><div class="lab" style="font-size: 9.5px">Strikes</div><div class="mono num" style="font-size: 13px; margin-top: 4px">{{ a.strikes }}</div></div>
+</div>
+<div class="mut" style="font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; width: 100%">{{ a.last }}</div>
+</button>
+</sc-for>
+<button class="card" type="button" onClick="{{ goNew }}" style="padding: 22px; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-style: dashed; background: transparent; cursor: pointer; font: inherit; color: var(--mut)">
+<span style="width: 52px; height: 52px; border-radius: 50%; border: 1px dashed var(--line2); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="font-weight: 500; color: var(--ink)">New session</span><span style="font-size: 13px">Starts on probation</span>
+</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.agent }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<button class="btn btn-g btn-s" type="button" onClick="{{ goAgents }}" style="align-self: flex-start"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Agents</button>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div class="card" style="flex: 1 1 380px; min-width: 0; overflow: hidden; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 20px 22px; border-bottom: 1px solid var(--line)">
+<div><div class="lab" style="font-size: 10px">Session {{ ag.id }}</div><button type="button" onClick="{{ ag.rename }}" title="Rename" class="disp" style="display: block; font-size: 32px; font-weight: 600; letter-spacing: -.045em; margin-top: 4px; background: transparent; border: 0; padding: 0; cursor: text; text-align: left">{{ ag.name }}</button><div class="mono" style="font-size: 11.5px; color: var(--lab)">{{ ag.sub }}</div></div>
+<span class="chip {{ scoutChipC }}"><i></i>{{ scoutChip }}</span>
+</div>
+<div class="q-grid" style="position: relative; height: 400px; background-color: var(--bg)">
+<div style="position: absolute; inset: 0"><dc-import name="Bot" pose="{{ agentPose }}" theme="{{ theme }}" tier="{{ ag.tierNum }}" h="100%" hint-size="100%,400px"></dc-import></div>
+</div>
+<div style="padding: 14px 22px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<span class="lab" style="font-size: 10px">Preview reactions</span>
+<div class="seg" role="group" aria-label="Preview Scout's reactions"><button type="button" aria-pressed="{{ rx0 }}" onClick="{{ rxIdle }}">Idle</button><button type="button" aria-pressed="{{ rx1 }}" onClick="{{ rxPay }}">Pays</button><button type="button" aria-pressed="{{ rx2 }}" onClick="{{ rxBlock }}">Blocked</button></div>
+</div>
+</div>
+<div style="flex: 1.3 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap">
+<div><div class="lab">Gradus</div><div style="display: flex; align-items: baseline; gap: 12px; margin-top: 10px"><span class="disp" style="font-size: 44px; font-weight: 600; letter-spacing: -.05em">{{ ag.tierName }}</span><span class="mono" style="color: var(--lab)">{{ ag.tierOf }}</span></div></div>
+<span class="pips {{ ag.pc }}"><b class="{{ ag.p0 }}"></b><b class="{{ ag.p1 }}"></b><b class="{{ ag.p2 }}"></b><b class="{{ ag.p3 }}"></b><b class="{{ ag.p4 }}"></b></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-top: 22px">
+<div><div style="display: flex; justify-content: space-between"><span class="mut" style="font-size: 13.5px">Clean payments</span><span class="mono num" style="font-size: 12.5px">{{ ag.cleanTxt }}</span></div><div class="bar" style="margin-top: 8px"><i style="width: {{ ag.cleanW }}%"></i></div></div>
+<div><div style="display: flex; justify-content: space-between"><span class="mut" style="font-size: 13.5px">Time at tier</span><span class="mono num" style="font-size: 12.5px">{{ ag.ageTxt }}</span></div><div class="bar" style="margin-top: 8px"><i style="width: {{ ag.ageW }}%"></i></div></div>
+</div>
+<p class="mut" style="font-size: 13.5px; line-height: 1.55; margin: 18px 0 0">{{ ag.cleanNote }} Owner-approved payments, grants and voids don't count.</p>
+</div>
+<div class="g2" style="gap: 20px">
+<div class="card stat"><span class="lab">Per payment</span><div class="v num" style="font-size: 30px">{{ ag.perTx }}</div><span class="mono" style="font-size: 11.5px; color: var(--lab)">{{ ag.nextTxt }}</span></div>
+<div class="card stat"><span class="lab">Used · 24 h</span><div class="v num" style="font-size: 30px">{{ ag.spent }}<span class="mono" style="font-size: 14px; color: var(--lab)"> / {{ ag.cap }}</span></div><div class="bar {{ ag.useC }}"><i style="width: {{ ag.useW }}%"></i></div></div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="btn btn-g btn-s" type="button" onClick="{{ ag.resume }}" disabled="{{ ag.noResume }}">{{ ag.resumeLabel }}</button>
+<button class="btn btn-g btn-s" type="button" onClick="{{ ag.rotate }}" disabled="{{ ag.locked }}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M15 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM10.5 13.5L3.5 20.5M6 18l2 2"></path></svg>Rotate key</button>
+<button class="btn btn-g btn-s" type="button" onClick="{{ ag.override }}" disabled="{{ ag.noOverride }}">Manual override</button>
+<button class="btn btn-d btn-s" type="button" onClick="{{ ag.revoke }}" disabled="{{ ag.locked }}" style="margin-left: auto">{{ ag.revokeLabel }}</button>
+</div>
+</div>
+</div>
+
+<div class="seg" role="tablist" aria-label="Agent records" style="align-self: flex-start">
+<button type="button" role="tab" aria-pressed="{{ at0 }}" aria-selected="{{ at0 }}" onClick="{{ atPay }}">Payments</button>
+<button type="button" role="tab" aria-pressed="{{ at1 }}" aria-selected="{{ at1 }}" onClick="{{ atGrant }}">Task grants</button>
+<button type="button" role="tab" aria-pressed="{{ at2 }}" aria-selected="{{ at2 }}" onClick="{{ atStrike }}">Strikes</button>
+</div>
+<sc-if value="{{ atPayOn }}" hint-placeholder-val="{{ true }}">
+<div class="card" style="overflow: hidden"><div class="scroll-x"><div class="tt" role="table">
+<div class="thg" role="rowgroup"><div class="tr" role="row"><div class="th" role="columnheader">When</div><div class="th" role="columnheader">Payee</div><div class="th" role="columnheader">Amount</div><div class="th" role="columnheader">Decision</div><div class="th" role="columnheader">Gradus</div><div class="th" role="columnheader">Tx</div></div></div>
+<div class="tbg" role="rowgroup">
+<sc-for list="{{ pays }}" as="r" hint-placeholder-count="6">
+<div class="tr" role="row"><div class="td mono" role="cell" style="font-size: 12px; color: var(--lab)">{{ r.w }}</div><div class="td" role="cell"><div style="font-weight: 500">{{ r.p }}</div><div class="mono" style="font-size: 11px; color: var(--lab)">{{ r.k }}</div></div><div class="td mono num" role="cell">{{ r.a }}</div><div class="td" role="cell"><span class="chip {{ r.c }}"><i></i>{{ r.d }}</span></div><div class="td mono" role="cell" style="font-size: 12px">{{ r.g }}</div><div class="td" role="cell"><a href="{{ r.url }}" target="_blank" rel="noreferrer" class="mono" style="font-size: 12px; color: var(--acc)">view ↗</a></div></div>
+</sc-for>
+</div></div></div>
+<sc-if value="{{ paysEmpty }}" hint-placeholder-val="{{ false }}"><div class="mut" style="padding: 22px; font-size: 14px">No payments yet from this session.</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ atGrantOn }}" hint-placeholder-val="{{ false }}">
+<div class="g2">
+<div class="card" style="padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="chip {{ ag.grantC }}"><i></i>{{ ag.grantChip }}</span><span class="mono" style="font-size: 12px; color: var(--lab)">{{ ag.grantLeft }}</span></div>
+<div style="font-size: 20px; font-weight: 500; margin-top: 16px; line-height: 1.35">{{ ag.grantTxt }}</div>
+<div class="bar" style="margin-top: 18px"><i style="width: {{ ag.grantW }}%"></i></div>
+<div style="display: flex; justify-content: space-between; margin-top: 8px"><span class="mono" style="font-size: 12px">{{ ag.grantRem }}</span><span class="mono" style="font-size: 12px; color: var(--lab)">spent before tier caps</span></div>
+</div>
+<button class="card" type="button" onClick="{{ ag.grant }}" disabled="{{ ag.locked }}" style="padding: 22px; border-style: dashed; background: transparent; cursor: pointer; font: inherit; color: var(--mut); display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 160px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M12 5v14M5 12h14"></path></svg>Add a task grant</button>
+</div>
+</sc-if>
+<sc-if value="{{ atStrikeOn }}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding: 8px 22px">
+<sc-for list="{{ strikesList }}" as="s" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line)"><span class="mono" style="font-size: 12px; color: var(--lab)">{{ s.w }}</span><span>{{ s.t }}</span><span class="chip blk"><i></i>{{ s.c }}</span></div>
+</sc-for>
+<sc-if value="{{ strikesEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 16px 0; border-bottom: 1px solid var(--line)">No strikes. A clean record.</div></sc-if>
+<p class="mut" style="font-size: 13.5px; margin: 16px 0">Each strike drops one tier and resets progress. Three in 24 hours pause the session.</p>
+</div>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.newsession }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div><div class="lab">Sessions · new</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Give an agent a session</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="chip inv">01</span><span style="font-weight: 500; font-size: 17px">Agent</span></div>
+<div class="g2" style="gap: 16px">
+<div class="fld"><label for="ns-name">Name</label><input id="ns-name" class="inp" defaultValue="Scout" onChange="{{ ns.name }}" style="font-family: var(--fb); font-size: 15px"></div>
+<div class="fld"><label for="ns-key">Session key (address or ERC-1271 account)</label><input id="ns-key" class="inp" placeholder="0x… (a fresh key, never your owner key)" onChange="{{ ns.agent }}" autoComplete="off" spellcheck="false"></div>
+</div>
+</section>
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="chip inv">02</span><span style="font-weight: 500; font-size: 17px">Limits</span></div>
+<div class="fld"><span style="font-size: 13px; font-weight: 500">Mode</span>
+<div class="g3" style="gap: 10px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="text-align: left; padding: 16px; border-radius: 14px; border: 1px solid {{ m.bd }}; background: {{ m.bg }}; cursor: pointer; font: inherit; color: inherit; box-shadow: {{ m.sh }}; transition: all .25s">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 500">{{ m.t }}</span><span style="width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid {{ m.rb }}; background: {{ m.rf }}; box-shadow: inset 0 0 0 3px var(--card2)"></span></div>
+<div class="mut" style="font-size: 13px; line-height: 1.45; margin-top: 8px">{{ m.d }}</div>
+</button>
+</sc-for>
+</div></div>
+<sc-if value="{{ isEarned }}" hint-placeholder-val="{{ true }}">
+<div class="fld"><span style="font-size: 13px; font-weight: 500">Speed</span>
+<div class="seg" role="group" aria-label="Promotion speed">
+<sc-for list="{{ speeds }}" as="s" hint-placeholder-count="4"><button type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.t }}</button></sc-for>
+</div></div>
+<div class="g2" style="gap: 16px">
+<div class="fld"><label for="ns-start">Starting tier</label><select id="ns-start" class="inp" onChange="{{ ns.start }}" style="font-family: var(--fb)"><option value="0">T0 · Probation</option><option value="1">T1 · Trial</option><option value="2">T2 · Trusted</option></select></div>
+<div class="fld"><label for="ns-ceil">Ceiling</label><select id="ns-ceil" class="inp" onChange="{{ ns.ceil }}" style="font-family: var(--fb)"><option value="2">T2 · Trusted</option><option value="3">T3 · Senior</option><option value="4">T4 · Principal</option></select></div>
+</div>
+</sc-if>
+<sc-if value="{{ isFixed }}" hint-placeholder-val="{{ false }}">
+<div class="g2" style="gap: 16px">
+<div class="fld"><label for="ns-pp">Per payment cap</label><input id="ns-pp" class="inp" defaultValue="0.50" onChange="{{ ns.perTx }}" inputMode="decimal"></div>
+<div class="fld"><label for="ns-pd">Per 24 h cap</label><input id="ns-pd" class="inp" defaultValue="2.00" onChange="{{ ns.perDay }}" inputMode="decimal"></div>
+</div>
+</sc-if>
+<sc-if value="{{ isOnce }}" hint-placeholder-val="{{ false }}">
+<div class="g2" style="gap: 16px">
+<div class="fld"><label for="ns-max">Max uses</label><input id="ns-max" class="inp" defaultValue="1" onChange="{{ ns.maxUses }}" inputMode="numeric"></div>
+<div class="fld"><label for="ns-exp">Expires in</label><input id="ns-exp" class="inp" defaultValue="30 min" onChange="{{ ns.exp }}"></div>
+</div>
+</sc-if>
+</section>
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px"><span class="chip inv">03</span><span style="font-weight: 500; font-size: 17px">Payees</span><span class="mut" style="font-size: 13px; margin-left: auto">Allowlist mode on</span></div>
+<sc-for list="{{ payeesPick }}" as="p" hint-placeholder-count="4">
+<label style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer">
+<input type="checkbox" checked="{{ p.on }}" onChange="{{ p.toggle }}" style="width: 18px; height: 18px; accent-color: var(--accF)">
+<span style="flex: 1; min-width: 0"><span style="font-weight: 500">{{ p.n }}</span><span class="mono" style="font-size: 11px; color: var(--lab); margin-left: 10px">{{ p.a }}</span></span>
+<span class="chip {{ p.c }}"><i></i>{{ p.r }}</span>
+</label>
+</sc-for>
+<div style="display: flex; gap: 10px; align-items: flex-end"><div class="fld" style="flex: 1"><label for="ns-add">Add a payee address</label><input id="ns-add" class="inp" placeholder="0x…" onChange="{{ ns.addTxt }}"></div><button class="btn btn-g" type="button" onClick="{{ ns.addPayee }}">Add</button></div>
+</section>
+</div>
+<aside class="card" style="flex: 1 1 320px; min-width: 0; padding: 24px; position: sticky; top: 90px; background: var(--inv); color: var(--invInk); border-color: transparent">
+<div class="lab" style="color: inherit; opacity: .7">Day one, {{ nsName }} can</div>
+<div style="font-size: 26px; font-weight: 400; letter-spacing: -.02em; line-height: 1.25; margin-top: 14px">{{ dayOne }}</div>
+<div style="height: 1px; background: currentColor; opacity: .15; margin: 22px 0"></div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span style="opacity: .7">Promotion</span><span class="mono">{{ promoTxt }}</span></div>
+<div style="display: flex; justify-content: space-between"><span style="opacity: .7">Strikes to pause</span><span class="mono">3 in 24 h</span></div>
+<div style="display: flex; justify-content: space-between"><span style="opacity: .7">Contracts</span><span class="mono">Vigil gate</span></div>
+<div style="display: flex; justify-content: space-between"><span style="opacity: .7">Withdraw</span><span class="mono">never</span></div>
+</div>
+<button class="btn btn-a" type="button" onClick="{{ createSession }}" style="width: 100%; margin-top: 26px">Sign and create session</button>
+<p style="font-size: 12px; opacity: .6; margin: 12px 0 0; line-height: 1.5">You sign EIP-712 typed data. The agent only ever gets its session key.</p>
+</aside>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.approvals }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div><div class="lab">Owner review</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Approvals</h1></div>
+<span class="mono" style="font-size: 12.5px; color: var(--lab)">{{ thrTxt }}</span>
+</div>
+<div class="lab" style="margin-top: 6px">Pending · {{ pendingN }}</div>
+<div class="g2">
+<sc-for list="{{ reqs }}" as="r" hint-placeholder-count="2">
+<article class="card lift" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; opacity: {{ r.o }}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><div style="display: flex; align-items: center; gap: 10px"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" style="flex: none"><circle cx="20" cy="20" r="16" style="fill: none; stroke: {{ r.col }}; stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><rect x="14.6" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ r.col }}"></rect><rect x="22" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ r.col }}"></rect></svg><span style="font-weight: 500">{{ r.agent }}</span></div><span class="chip {{ r.c }}"><i></i>{{ r.why }}</span></div>
+<div class="disp num" style="font-size: 40px; font-weight: 600; letter-spacing: -.05em">{{ r.amt }} <span class="mono" style="font-size: 14px; color: var(--lab)">tUSD8</span></div>
+<div style="display: grid; grid-template-columns: 90px 1fr; gap: 8px 14px; font-size: 14px">
+<span class="mut">To</span><span><span style="font-weight: 500">{{ r.to }}</span> <span class="mono" style="font-size: 11.5px; color: var(--lab)">{{ r.addr }}</span></span>
+<span class="mut">Reason</span><span>{{ r.reason }}</span>
+<span class="mut">Memo</span><span class="mono" style="font-size: 12.5px">{{ r.memo }}</span>
+</div>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px"><button class="btn btn-p btn-s" type="button" onClick="{{ r.approve }}">Approve, queue it</button><button class="btn btn-d btn-s" type="button" onClick="{{ r.reject }}">Reject · strike</button></div>
+</sc-if>
+<sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="chip {{ r.doneC }}"><i></i>{{ r.doneT }}</span></sc-if>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{ reqsEmpty }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 22px; color: var(--mut)">Nothing waiting. Requests land here when an agent asks for more than its tier allows or pays a contract Vigil rated Medium.</div></sc-if>
+<div class="lab" style="margin-top: 10px">Timelock queue</div>
+<sc-for list="{{ queued }}" as="q" hint-placeholder-count="1">
+<div class="card" style="padding: 22px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: conic-gradient(var(--accF) 0 {{ q.pct }}%, var(--line) {{ q.pct }}% 100%); display: flex; align-items: center; justify-content: center"><span style="width: 50px; height: 50px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 12px" class="mono">{{ q.left }}</span></div>
+<div style="flex: 1; min-width: 200px"><div style="font-weight: 500">{{ q.title }}</div><div class="mut" style="font-size: 13.5px; margin-top: 4px">{{ q.sub }}</div></div>
+<div style="display: flex; gap: 10px"><button class="btn btn-g btn-s" type="button" onClick="{{ q.cancel }}">Cancel</button><button class="btn btn-p btn-s" type="button" onClick="{{ q.execute }}" disabled="{{ q.notYet }}">Execute</button></div>
+</div>
+</sc-for>
+<sc-if value="{{ queuedEmpty }}" hint-placeholder-val="{{ false }}"><div class="mut" style="font-size: 14px">No payments waiting out a timelock.</div></sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.holds }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div><div class="lab">Authorize · capture · void</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Holds</h1></div>
+<div style="display: flex; gap: 22px"><div><div class="lab" style="font-size: 10px">Reserved now</div><div class="mono num" style="font-size: 20px; margin-top: 4px">{{ heldTxt }}</div></div><div><div class="lab" style="font-size: 10px">Captured · 24 h</div><div class="mono num" style="font-size: 20px; margin-top: 4px">{{ capturedTxt }}</div></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="card" style="flex: 999 1 560px; min-width: 0; overflow: hidden"><div class="scroll-x"><div class="tt" role="table">
+<div class="thg" role="rowgroup"><div class="tr" role="row"><div class="th" role="columnheader">Hold</div><div class="th" role="columnheader">Merchant</div><div class="th" role="columnheader">Agent</div><div class="th" role="columnheader">Reserved</div><div class="th" role="columnheader">Captured</div><div class="th" role="columnheader">State</div></div></div>
+<div class="tbg" role="rowgroup">
+<sc-for list="{{ holds }}" as="h" hint-placeholder-count="6">
+<div class="tr" role="row" style="background: {{ h.sel }}"><div class="td" role="cell"><button type="button" class="mono" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}" style="font-size: 12px; background: transparent; border: 0; padding: 6px 0; color: var(--acc); cursor: pointer; text-decoration: underline; text-underline-offset: 3px">{{ h.id }}</button></div><div class="td" role="cell"><div style="font-weight: 500">{{ h.m }}</div><div class="mono" style="font-size: 11px; color: var(--lab)">ref {{ h.ref }}</div></div><div class="td" role="cell">{{ h.a }}</div><div class="td mono num" role="cell">{{ h.r }}</div><div class="td mono num" role="cell">{{ h.c }}</div><div class="td" role="cell"><span class="chip {{ h.sc }}"><i></i>{{ h.s }}</span></div></div>
+</sc-for>
+</div></div></div>
+<sc-if value="{{ holdsEmpty }}" hint-placeholder-val="{{ false }}"><div class="mut" style="padding: 22px; font-size: 14px">No holds yet. Agents open holds to pay 402 sellers on delivery.</div></sc-if>
+</div>
+<div class="card" style="flex: 1 1 320px; min-width: 0; padding: 24px">
+<div style="display: flex; justify-content: space-between"><span class="lab">{{ hSel.id }}</span><span class="chip {{ hSel.sc }}"><i></i>{{ hSel.s }}</span></div>
+<div style="font-size: 22px; font-weight: 500; margin-top: 14px">{{ hSel.m }}</div>
+<div class="mono" style="font-size: 12px; color: var(--lab); margin-top: 4px">by {{ hSel.a }} · {{ hSel.exp }}</div>
+<ol style="list-style: none; padding: 0; margin: 22px 0 0; position: relative">
+<li style="display: flex; gap: 14px; padding-bottom: 18px"><span class="dot" style="margin-top: 5px"></span><div><div style="font-weight: 500">Authorized</div><div class="mono" style="font-size: 12px; color: var(--lab)">{{ hSel.r }} reserved · HoldIntent signed</div></div></li>
+<li style="display: flex; gap: 14px; padding-bottom: 18px"><span class="dot {{ hSel.d2 }}" style="margin-top: 5px"></span><div><div style="font-weight: 500">{{ hSel.t2 }}</div><div class="mono" style="font-size: 12px; color: var(--lab)">{{ hSel.m2 }}</div></div></li>
+<li style="display: flex; gap: 14px"><span class="dot {{ hSel.d3 }}" style="margin-top: 5px"></span><div><div style="font-weight: 500">{{ hSel.t3 }}</div><div class="mono" style="font-size: 12px; color: var(--lab)">{{ hSel.m3 }}</div></div></li>
+</ol>
+<div style="display: flex; gap: 10px; margin-top: 22px"><button class="btn btn-g btn-s" type="button" onClick="{{ hSel.void }}" disabled="{{ hSel.noVoid }}" style="flex: 1">Void hold</button><a class="btn btn-g btn-s" href="{{ hSel.url }}" target="_blank" rel="noreferrer">Explorer ↗</a></div>
+<p class="mut" style="font-size: 12.5px; line-height: 1.5; margin: 14px 0 0">Only the merchant captures. Voids are neutral for Gradus and return the budget.</p>
+</div>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.activity }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div><div class="lab">Events · cached from the deploy block</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Activity</h1></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><sc-for list="{{ evFilters }}" as="ef" hint-placeholder-count="5"><button type="button" class="chip {{ ef.c }}" aria-pressed="{{ ef.on }}" onClick="{{ ef.pick }}" style="cursor: pointer; height: 30px">{{ ef.t }}</button></sc-for><button class="btn btn-g btn-s" type="button" onClick="{{ exportCsv }}">Export CSV</button></div>
+</div>
+<div class="card" style="overflow: hidden"><div class="scroll-x"><div class="tt" role="table">
+<div class="thg" role="rowgroup"><div class="tr" role="row"><div class="th" role="columnheader">Block</div><div class="th" role="columnheader">Event</div><div class="th" role="columnheader">Agent</div><div class="th" role="columnheader">Detail</div><div class="th" role="columnheader">Amount</div><div class="th" role="columnheader">Tx</div></div></div>
+<div class="tbg" role="rowgroup">
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="10">
+<div class="tr" role="row"><div class="td mono num" role="cell" style="font-size: 12px; color: var(--lab)">{{ e.b }}</div><div class="td" role="cell"><span class="chip {{ e.c }}"><i></i>{{ e.e }}</span></div><div class="td" role="cell">{{ e.a }}</div><div class="td mut" role="cell" style="font-size: 13.5px">{{ e.d }}</div><div class="td mono num" role="cell">{{ e.v }}</div><div class="td" role="cell"><a href="{{ e.url }}" target="_blank" rel="noreferrer" class="mono" style="font-size: 12px; color: var(--acc)">view ↗</a></div></div>
+</sc-for>
+</div></div></div>
+<sc-if value="{{ eventsEmpty }}" hint-placeholder-val="{{ false }}"><div class="mut" style="padding: 22px; font-size: 14px">No events match.</div></sc-if>
+</div>
+<p class="mono" style="font-size: 11.5px; color: var(--lab); margin: 0">Reads are chunked in 1,000-block windows and polled over HTTPS. Aevum has no WebSockets.</p>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.vigil }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div><div class="lab">Vigil · paid contract risk scanner</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Scan a contract</h1></div>
+<span class="chip"><i style="color: var(--accF)"></i>0.05 tUSD8 · charged only on success</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<section class="card" style="flex: 1 1 420px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+<div class="seg" role="tablist" aria-label="Scan input" style="align-self: flex-start"><button type="button" role="tab" aria-pressed="{{ vtA }}" aria-selected="{{ vtA }}" onClick="{{ vtAddr }}">Deployed address</button><button type="button" role="tab" aria-pressed="{{ vtS }}" aria-selected="{{ vtS }}" onClick="{{ vtSrc }}">Paste source</button></div>
+<sc-if value="{{ isAddr }}" hint-placeholder-val="{{ true }}">
+<div class="fld"><label for="vg-t">Contract on {{ chainName }} {{ chainIdTxt }}</label><input id="vg-t" class="inp" defaultValue="{{ vgDefault }}" onChange="{{ vgTarget }}" placeholder="0x…" spellcheck="false" style="height: 54px; font-size: 15px"><span class="mono" style="font-size: 11.5px; color: var(--lab)">Vigil fetches runtime bytecode, its own verified sources and Blockscout.</span></div>
+</sc-if>
+<sc-if value="{{ isSrc }}" hint-placeholder-val="{{ false }}">
+<div class="fld"><label for="vg-s">Solidity source</label><textarea id="vg-s" class="inp" rows="9" spellcheck="false" defaultValue="{{ srcText }}" onChange="{{ vgSource }}" style="font-size: 12.5px; white-space: pre"></textarea></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div class="fld"><label for="vg-c">Deployed at (optional)</label><input id="vg-c" class="inp" placeholder="0x… to bind and match" onChange="{{ vgBound }}" spellcheck="false"></div>
+<div class="fld"><label for="vg-o">Optimizer runs · solc 0.8.24</label><input id="vg-o" class="inp" defaultValue="200" onChange="{{ vgRuns }}" inputMode="numeric"></div>
+</div>
+<label style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer">
+<button class="tog" type="button" role="switch" aria-checked="{{ vMatchS }}" aria-label="Match against deployed bytecode" onClick="{{ flipMatch }}" style="margin-top: 2px"></button>
+<span><span style="display: block; font-weight: 500; font-size: 14px">Match against deployed bytecode</span><span class="mut" style="display: block; font-size: 12.5px; margin-top: 2px; line-height: 1.45">Vigil recompiles and compares runtime bytecode. Unproven pasted source is Medium at best.</span></span>
+</label>
+</sc-if>
+<div class="fld"><span style="font-size: 13px; font-weight: 500">Pay with</span>
+<div class="g2" style="gap: 10px">
+<button type="button" class="glow" aria-pressed="{{ payMe }}" onClick="{{ paySig }}" style="text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid {{ payMeBd }}; background: {{ payMeBg }}; cursor: pointer; font: inherit; color: inherit; transition: border-color .3s, background .3s"><div style="font-weight: 500">Your signature</div><div class="mut" style="font-size: 12.5px; margin-top: 4px">EIP-3009 · nothing moves yet</div></button>
+<button type="button" class="glow" aria-pressed="{{ payAg }}" onClick="{{ payHold }}" style="text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid {{ payAgBd }}; background: {{ payAgBg }}; cursor: pointer; font: inherit; color: inherit; transition: border-color .3s, background .3s"><div style="font-weight: 500">Agent hold</div><div class="mut" style="font-size: 12.5px; margin-top: 4px">Agents pay via MCP or the SDK</div></button>
+</div></div>
+<button class="btn btn-p" type="button" onClick="{{ runScan }}" style="width: 100%; min-height: 52px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"></path></svg>Sign and scan · 0.05 tUSD8</button>
+<p class="mut" style="font-size: 12.5px; line-height: 1.55; margin: 0">An AI-assisted risk pre-check, not an audit. If the scan fails, the signature expires unused or the hold is voided.</p>
+</section>
+<section class="card" style="flex: 1.2 1 460px; min-width: 0; padding: 26px; position: relative; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lab">Pipeline</span><span class="chip {{ scanChipC }}"><i></i>{{ scanChip }}</span></div>
+<ol style="list-style: none; margin: 18px 0 0; padding: 0">
+<sc-for list="{{ pipe }}" as="s" hint-placeholder-count="7">
+<li style="display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px dashed var(--line)">
+<span style="width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: {{ s.bg }}; border: 1px solid {{ s.bd }}; transition: all .3s"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: var(--accInk); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; opacity: {{ s.ck }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div><div style="font-size: 14.5px; color: {{ s.fg }}">{{ s.t }}</div><div class="mono" style="font-size: 11.5px; color: var(--lab); margin-top: 2px">{{ s.d }}</div></div>
+<span class="mono" style="font-size: 11.5px; color: {{ s.rc }}">{{ s.r }}</span>
+</li>
+</sc-for>
+</ol>
+<sc-if value="{{ scanDone }}" hint-placeholder-val="{{ false }}">
+<div class="fade-up" style="margin-top: 18px; padding: 18px; border-radius: 14px; background: {{ resBg }}; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap">
+<div><div class="lab" style="font-size: 10px; color: {{ resC }}">{{ resLab }}</div><div style="font-size: 30px; font-weight: 500; letter-spacing: -.02em; color: {{ resC }}; margin-top: 4px">{{ resT }}</div></div>
+<button class="btn btn-p btn-s" type="button" onClick="{{ goReport }}">Open report</button>
+</div>
+</sc-if>
+</section>
+</div>
+<div class="card" style="overflow: hidden">
+<div class="card-h"><span style="font-weight: 500">Recent ratings</span><span class="mono" style="font-size: 12px; color: var(--lab)">VigilRegistry · by runtime code hash</span></div>
+<div class="scroll-x"><div class="tt" role="table">
+<div class="thg" role="rowgroup"><div class="tr" role="row"><div class="th" role="columnheader">Contract</div><div class="th" role="columnheader">Code hash</div><div class="th" role="columnheader">Rating</div><div class="th" role="columnheader">Source</div><div class="th" role="columnheader">Scanned</div><div class="th" role="columnheader"></div></div></div>
+<div class="tbg" role="rowgroup">
+<sc-for list="{{ ratings }}" as="r" hint-placeholder-count="6">
+<div class="tr" role="row"><div class="td" role="cell" style="font-weight: 500">{{ r.n }}</div><div class="td mono" role="cell" style="font-size: 12px; color: var(--lab)">{{ r.h }}</div><div class="td" role="cell"><span class="chip {{ r.c }}"><i></i>{{ r.r }}</span></div><div class="td mono" role="cell" style="font-size: 12px">{{ r.s }}</div><div class="td mono" role="cell" style="font-size: 12px; color: var(--lab)">{{ r.w }}</div><div class="td" role="cell"><button class="btn btn-g btn-s" type="button" onClick="{{ r.open }}">Report</button></div></div>
+</sc-for>
+</div></div></div>
+<sc-if value="{{ ratingsEmpty }}" hint-placeholder-val="{{ false }}"><div class="mut" style="padding: 22px; font-size: 14px">{{ ratingsNote }}</div></sc-if>
+</div>
+
+<sc-if value="{{ scanOpen }}" hint-placeholder-val="{{ false }}">
+<div class="vmodal" role="dialog" aria-modal="true" aria-label="Vigil scan in progress">
+<div class="vwin fade-up">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap">
+<span class="dot {{ scanDotC }}"></span>
+<div style="min-width: 0"><div class="disp" style="font-size: 18px; font-weight: 600; letter-spacing: -.02em">Vigil · {{ scanTarget }}</div><div class="mono" style="font-size: 11.5px; color: var(--lab)">{{ scanSub }}</div></div>
+<span class="chip {{ scanChipC }}" style="margin-left: auto"><i></i>{{ scanChip }}</span>
+<button class="btn btn-g btn-s btn-i" type="button" onClick="{{ closeScan }}" aria-label="{{ closeLabel }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div class="vbody">
+<div class="vbot q-grid">
+<svg viewBox="0 0 400 400" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 88%; aspect-ratio: 1; translate: -50% -50%; animation: q-spin 14s linear infinite"><circle cx="200" cy="200" r="190" style="fill: none; stroke: var(--line2); stroke-dasharray: 2 9"></circle><circle cx="200" cy="200" r="160" style="fill: none; stroke: var(--accF); stroke-width: 2; stroke-dasharray: 160 845; opacity: .7"></circle></svg>
+<div style="position: absolute; inset: 0"><dc-import name="Bot" pose="{{ scanPose }}" theme="{{ theme }}" h="100%" hint-size="100%,420px"></dc-import></div>
+<div class="card-g" style="position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center"><span class="dot {{ scanDotC }}" style="flex: none"></span><span class="mono" style="font-size: 12px; line-height: 1.45">{{ scanMsg }}</span></div>
+</div>
+<div class="vcode" aria-label="Contract source being scanned">
+<sc-if value="{{ scanning }}" hint-placeholder-val="{{ true }}"><div class="beam" aria-hidden="true"></div></sc-if>
+<sc-for list="{{ codeLines }}" as="l" hint-placeholder-count="21">
+<div class="cl" style="background: {{ l.bg }}; box-shadow: inset 2px 0 0 {{ l.bar }}"><span style="color: #5d5d66; text-align: right">{{ l.n }}</span><span style="color: {{ l.fc }}">{{ l.t }}</span><span class="chip {{ l.cc }}" style="height: 20px; font-size: 10px; opacity: {{ l.co }}; transition: opacity .4s"><i></i>{{ l.tag }}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="padding: 16px 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+<div class="hscroll" style="display: flex; gap: 6px; padding-bottom: 6px">
+<sc-for list="{{ pipeChips }}" as="c" hint-placeholder-count="7"><span class="chip {{ c.c }}" style="flex: none"><i></i>{{ c.t }}</span></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 14px"><div class="bar" style="flex: 1"><i style="width: {{ scanW }}%"></i></div><span class="mono num" style="font-size: 12px; color: var(--lab)">{{ scanPct }}</span></div>
+<sc-if value="{{ scanDone }}" hint-placeholder-val="{{ false }}">
+<div class="fade-up" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 18px; border-radius: 16px; background: {{ resBg }}">
+<div><div class="lab" style="font-size: 10px; color: {{ resC }}">{{ resLab }}</div><div class="disp" style="font-size: 36px; font-weight: 600; letter-spacing: -.04em; color: {{ resC }}; margin-top: 4px">{{ resT }}</div><div class="mut" style="font-size: 13px; margin-top: 2px">{{ resD }}</div></div>
+<div style="display: flex; gap: 10px"><button class="btn btn-g btn-s" type="button" onClick="{{ closeScan }}">Close</button><button class="btn btn-p btn-s" type="button" onClick="{{ goReport }}">Open report<svg class="arr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.report }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<button class="btn btn-g btn-s" type="button" onClick="{{ goVigil }}" style="align-self: flex-start"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Vigil</button>
+<div class="card" style="padding: 0; overflow: hidden; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 380px; padding: 30px; background: {{ rp.bg }}; position: relative; overflow: hidden">
+<div class="lab" style="color: {{ rp.col }}">Vigil report · {{ rp.rules }}</div>
+<div class="disp" style="font-size: clamp(56px, 7vw, 104px); font-weight: 600; letter-spacing: -.06em; line-height: .9; color: {{ rp.col }}; margin-top: 18px">{{ rp.sev }}</div>
+<div style="font-size: 22px; font-weight: 500; margin-top: 18px">{{ rp.name }}</div>
+<div class="mono" style="font-size: 12px; color: var(--mut); margin-top: 4px">{{ rp.addr }}</div>
+<div style="display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap"><sc-for list="{{ rp.chips }}" as="rc" hint-placeholder-count="2"><span class="chip {{ rc.c }}"><i></i>{{ rc.t }}</span></sc-for></div>
+</div>
+<div style="flex: 1.4 1 420px; padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; align-content: start">
+<div><div class="lab" style="font-size: 10px">Runtime code hash</div><div class="mono" style="font-size: 13px; margin-top: 6px">{{ rp.codehash }}</div></div>
+<div><div class="lab" style="font-size: 10px">Report hash</div><div class="mono" style="font-size: 13px; margin-top: 6px">keccak256(report) {{ rp.hash }}</div></div>
+<div><div class="lab" style="font-size: 10px">Source</div><div style="font-size: 14px; margin-top: 6px">{{ rp.source }}</div></div>
+<div><div class="lab" style="font-size: 10px">Fee</div><div style="font-size: 14px; margin-top: 6px">{{ rp.fee }}</div></div>
+<div><div class="lab" style="font-size: 10px">Deterministic layers</div><div style="font-size: 14px; margin-top: 6px">{{ rp.det }}</div></div>
+<div><div class="lab" style="font-size: 10px">LLM review</div><div style="font-size: 14px; margin-top: 6px">{{ rp.llm }}</div></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="lab">Findings · {{ rp.nFind }}</div><sc-if value="{{ rp.empty }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 22px; color: var(--mut)">{{ rp.emptyTxt }}</div></sc-if>
+<sc-for list="{{ findings }}" as="f" hint-placeholder-count="4">
+<article class="card" style="padding: 22px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap"><div style="font-size: 17px; font-weight: 500">{{ f.t }}</div><div style="display: flex; gap: 6px"><span class="chip">{{ f.src }}</span><span class="chip {{ f.c }}"><i></i>{{ f.s }}</span></div></div>
+<p class="mut" style="font-size: 14px; line-height: 1.55; margin: 10px 0 14px">{{ f.d }}</p>
+<pre class="code" style="font-size: 12px; padding: 14px 16px">{{ f.code }}</pre>
+</article>
+</sc-for>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="card" style="padding: 22px">
+<div class="lab">Injection detector</div>
+<p class="mut" style="font-size: 13.5px; line-height: 1.55; margin: 12px 0">Comments stripped, strings replaced with tokens, NFKC applied, bidi and zero-width rejected. The LLM saw this:</p>
+<pre class="code" style="font-size: 11.5px; padding: 12px 14px">{{ rp.inj }}</pre>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px"><sc-for list="{{ rp.injChips }}" as="ic" hint-placeholder-count="2"><span class="chip {{ ic.c }}">{{ ic.t }}</span></sc-for></div>
+</div>
+<div class="card" style="padding: 22px">
+<div class="lab">Merge rule</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 12px 0 0">Highest wins. Bytecode-only and unproven pasted source are Medium at best. If the LLM fails, Vigil fails closed: High, unpublished, not charged.</p>
+</div>
+</aside>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.allowlist }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div><div class="lab">Allowlist mode · on</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Payees</h1></div>
+<a class="btn btn-a" href="#al-a"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M12 5v14M5 12h14"></path></svg>Add payee</a>
+</div>
+<div class="card" style="padding: 20px; display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end">
+<div class="fld" style="flex: 2 1 260px"><label for="al-a">Address</label><input id="al-a" class="inp" placeholder="0x…" onChange="{{ pyAddr }}" spellcheck="false"></div>
+<div class="fld" style="flex: 1 1 180px"><label for="al-n">Label</label><input id="al-n" class="inp" placeholder="data-shop" onChange="{{ pyLabel }}" style="font-family: var(--fb)"></div>
+<button class="btn btn-p" type="button" onClick="{{ addPayee }}">Check with Vigil and add</button>
+</div>
+<div class="card" style="overflow: hidden"><div class="scroll-x"><div class="tt" role="table">
+<div class="thg" role="rowgroup"><div class="tr" role="row"><div class="th" role="columnheader">Payee</div><div class="th" role="columnheader">Kind</div><div class="th" role="columnheader">Vigil</div><div class="th" role="columnheader">Used by</div><div class="th" role="columnheader">Added</div><div class="th" role="columnheader"></div></div></div>
+<div class="tbg" role="rowgroup">
+<sc-for list="{{ payees }}" as="p" hint-placeholder-count="6">
+<div class="tr" role="row"><div class="td" role="cell"><div style="font-weight: 500">{{ p.n }}</div><div class="mono" style="font-size: 11px; color: var(--lab)">{{ p.a }}</div></div><div class="td" role="cell"><span class="chip">{{ p.k }}</span></div><div class="td" role="cell"><span class="chip {{ p.c }}"><i></i>{{ p.r }}</span></div><div class="td" role="cell">{{ p.u }}</div><div class="td mono" role="cell" style="font-size: 12px; color: var(--lab)">{{ p.w }}</div><div class="td" role="cell"><button class="btn btn-g btn-s" type="button" onClick="{{ p.remove }}">Remove</button></div></div>
+</sc-for>
+</div></div></div>
+<sc-if value="{{ payeesEmpty }}" hint-placeholder-val="{{ false }}"><div class="mut" style="padding: 22px; font-size: 14px">No allowlisted payees yet. Add one above; it applies to every active session.</div></sc-if>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.trees }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div><div class="lab">QuaestorTrees</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Budget trees</h1></div>
+<span class="chip">{{ treesCount }}</span>
+</div>
+<sc-for list="{{ trees }}" as="tr" hint-placeholder-count="1">
+<div class="card q-grid scroll-x" style="padding: 40px 24px 28px">
+<div style="min-width: 760px; display: flex; flex-direction: column; align-items: center">
+<div class="card" style="width: 300px; padding: 20px; background: var(--card2); border-color: {{ tr.bd }}; opacity: {{ tr.o }}; transition: all .4s">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="lab" style="font-size: 10px">Manager agent</span><span class="chip {{ tr.c }}"><i></i>{{ tr.s }}</span></div>
+<div style="font-size: 22px; font-weight: 500; margin-top: 10px">{{ tr.name }}</div>
+<div style="display: flex; justify-content: space-between; margin-top: 12px"><span class="mut" style="font-size: 13px">Budget · 24 h</span><span class="mono num" style="font-size: 13px">{{ tr.b }}</span></div>
+<div class="bar" style="margin-top: 6px"><i style="width: {{ tr.w }}%"></i></div>
+<button class="btn btn-d btn-s" type="button" onClick="{{ tr.revoke }}" disabled="{{ tr.dead }}" style="margin-top: 14px; width: 100%">{{ tr.btn }}</button>
+</div>
+<svg viewBox="0 0 760 70" aria-hidden="true" style="width: 760px; height: 70px; display: block"><path d="M380 0 V30 M126 30 H634 M126 30 V70 M380 30 V70 M634 30 V70" style="fill: none; stroke: {{ tr.line }}; stroke-width: 1.5; stroke-dasharray: 5 5"></path></svg>
+<div style="display: grid; grid-template-columns: repeat(3, 240px); gap: 20px">
+<sc-for list="{{ tr.kids }}" as="k" hint-placeholder-count="3">
+<div class="card" style="padding: 18px; background: var(--card2); opacity: {{ k.o }}; transition: all .4s">
+<div style="display: flex; justify-content: space-between; align-items: center"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" style="flex: none"><circle cx="20" cy="20" r="16" style="fill: none; stroke: {{ k.col }}; stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><rect x="14.6" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ k.col }}"></rect><rect x="22" y="16" width="3.4" height="7.4" rx="1.7" style="fill: {{ k.col }}"></rect></svg><span class="chip {{ k.c }}"><i></i>{{ k.s }}</span></div>
+<div style="font-size: 18px; font-weight: 500; margin-top: 12px">{{ k.n }}</div>
+<div style="display: flex; justify-content: space-between; margin-top: 10px"><span class="mut" style="font-size: 12.5px">Carved budget</span><span class="mono num" style="font-size: 12.5px">{{ k.b }}</span></div>
+<div class="bar {{ k.bc }}" style="margin-top: 6px"><i style="width: {{ k.w }}%"></i></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ treesEmpty }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 26px; display: flex; flex-direction: column; gap: 10px"><div style="font-weight: 500; font-size: 17px">No budget trees yet</div><div class="mut" style="font-size: 14px; line-height: 1.55; max-width: 640px">Create a session whose agent is the QuaestorTrees contract ({{ treesAddr }}), then register your manager key with registerTree. The manager carves sub-agent budgets from its own, and revoking its session stops the whole tree.</div></div></sc-if>
+<span class="sxh">Scroll<i></i></span>
+<p class="mut" style="font-size: 14px; line-height: 1.55; margin: 0; max-width: 760px">The manager pays as the session's agent. Children pause after one strike, and strikes from child payments that reach the vault also count against the parent. Revoking the parent kills the subtree.</p>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.settings }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div><div class="lab">Owner controls</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Settings</h1></div>
+<div class="g2">
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-weight: 500; font-size: 17px">Vault limits</div>
+<div class="fld"><label for="st-cap">24 h outflow cap (circuit breaker)</label><input id="st-cap" class="inp" defaultValue="{{ st.cap }}" onChange="{{ st.setCap }}" inputMode="decimal"></div>
+<div class="fld"><label for="st-thr">Approval threshold</label><input id="st-thr" class="inp" defaultValue="{{ st.thr }}" onChange="{{ st.setThr }}" inputMode="decimal" placeholder="off"></div>
+<div class="fld"><label for="st-tl">Timelock after approval</label><input id="st-tl" class="inp" defaultValue="{{ st.tl }}" onChange="{{ st.setTl }}" placeholder="minutes"></div>
+<div class="fld"><label for="st-gd">Guardian (can freeze and cancel, never move money)</label><input id="st-gd" class="inp" defaultValue="{{ st.guardian }}" onChange="{{ st.setGuardian }}" placeholder="0x…" spellcheck="false"></div>
+<button class="btn btn-p" type="button" onClick="{{ st.save }}" style="align-self: flex-start">Sign changes</button>
+</section>
+<section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-weight: 500; font-size: 17px; margin-bottom: 10px">Alerts</div>
+<sc-for list="{{ alerts }}" as="al" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line)">
+<div><div style="font-size: 14.5px">{{ al.t }}</div><div class="mut" style="font-size: 12.5px; margin-top: 2px">{{ al.d }}</div></div>
+<button class="tog" type="button" role="switch" aria-checked="{{ al.on }}" aria-label="{{ al.t }}" onClick="{{ al.flip }}"></button>
+</div>
+</sc-for>
+</section>
+</div>
+<section class="card" style="overflow: hidden">
+<div class="card-h"><div><div style="font-weight: 500">Your Gradus ladder</div><div class="mut" style="font-size: 13px; margin-top: 2px">Custom per owner · manual overrides are logged</div></div><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><div class="seg" role="group" aria-label="Preset"><sc-for list="{{ ladderPresets }}" as="lp" hint-placeholder-count="4"><button type="button" aria-pressed="{{ lp.on }}" onClick="{{ lp.pick }}">{{ lp.t }}</button></sc-for></div><button class="btn btn-p btn-s" type="button" onClick="{{ saveLadder }}">Sign ladder</button></div></div>
+<div class="scroll-x"><div class="tt" role="table">
+<div class="thg" role="rowgroup"><div class="tr" role="row"><div class="th" role="columnheader">Tier</div><div class="th" role="columnheader">Name</div><div class="th" role="columnheader">Per payment</div><div class="th" role="columnheader">Per 24 h</div><div class="th" role="columnheader">Promote after</div><div class="th" role="columnheader">Min time</div></div></div>
+<div class="tbg" role="rowgroup">
+<sc-for list="{{ ladderRows }}" as="l" hint-placeholder-count="5">
+<div class="tr" role="row"><div class="td mono" role="cell">T{{ l.t }}</div><div class="td" role="cell" style="font-weight: 500">{{ l.n }}</div><div class="td" role="cell"><input class="inp" defaultValue="{{ l.pp }}" onChange="{{ l.setPp }}" aria-label="Per payment for {{ l.n }}" style="height: 36px; width: 110px"></div><div class="td" role="cell"><input class="inp" defaultValue="{{ l.pd }}" onChange="{{ l.setPd }}" aria-label="Per 24 h for {{ l.n }}" style="height: 36px; width: 110px"></div><div class="td mono" role="cell">{{ l.pr }}</div><div class="td mono" role="cell">{{ l.mt }}</div></div>
+</sc-for>
+</div></div></div>
+</section>
+<section class="card" style="padding: 24px; border-color: var(--redSoft); display: flex; gap: 20px; flex-wrap: wrap; align-items: center; justify-content: space-between">
+<div><div style="font-weight: 500; color: var(--red)">Danger zone</div><div class="mut" style="font-size: 13.5px; margin-top: 4px">The owner key controls everything. A withdrawal-address delay is on the roadmap.</div></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn btn-d btn-s" type="button" onClick="{{ toggleFreeze }}">{{ freezeLabel }}</button><button class="btn btn-g btn-s" type="button" onClick="{{ withdrawAll }}">Withdraw everything</button></div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.developers }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up">
+<div><div class="lab">MCP · SDK · contracts</div><h1 class="h-l" style="font-size: clamp(36px, 4vw, 56px); margin-top: 12px">Developers</h1></div>
+<div class="g2">
+<section class="card" style="overflow: hidden">
+<div class="card-h"><span style="font-weight: 500">MCP server</span><span class="chip">stdio · or pnpm mcp:http :8788/mcp</span></div>
+<pre class="code" style="border: 0; border-radius: 0; background: transparent">{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"quaestor"</span>: {
+      <span class="k">"command"</span>: <span class="s">"npx"</span>,
+      <span class="k">"args"</span>: [<span class="s">"tsx"</span>, <span class="s">"apps/agent/src/mcp.ts"</span>],
+      <span class="k">"env"</span>: {
+        <span class="k">"QUAESTOR_APP_URL"</span>: <span class="s">"{{ appUrl }}"</span>,
+        <span class="k">"QUAESTOR_AGENT_KEY"</span>: <span class="s">"0x[session key]"</span>,
+        <span class="k">"QUAESTOR_SESSION_ID"</span>: <span class="s">"{{ devSession }}"</span>
+      }
+    }
+  }
+}</pre>
+</section>
+<section class="card" style="overflow: hidden">
+<div class="card-h"><span style="font-weight: 500">SDK</span><span class="chip">packages/sdk</span></div>
+<pre class="code" style="border: 0; border-radius: 0; background: transparent"><span class="c">// typed client: check, pay, hold, status, scan</span>
+<span class="k">const</span> d = <span class="k">await</span> q.check({ to, amount: <span class="s">"0.04"</span> })
+<span class="k">if</span> (d.kind === <span class="s">"NeedsScan"</span>) <span class="k">await</span> q.scan(to)
+<span class="k">const</span> r = <span class="k">await</span> q.pay({ to, amount: <span class="s">"0.04"</span> })
+<span class="c">// r.decision: Paid | ApprovalRequested | Blocked</span></pre>
+</section>
+</div>
+<section class="card" style="padding: 22px">
+<div style="font-weight: 500; margin-bottom: 14px">Tools</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip ok">quaestor_status</span><span class="chip ok">quaestor_check</span><span class="chip ok">quaestor_pay</span><span class="chip ok">quaestor_hold</span><span class="chip inf">vigil_rating</span><span class="chip inf">vigil_scan</span><span class="chip">shop_buy</span></div>
+<p class="mut" style="font-size: 13.5px; margin: 14px 0 0">The MCP host only ever holds the session key: never the owner key, never gas.</p>
+</section>
+<section class="card" style="overflow: hidden">
+<div class="card-h"><span style="font-weight: 500">Contracts · {{ chainName }}</span><span class="mono" style="font-size: 12px; color: var(--lab)">deploy block {{ deployBlock }} · chain {{ chainIdTxt }}</span></div>
+<div class="scroll-x"><div class="tt" role="table"><div class="tbg" role="rowgroup">
+<div class="tr" role="row"><div class="td" role="cell" style="font-weight: 500">QuaestorVault</div><div class="td mono" role="cell" style="color: var(--lab)"><a href="{{ addr.vaultUrl }}" target="_blank" rel="noreferrer">{{ addr.vault }}</a></div><div class="td mono" role="cell" style="font-size: 12px">22.9 KB · no proxy</div></div>
+<div class="tr" role="row"><div class="td" role="cell" style="font-weight: 500">VigilRegistry</div><div class="td mono" role="cell" style="color: var(--lab)"><a href="{{ addr.registryUrl }}" target="_blank" rel="noreferrer">{{ addr.registry }}</a></div><div class="td mono" role="cell" style="font-size: 12px">ratings by code hash</div></div>
+<div class="tr" role="row"><div class="td" role="cell" style="font-weight: 500">VigilCheckout</div><div class="td mono" role="cell" style="color: var(--lab)"><a href="{{ addr.checkoutUrl }}" target="_blank" rel="noreferrer">{{ addr.checkout }}</a></div><div class="td mono" role="cell" style="font-size: 12px">scan fees</div></div>
+<div class="tr" role="row"><div class="td" role="cell" style="font-weight: 500">QuaestorTrees</div><div class="td mono" role="cell" style="color: var(--lab)"><a href="{{ addr.treesUrl }}" target="_blank" rel="noreferrer">{{ addr.trees }}</a></div><div class="td mono" role="cell" style="font-size: 12px">budget trees</div></div>
+<div class="tr" role="row"><div class="td" role="cell" style="font-weight: 500">QuaestorLens</div><div class="td mono" role="cell" style="color: var(--lab)"><a href="{{ addr.lensUrl }}" target="_blank" rel="noreferrer">{{ addr.lens }}</a></div><div class="td mono" role="cell" style="font-size: 12px">reads</div></div>
+<div class="tr" role="row"><div class="td" role="cell" style="font-weight: 500">ReportVault</div><div class="td mono" role="cell" style="color: var(--lab)"><a href="{{ addr.trapUrl }}" target="_blank" rel="noreferrer">{{ addr.trap }}</a></div><div class="td" role="cell"><span class="chip blk"><i></i>demo trap</span></div></div>
+</div></div></div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.connect }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up" style="align-items: center; justify-content: center; min-height: 80vh; max-width: none">
+<div class="card" style="width: min(100%, 560px); padding: 36px; text-align: center; background: var(--card2); box-shadow: var(--shadow)">
+<svg width="86" height="86" viewBox="0 0 40 40" aria-hidden="true" class="float" style="display: block; margin: 0 auto"><circle cx="20" cy="20" r="16" style="fill: none; stroke: var(--accF); stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><path d="M14 21.5 q2.2 -3 4.4 0 M21.6 21.5 q2.2 -3 4.4 0" style="fill: none; stroke: var(--accF); stroke-width: 2; stroke-linecap: round"></path></svg>
+<h1 class="h-m" style="font-size: 34px; margin-top: 20px">Open your vault</h1>
+<p class="mut" style="font-size: 15px; line-height: 1.6; margin: 12px auto 0; max-width: 400px">Four steps, all on Aevum testnet. You keep the owner key; agents only ever get session keys.</p>
+<ol style="list-style: none; padding: 0; margin: 28px 0 0; text-align: left; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ onboard }}" as="o" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid {{ o.bd }}; background: {{ o.bg }}">
+<span class="mono" style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; background: {{ o.ib }}; color: {{ o.fc }}; flex: none">{{ o.n }}</span>
+<div style="flex: 1"><div style="font-weight: 500">{{ o.t }}</div><div class="mono" style="font-size: 11.5px; color: var(--lab)">{{ o.d }}</div></div>
+<span class="chip {{ o.c }}">{{ o.s }}</span>
+</li>
+</sc-for>
+</ol>
+<button class="btn btn-p" type="button" onClick="{{ onboardGo }}" style="width: 100%; margin-top: 24px">{{ onboardBtn }}</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ pg.notfound }}" hint-placeholder-val="{{ false }}">
+<main class="pg fade-up" style="align-items: center; justify-content: center; min-height: 80vh; max-width: none; text-align: center">
+<div class="mono" style="font-size: clamp(120px, 18vw, 240px); font-weight: 700; letter-spacing: -.06em; line-height: .85; color: transparent; -webkit-text-stroke: 1.5px var(--line2)">404</div>
+<h1 class="h-m" style="font-size: 32px; margin-top: 10px">This page isn't on the allowlist.</h1>
+<p class="mut" style="font-size: 15px; margin: 10px 0 0">Nothing moved. No strike recorded.</p>
+<button class="btn btn-p" type="button" onClick="{{ goOverview }}" style="margin-top: 26px">Back to the vault</button>
+</main>
+</sc-if>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":"enum","options":["overview","agents","agent","newsession","approvals","holds","activity","vigil","report","allowlist","trees","settings","developers","connect","notfound"],"default":"overview"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+const IC = {
+  overview: 'M3.5 11.5L12 4l8.5 7.5M6 10v9.5h12V10',
+  agents: 'M8 7.5h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM12 3.5v4M9.5 13v1.5M14.5 13v1.5',
+  approvals: 'M9 12l2 2 4-4.5M12 3l8 3.5V12c0 4.4-3.4 8.2-8 9-4.6-.8-8-4.6-8-9V6.5z',
+  holds: 'M6 11h12v9.5H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  activity: 'M3 12h4l3-7.5 4 15 3-7.5h4',
+  vigil: 'M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  report: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+  allowlist: 'M4 6.5h11M4 12h11M4 17.5h6M15 17l2 2 3.5-4',
+  trees: 'M9 3.5h6v4H9zM12 7.5v4M6 11.5h12M6 11.5v4M18 11.5v4M3.5 15.5h5v4h-5zM15.5 15.5h5v4h-5z',
+  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
+  developers: 'M8.5 8L4 12l4.5 4M15.5 8l4.5 4-4.5 4M13.5 5l-3 14'
+};
+const NAV1 = [['overview', 'Overview'], ['agents', 'Agents'], ['approvals', 'Approvals'], ['holds', 'Holds'], ['activity', 'Activity']];
+const NAV2 = [['vigil', 'Scan'], ['report', 'Latest report']];
+const NAV3 = [['allowlist', 'Payees'], ['trees', 'Budget trees'], ['settings', 'Settings'], ['developers', 'Developers']];
+const PAGES = { overview: ['Vault', 'Overview'], agents: ['Vault', 'Agents'], agent: ['Agents', 'Scout'], newsession: ['Agents', 'New session'], approvals: ['Vault', 'Approvals'], holds: ['Vault', 'Holds'], activity: ['Vault', 'Activity'], vigil: ['Vigil', 'Scan a contract'], report: ['Vigil', 'Report'], allowlist: ['Controls', 'Payees'], trees: ['Controls', 'Budget trees'], settings: ['Controls', 'Settings'], developers: ['Build', 'Developers'], connect: ['Setup', 'Open your vault'], notfound: ['Error', 'Not found'] };
+const NAVOF = { agent: 'agents', newsession: 'agents' };
+const COL = { ok: 'var(--accF)', rev: 'var(--amberF)', blk: 'var(--redF)', inf: 'var(--blue)', frz: '#8FB2FF' };
+const TIERS = ['Probation', 'Trial', 'Trusted', 'Senior', 'Principal'];
+const DEF_LADDER = [[0, 'Probation', '0.10', '0.50', 5, 3600], [1, 'Trial', '0.50', '2.00', 10, 21600], [2, 'Trusted', '2.00', '10.00', 20, 86400], [3, 'Senior', '10.00', '50.00', 40, 259200], [4, 'Principal', '50.00', '250.00', 0, 0]];
+const LADDER_PRESETS = { Standard: [1, 1], Cautious: [2, 2], Fast: [0.5, 0.25], Demo: [0, 0] };
+const ALERTS = [['Strike recorded', 'Any agent, any payee', true], ['Approval requested', 'Over cap or at the threshold', true], ['Breaker tripped', 'Owner 24 h outflow cap reached', true], ['Rating changed', 'A payee got looser or tighter', false]];
+const MODES_UI = [['earned', 'Earned', 'Limits climb the ladder with a clean record.'], ['fixed', 'Fixed', 'Set caps, spend-permission style. They never move.'], ['once', 'One-time', 'Single-use card style: max uses, short expiry.']];
+const SPEEDS = ['Standard', 'Cautious', 'Fast', 'Demo'];
+const PROMO = { Standard: '5 clean + 1 h', Cautious: '10 clean + 2 h', Fast: '3 clean + 15 m', Demo: '3 clean + 60 s' };
+const MODE_NAMES = ['Earned', 'Fixed', 'One-time'];
+const STAGES = ['fetch', 'sanitize', 'checks', 'ai-review', 'publish', 'capture'];
+const PIPE = [['Fetch', 'RPC, own verified sources, Blockscout'], ['Sanitize', 'strip comments, <STR_n>, NFKC, bidi check'], ['Injection detector', 'comments, NatSpec, strings, base64'], ['Deterministic rules', 'AST rules, opcode scan, Slither'], ['LLM review', 'temperature 0, fenced, may only add'], ['Post rating', 'VigilRegistry by code hash'], ['Capture fee', 'VigilCheckout']];
+const SCANMSG = ['Fetching runtime bytecode and verified source…', 'Sanitizing: comments out, strings tokenized, bidi checked…', 'Injection detector reading comments, NatSpec and strings…', 'Rules, bytecode and Slither running…', 'LLM review at t=0, fenced. It can only add findings.', 'Posting the rating to VigilRegistry by code hash…', 'Capturing the 0.05 fee. Charged only now.'];
+const SEVC = { Low: 'ok', Medium: 'rev', High: 'blk', Critical: 'blk', Unrated: '' };
+const EV_KIND = { Paid: 'ok', HoldCaptured: 'ok', Executed: 'ok', Promoted: 'ok', Deposited: 'ok', CleanPayment: 'ok', SessionCreated: 'inf', PaymentBlocked: 'blk', Demoted: 'blk', SessionPaused: 'blk', SessionRevoked: 'blk', Rejected: 'blk', BreakerTripped: 'blk', Frozen: 'blk', ApprovalRequested: 'rev', Queued: 'rev', HoldAuthorized: 'rev', Approved: 'rev', Rated: 'inf', ScanPaid: 'inf' };
+const REASONS = ['None', 'Frozen', 'Revoked', 'Expired', 'Paused', 'InvalidPayee', 'NeedsScan', 'RiskyContract', 'NeedsReview', 'PayeeNotAllowed', 'OverPerTxCap', 'OverWindowCap', 'OverApprovalThreshold', 'InsufficientBalance', 'AncestorInactive', 'UsesExhausted', 'CircuitBreaker', 'OwnerRejected'];
+const REASON_TXT = { NeedsScan: 'unrated contract', RiskyContract: 'rated High/Critical', PayeeNotAllowed: 'not allowlisted', InvalidPayee: 'invalid payee', OverPerTxCap: 'over tier cap', OverWindowCap: 'over 24 h budget', OverApprovalThreshold: 'at threshold', NeedsReview: 'Medium · review', Frozen: 'frozen', Paused: 'paused', InsufficientBalance: 'low balance', CircuitBreaker: 'breaker', OwnerRejected: 'you rejected', Revoked: 'revoked', Expired: 'expired', UsesExhausted: 'used up' };
+
+const U = (x) => { try { return Number(BigInt(String(x == null ? 0 : x))) / 1e6; } catch (e) { return 0; } };
+const F = (x) => U(x).toFixed(2);
+const short = (a) => (a && a.length > 12 ? a.slice(0, 6) + '…' + a.slice(-4) : (a || ''));
+const pct = (a, b) => { const B = U(b); return B > 0 ? Math.max(0, Math.min(100, (U(a) / B) * 100)).toFixed(0) : '0'; };
+const dur = (s) => { s = Math.max(0, Math.round(s)); const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60); return d ? d + ' d ' + h + ' h' : h ? h + ' h ' + m + ' m' : m ? m + ' m' : s + ' s'; };
+const blk = (n) => 'block ' + Number(n || 0).toLocaleString('en-US');
+
+class Component extends DCLogic {
+  componentDidMount() {
+    let theme = 'light';
+    try { const t = JSON.parse(localStorage.getItem('q.theme') || '"light"'); if (t === 'dark') theme = 'dark'; } catch (e) {}
+    this.setState({ theme: theme });
+    this._clock = setInterval(() => this.setState({ now: Math.floor(Date.now() / 1000) }), 1000);
+  }
+  componentWillUnmount() { clearInterval(this._clock); }
+  flip(e, dark) {
+    const next = dark ? 'light' : 'dark';
+    try { localStorage.setItem('q.theme', JSON.stringify(next)); } catch (err) {}
+    const doc = document;
+    const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!doc.startViewTransition || rm) { this.setState({ theme: next }); return; }
+    const x = e && e.clientX != null ? e.clientX : window.innerWidth - 80;
+    const y = e && e.clientY != null ? e.clientY : 40;
+    const t = doc.startViewTransition(() => new Promise((res) => this.setState({ theme: next }, () => requestAnimationFrame(() => res()))));
+    t.ready.then(() => {
+      const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 750, easing: 'cubic-bezier(.7,0,.25,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
+  }
+  glow(e) {
+    const t = e.target; const x = e.clientX; const y = e.clientY;
+    if (this._gq) return;
+    this._gq = requestAnimationFrame(() => {
+      this._gq = 0;
+      const el = t && t.closest ? t.closest('.glow, .lift, .btn') : null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (x - r.left).toFixed(0) + 'px');
+      el.style.setProperty('--my', (y - r.top).toFixed(0) + 'px');
+    });
+  }
+  form(k) { this._form = this._form || {}; return this._form[k] || (this._form[k] = {}); }
+  setter(group, key) { this._set = this._set || {}; const id = group + '.' + key; if (!this._set[id]) this._set[id] = (e) => { this.form(group)[key] = e && e.target ? e.target.value : e; }; return this._set[id]; }
+
+  renderVals() {
+    const st = this.state || {};
+    const A = this.props.actions || {};
+    const ctx = this.props.ctx || { data: {}, config: {}, route: {} };
+    const D = ctx.data || {};
+    const cfg = ctx.config || {};
+    const nameOf = ctx.nameOf || ((id) => 'Agent ' + id);
+    const labelOf = ctx.labelOf || short;
+    const now = st.now || Math.floor(Date.now() / 1000);
+    const go = (p, id) => () => A.navigate && A.navigate(p, id);
+    if (!this._f) this._f = { root: (el) => { this._root = el; }, glow: (e) => this.glow(e) };
+    const page = this.props.page || 'overview';
+    const theme = st.theme || this.props.theme || 'light';
+    const dark = theme === 'dark';
+    const own = D.owner || {};
+    const frozen = !!own.frozen;
+    const navKey = NAVOF[page] || page;
+    const reqRows = (D.requests && D.requests.requests) || [];
+    const pending = reqRows.filter((r) => r.statusName === 'Pending' && Number(r.expiresAt) > now);
+    const queuedRows = reqRows.filter((r) => r.statusName === 'Queued');
+    const pendingN = pending.length;
+    const mk = (L) => L.map((n) => ({ t: n[1], ic: IC[n[0]], go: go(n[0]), cur: navKey === n[0] ? 'page' : 'false', hasCt: n[0] === 'approvals' && pendingN > 0, ct: String(pendingN) }));
+    const pg = {}; Object.keys(PAGES).forEach((k) => { pg[k] = k === page; });
+    const agentsRaw = own.agents || [];
+    const evs = (D.activity && D.activity.events) || [];
+    const loaded = !!D.loaded;
+    const o = {
+      setRoot: this._f.root, onGlow: this._f.glow, pg: pg,
+      crumb: (PAGES[page] || PAGES.notfound)[0], title: page === 'agent' && ctx.route && ctx.route.id ? nameOf(ctx.route.id) : (PAGES[page] || PAGES.notfound)[1],
+      nav1: mk(NAV1), nav2: mk(NAV2), nav3: mk(NAV3),
+      theme: theme, tc: dark ? 'dark' : '', isDark: dark, isLight: !dark, themeLabel: dark ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: (e) => this.flip(e, dark),
+      frozen: frozen, breaker: !!own.breakerTripped, resetBreaker: () => A.resetBreaker && A.resetBreaker(),
+      toggleFreeze: () => A.freeze && A.freeze(!frozen), freezeLabel: frozen ? 'Unfreeze all' : 'Freeze all',
+      readOnly: !!ctx.readOnly && loaded, wrongChain: !!ctx.wrongChain, chainName: ctx.chainName || 'Aevum',
+      roTitle: own.address ? 'Viewing the demo vault, read-only.' : 'No vault yet.',
+      roBody: own.address ? 'Everything here is live from the chain. Connect a wallet to open your own vault.' : 'Connect a wallet to open your vault.',
+      vaultInit: ctx.readOnly ? 'DV' : 'MV', vaultName: ctx.readOnly ? 'Demo vault' : 'My vault', ownerLine: 'owner ' + short(ctx.owner || '—'),
+      chainLabel: (ctx.chainName || 'Aevum') + ' ' + (ctx.chainId || ''), chainC: ctx.wrongChain ? 'rev' : 'ok',
+      walletLabel: ctx.connected ? short(ctx.address) : 'Connect wallet', walletDot: ctx.connected ? (ctx.wrongChain ? 'rev' : '') : 'rev',
+      walletClick: () => (ctx.connected ? A.navigate && A.navigate('connect') : A.connect && A.connect()),
+      hasPending: pendingN > 0, bellLabel: pendingN ? pendingN + ' approvals waiting' : 'Approvals',
+      pendingN: pendingN, queuedN: queuedRows.length,
+      goApprovals: go('approvals'), goAgents: go('agents'), goNew: go('newsession'), goVigil: go('vigil'), goReport: go('report'), goOverview: go('overview'), goConnect: go('connect'), goActivity: go('activity'), goSettings: go('settings'),
+    };
+
+    // ---- vault numbers ----
+    const cap = U(own.outflowCap); const spentOut = U(own.outflowSpent);
+    o.balTxt = loaded ? F(own.balance) : '…';
+    o.capTxt = cap > 0 ? 'cap ' + cap.toFixed(2) : 'no cap';
+    o.outNow = spentOut.toFixed(2); o.outTxt = spentOut.toFixed(2) + ' / ' + (cap > 0 ? cap.toFixed(2) : '∞'); o.outW = cap > 0 ? Math.min(100, (spentOut / cap) * 100).toFixed(1) : '0';
+    // sparkline: running vault balance from deposits, withdrawals and outflows (oldest → newest)
+    {
+      const flow = evs.slice().reverse().filter((e) => ['Deposited', 'Withdrawn', 'Paid', 'HoldCaptured', 'Executed'].indexOf(e.name) >= 0).slice(-24);
+      let bal = 0; const pts = flow.map((e) => { const a = U(e.args.amount); bal += e.name === 'Deposited' ? a : -a; return bal; });
+      if (pts.length < 2) pts.unshift(0, 0);
+      const mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), span = mx - mn || 1;
+      const xy = pts.map((v, i) => [(i / (pts.length - 1)) * 200, 34 - ((v - mn) / span) * 26]);
+      o.spark = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+      o.sparkFill = o.spark + ' L200 40 L0 40 Z';
+    }
+
+    // ---- agents ----
+    const agents = agentsRaw.map((x) => {
+      const s = x.session || {}; const t = x.status || {};
+      const mode = Number(s.mode || 0); const tier = Number(t.tier || 0);
+      const strikes = Number(t.strikes24h || 0);
+      let status = 'active', sc = 'ok';
+      if (s.revoked) { status = 'revoked'; sc = 'blk'; } else if (s.paused) { status = 'paused'; sc = 'blk'; } else if (!t.active) { status = mode === 2 ? 'used up' : 'inactive'; sc = ''; } else if (strikes > 0) { status = 'struck'; sc = 'rev'; }
+      if (frozen && !s.revoked) { status = 'frozen'; sc = 'blk'; }
+      const r = {
+        id: String(x.id), name: nameOf(String(x.id)), addr: short(s.agent), mode: MODE_NAMES[mode] + (s.agent && cfg.TREES_ADDRESS && s.agent.toLowerCase() === cfg.TREES_ADDRESS.toLowerCase() ? ' · tree' : ''), modeKey: ['earned', 'fixed', 'once'][mode],
+        tier: mode === 0 ? 'T' + tier + ' ' + TIERS[tier] : (mode === 1 ? 'fixed' : (t.usesLeft != null ? t.usesLeft + ' use' + (Number(t.usesLeft) === 1 ? '' : 's') : 'one-time')),
+        spent: F(t.spentInWindow), cap: F(t.windowCap), strikes: String(strikes), status: status, sc: sc, pp: F(t.perTxCap),
+        last: s.revoked ? 'Revoked by owner' : s.paused ? 'Paused: 3 strikes in 24 h' : mode === 0 && Number(t.promoteAfter) ? t.cleanCount + ' / ' + t.promoteAfter + ' clean to ' + TIERS[Math.min(4, tier + 1)] : 'Window resets in ' + dur(Number(t.windowResetsAt) - now),
+        col: frozen ? COL.frz : (COL[sc] || 'var(--line2)'), open: go('agent', String(x.id)), pc: sc === 'blk' ? 'blk' : '', bc: sc === 'blk' ? 'blk' : (sc === 'rev' ? 'rev' : ''), w: pct(t.spentInWindow, t.windowCap),
+        revoked: !!s.revoked
+      };
+      const tv = mode === 0 ? tier : -1;
+      for (let i = 0; i < 5; i++) { r['p' + i] = i <= tv ? 'on' : ''; r['l' + i] = tv < 0 ? 'var(--line)' : (i <= tv ? (sc === 'blk' ? 'var(--redF)' : 'var(--accF)') : 'var(--line)'); }
+      return r;
+    }).reverse();
+    o.agents = agents.filter((a) => !a.revoked).slice(0, 8);
+    o.agentsEmpty = loaded && agents.length === 0;
+    const af = st.af || 'all';
+    o.agentFilters = [['all', 'All'], ['earned', 'Earned'], ['fixed', 'Fixed'], ['once', 'One-time']].map((f) => ({ t: f[1], on: af === f[0] ? 'true' : 'false', pick: () => this.setState({ af: f[0] }) }));
+    o.agentsF = agents.filter((a) => af === 'all' || a.modeKey === af);
+    o.agentN = String(agents.filter((a) => !a.revoked).length);
+    o.nEarned = agents.filter((a) => a.modeKey === 'earned' && !a.revoked).length; o.nFixed = agents.filter((a) => a.modeKey === 'fixed' && !a.revoked).length; o.nOnce = agents.filter((a) => a.modeKey === 'once' && !a.revoked).length;
+    const pausedN = agents.filter((a) => a.status === 'paused').length;
+    o.agChip = frozen ? 'FROZEN' : pausedN ? pausedN + ' PAUSED' : 'ALL CLEAR'; o.agChipC = frozen || pausedN ? (frozen ? 'blk' : 'rev') : 'ok';
+    {
+      const close = agents.find((a) => a.modeKey === 'earned' && !a.revoked && a.status === 'active');
+      const paused = agents.find((a) => a.status === 'paused');
+      const bits = [];
+      if (close) bits.push(close.name + ' is on ' + close.tier + ': ' + close.last + '.');
+      if (paused) bits.push(paused.name + ' is paused after 3 strikes.');
+      if (!bits.length) bits.push(agents.length ? 'All agents are within their limits.' : 'Give an agent a session. It starts on probation and earns its limits.');
+      o.tipTxt = bits.join(' ');
+    }
+
+    // ---- feed + events ----
+    const evRow = (e) => {
+      const a = e.args || {};
+      const who = a.id != null ? nameOf(String(a.id)) : (e.contract === 'registry' || e.contract === 'checkout' ? 'Vigil' : '');
+      const amt = a.amount != null ? F(a.amount) : '';
+      let d = '';
+      if (e.name === 'Paid') d = 'paid ' + labelOf(a.to) + ' · tier T' + a.tier;
+      else if (e.name === 'PaymentBlocked') d = labelOf(a.to) + ' · ' + (REASON_TXT[REASONS[Number(a.reason)]] || REASONS[Number(a.reason)]);
+      else if (e.name === 'ApprovalRequested') d = labelOf(a.to) + ' · ' + (REASON_TXT[REASONS[Number(a.reason)]] || '');
+      else if (e.name === 'Promoted' || e.name === 'Demoted' || e.name === 'TierSet') d = TIERS[Number(a.from)] + ' → ' + TIERS[Number(a.to)];
+      else if (e.name === 'HoldAuthorized') d = 'hold #' + a.holdId + ' at ' + labelOf(a.merchant);
+      else if (e.name === 'HoldCaptured') d = 'hold #' + a.holdId + ' captured';
+      else if (e.name === 'HoldVoided') d = 'hold #' + a.holdId + ' voided';
+      else if (e.name === 'Rated') d = labelOf(a.target) + ' · ' + ['Unrated', 'Low', 'Medium', 'High', 'Critical'][Number(a.severity)];
+      else if (e.name === 'SessionCreated') d = MODE_NAMES[Number(a.mode)] + ' · agent ' + short(a.agent);
+      else if (e.name === 'Executed' || e.name === 'Queued' || e.name === 'Approved' || e.name === 'Rejected' || e.name === 'Cancelled') d = 'request #' + a.reqId;
+      else if (e.name === 'Deposited' || e.name === 'Withdrawn') d = 'vault balance';
+      else if (e.name === 'PayeeSet') d = labelOf(a.payee) + (a.ok ? ' allowed' : ' removed');
+      return { b: Number(e.blockNumber).toLocaleString('en-US'), e: e.name, c: EV_KIND[e.name] || '', a: who, d: d, v: amt, url: e.txUrl, kind: EV_KIND[e.name] || '' };
+    };
+    const feedEvs = evs.filter((e) => ['Paid', 'PaymentBlocked', 'ApprovalRequested', 'Promoted', 'Demoted', 'HoldCaptured', 'SessionPaused', 'Rated', 'Deposited', 'Executed', 'Frozen', 'BreakerTripped'].indexOf(e.name) >= 0).slice(0, 6);
+    o.feed = feedEvs.map((e) => { const r = evRow(e); return { d: r.c === 'ok' ? '' : r.c, t: (r.a ? r.a + ': ' : '') + e.name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase(), m: r.d + ' · ' + blk(e.blockNumber), v: r.v }; });
+    o.feedEmpty = loaded && o.feed.length === 0;
+    const ef = st.ef || 'all';
+    o.evFilters = [['all', 'All', 'inv'], ['ok', 'Settled', 'ok'], ['blk', 'Blocked', 'blk'], ['rev', 'Approvals', 'rev'], ['inf', 'Vigil', 'inf']].map((f) => ({ t: f[1], c: ef === f[0] ? f[2] : '', on: ef === f[0] ? 'true' : 'false', pick: () => this.setState({ ef: f[0] }) }));
+    o.events = evs.map(evRow).filter((r) => ef === 'all' || r.kind === ef).slice(0, 200);
+    o.eventsEmpty = loaded && o.events.length === 0;
+    o.exportCsv = () => {
+      const rows = [['block', 'event', 'agent', 'detail', 'amount', 'tx']].concat(o.events.map((r) => [r.b.replace(/,/g, ''), r.e, r.a, r.d, r.v, r.url]));
+      const csv = rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'quaestor-activity.csv'; a.click();
+    };
+
+    // ---- deposit / withdraw modal ----
+    const dm = st.dm || 'gasless'; const dk = st.dkind || 'deposit';
+    o.depositOpen = !!st.depositOpen; o.dIsDeposit = dk === 'deposit';
+    o.openDeposit = () => (ctx.readOnly ? A.connect && A.connect() : this.setState({ depositOpen: true, dkind: 'deposit' }));
+    o.openWithdraw = () => (ctx.readOnly ? A.connect && A.connect() : this.setState({ depositOpen: true, dkind: 'withdraw' }));
+    o.closeDeposit = () => this.setState({ depositOpen: false });
+    o.dTitle = dk === 'deposit' ? 'Fund the vault' : 'Withdraw to your wallet'; o.dLab = dk === 'deposit' ? 'Deposit' : 'Withdraw';
+    o.dDefault = dk === 'deposit' ? '1.00' : F(own.balance);
+    o.depAmt = this.setter('dep', 'amt');
+    o.dBalTxt = dk === 'deposit' ? 'Wallet balance ' + F(own.walletTusd8) + ' tUSD8' : 'Free in vault ' + F(own.balance) + ' tUSD8 · held funds stay put';
+    o.dm0 = dm === 'gasless' ? 'true' : 'false'; o.dm1 = dm === 'pull' ? 'true' : 'false';
+    o.dmGas = () => this.setState({ dm: 'gasless' }); o.dmPull = () => this.setState({ dm: 'pull' });
+    o.dDesc = dk === 'withdraw' ? 'Withdrawals always work, even while frozen. Agents can never withdraw.' : dm === 'gasless' ? 'You sign one authorization. The relayer submits depositWithAuthorization and pays the gas. Agents can never withdraw.' : 'Two transactions from your wallet: approve tUSD8, then the vault pulls it. You pay the gas.';
+    o.dBtn = dk === 'deposit' ? (dm === 'gasless' ? 'Sign and deposit' : 'Approve and deposit') : 'Withdraw';
+    o.doDeposit = () => { const amt = this.form('dep').amt || o.dDefault; this.setState({ depositOpen: false }); if (dk === 'deposit') A.deposit(amt, dm); else A.withdraw(amt); };
+    o.withdrawAll = () => A.withdraw && A.withdraw(F(own.balance));
+
+    // ---- agent detail ----
+    const AD = D.agent && String(D.agent.id) === String(ctx.route && ctx.route.id) ? D.agent : null;
+    {
+      const s = (AD && AD.session) || {}; const t = (AD && AD.status) || {};
+      const id = String((ctx.route && ctx.route.id) || '');
+      const mode = Number(s.mode || 0); const tier = Number(t.tier || 0);
+      const perTx = U(t.perTxCap);
+      const nextCap = DEF_LADDER[Math.min(4, tier + 1)][2];
+      const age = now - Number(s.lastPromotionAt || now);
+      const minAge = Math.max(0, Number(t.promotionEligibleAt || 0) - Number(s.lastPromotionAt || 0));
+      const grantLive = Number(t.grantExpiresAt || 0) > now;
+      const ag = {
+        id: id, name: nameOf(id), rename: () => A.rename && A.rename(id, nameOf(id)),
+        sub: AD ? short(s.agent) + ' · ' + MODE_NAMES[mode] + (mode === 0 ? ' · ' + SPEEDS[Number(s.speed || 0)] + ' ladder' : '') : (loaded ? 'Session not found' : 'Loading…'),
+        tierNum: mode === 0 ? tier : -1, tierName: mode === 0 ? TIERS[tier] : MODE_NAMES[mode], tierOf: mode === 0 ? 'T' + tier + ' of 4 · ceiling T' + s.ceilingTier : (mode === 2 ? (t.usesLeft || 0) + ' uses left' : 'caps never move'),
+        pc: s.paused || s.revoked ? 'blk' : '',
+        cleanTxt: mode === 0 && Number(t.promoteAfter) ? t.cleanCount + ' / ' + t.promoteAfter : (mode === 0 ? 'at ceiling' : 'n/a'),
+        cleanW: mode === 0 && Number(t.promoteAfter) ? Math.min(100, (Number(t.cleanCount) / Number(t.promoteAfter)) * 100).toFixed(0) : '100',
+        ageTxt: mode === 0 && minAge ? dur(Math.min(age, minAge)) + ' / ' + dur(minAge) : dur(age),
+        ageW: mode === 0 && minAge ? Math.min(100, (age / minAge) * 100).toFixed(0) : '100',
+        cleanNote: 'Clean means a settled payment or captured hold of at least ' + (perTx / 5).toFixed(2) + ' (20% of the per-payment cap) to an allowlisted payee.',
+        perTx: perTx.toFixed(2), nextTxt: mode === 0 && tier < 4 ? 'next tier ' + nextCap : 'top of its limits',
+        spent: F(t.spentInWindow), cap: F(t.windowCap), useW: pct(t.spentInWindow, t.windowCap), useC: Number(pct(t.spentInWindow, t.windowCap)) > 85 ? 'rev' : '',
+        resumeLabel: s.paused ? 'Resume' : 'Active', noResume: !s.paused || ctx.readOnly, resume: () => A.resume(id),
+        locked: !!s.revoked || !!ctx.readOnly, rotate: () => A.rotateKey(id), override: () => A.setTier(id, Number(s.ceilingTier || 0)), noOverride: mode !== 0 || !!s.revoked || !!ctx.readOnly,
+        revoke: () => A.revoke(id), revokeLabel: s.revoked ? 'Revoked' : 'Revoke session',
+        grantC: grantLive ? 'ok' : '', grantChip: grantLive ? 'live grant' : 'no live grant', grantLeft: grantLive ? dur(Number(t.grantExpiresAt) - now) + ' left' : '',
+        grantTxt: grantLive ? 'May still spend ' + F(t.grantRemaining) + ' tUSD8 at its granted payees.' : 'No task grant. A grant is a one-off budget at specific payees, spent before tier caps.',
+        grantW: grantLive ? '100' : '0', grantRem: grantLive ? F(t.grantRemaining) + ' left' : '—',
+        grant: () => A.grant(id, ((D.payees && D.payees.payees) || []).filter((p) => p.sessions.indexOf(id) >= 0).map((p) => p.address).slice(0, 2))
+      };
+      for (let i = 0; i < 5; i++) ag['p' + i] = mode === 0 && i <= tier ? 'on' : '';
+      o.ag = ag;
+      const rx = st.rx || 0;
+      const last = AD && AD.payments && AD.payments[0];
+      const live = s.revoked ? 'demoted' : s.paused || frozen ? 'blocked' : last && last.name === 'PaymentBlocked' ? 'blocked' : last && (last.name === 'Paid' || last.name === 'HoldCaptured') ? 'pay' : 'portrait';
+      o.agentPose = frozen ? 'frozen' : (rx === 1 ? 'pay' : rx === 2 ? 'blocked' : live);
+      o.rx0 = rx === 0 ? 'true' : 'false'; o.rx1 = rx === 1 ? 'true' : 'false'; o.rx2 = rx === 2 ? 'true' : 'false';
+      o.rxIdle = () => this.setState({ rx: 0 }); o.rxPay = () => this.setState({ rx: 1 }); o.rxBlock = () => this.setState({ rx: 2 });
+      o.scoutChip = frozen ? 'FROZEN' : s.revoked ? 'REVOKED' : s.paused ? 'PAUSED' : (t.active ? 'ACTIVE' : 'INACTIVE'); o.scoutChipC = frozen || s.paused || s.revoked ? 'blk' : (t.active ? 'ok' : '');
+      const at = st.at || 0;
+      o.at0 = at === 0 ? 'true' : 'false'; o.at1 = at === 1 ? 'true' : 'false'; o.at2 = at === 2 ? 'true' : 'false';
+      o.atPayOn = at === 0; o.atGrantOn = at === 1; o.atStrikeOn = at === 2;
+      o.atPay = () => this.setState({ at: 0 }); o.atGrant = () => this.setState({ at: 1 }); o.atStrike = () => this.setState({ at: 2 });
+      const pays = ((AD && AD.payments) || []).filter((p) => ['Paid', 'PaymentBlocked', 'ApprovalRequested', 'HoldAuthorized', 'HoldCaptured', 'HoldVoided', 'Executed'].indexOf(p.name) >= 0);
+      o.pays = pays.slice(0, 40).map((p) => {
+        const a = p.args || {}; const rn = REASONS[Number(a.reason)] || '';
+        const dec = { Paid: ['PAID', 'ok'], PaymentBlocked: ['BLOCKED', 'blk'], ApprovalRequested: ['APPROVAL', 'rev'], HoldAuthorized: ['HELD', 'rev'], HoldCaptured: ['CAPTURED', 'ok'], HoldVoided: ['VOIDED', ''], Executed: ['EXECUTED', 'ok'] }[p.name];
+        return { w: blk(p.blockNumber), p: labelOf(a.to || a.merchant) || (a.holdId ? 'hold #' + a.holdId : ''), k: a.ref && a.ref !== '0x0000000000000000000000000000000000000000000000000000000000000000' ? 'ref ' + String(a.ref).slice(0, 10) : (a.holdId ? 'hold #' + a.holdId : ''), a: a.amount != null ? F(a.amount) : '', d: dec[0], c: dec[1], g: p.name === 'PaymentBlocked' ? (REASON_TXT[rn] || rn) : (p.name === 'ApprovalRequested' ? 'no strike' : (p.name === 'Paid' || p.name === 'HoldCaptured' ? 'settled' : '')), url: p.txUrl };
+      });
+      o.paysEmpty = loaded && o.pays.length === 0;
+      const strikes = ((AD && AD.timeline) || []).filter((e) => e.name === 'Demoted').reverse();
+      o.strikesList = strikes.map((e) => ({ w: blk(e.blockNumber), t: (REASON_TXT[REASONS[Number(e.args.reason)]] || REASONS[Number(e.args.reason)]) + '. ' + (e.label || ''), c: 'T' + e.args.from + ' → T' + e.args.to }));
+      o.strikesEmpty = loaded && o.strikesList.length === 0;
+    }
+
+    // ---- new session ----
+    const nsMode = st.mode || 'earned'; const speed = st.speed || 'Standard';
+    const ns = this.form('ns');
+    if (!ns.payees) {
+      ns.payees = {};
+      ((D.payees && D.payees.payees) || []).forEach((p) => { ns.payees[p.address.toLowerCase()] = p.severity !== 'High' && p.severity !== 'Critical'; });
+      (ctx.shops || []).forEach((s) => { ns.payees[s.address.toLowerCase()] = true; });
+      if (cfg.VIGIL_CHECKOUT_ADDRESS) ns.payees[cfg.VIGIL_CHECKOUT_ADDRESS.toLowerCase()] = true;
+    }
+    o.ns = { name: this.setter('ns', 'name'), agent: this.setter('ns', 'agent'), start: this.setter('ns', 'startTier'), ceil: this.setter('ns', 'ceilingTier'), perTx: this.setter('ns', 'perTx'), perDay: this.setter('ns', 'perDay'), maxUses: this.setter('ns', 'maxUses'), exp: this.setter('ns', 'expiresMin'), addTxt: this.setter('ns', 'addTxt'),
+      addPayee: () => { const a = (ns.addTxt || '').trim(); if (/^0x[0-9a-fA-F]{40}$/.test(a)) { ns.payees[a.toLowerCase()] = true; this.setState({ nsTick: (st.nsTick || 0) + 1 }); } } };
+    o.modes = MODES_UI.map((m) => ({ t: m[1], d: m[2], on: nsMode === m[0] ? 'true' : 'false', pick: () => this.setState({ mode: m[0] }), bd: nsMode === m[0] ? 'var(--accF)' : 'var(--line)', bg: nsMode === m[0] ? 'var(--card2)' : 'transparent', sh: nsMode === m[0] ? '0 0 0 4px var(--accSoft)' : 'none', rb: nsMode === m[0] ? 'var(--accF)' : 'var(--line2)', rf: nsMode === m[0] ? 'var(--accF)' : 'transparent' }));
+    o.isEarned = nsMode === 'earned'; o.isFixed = nsMode === 'fixed'; o.isOnce = nsMode === 'once';
+    o.speeds = SPEEDS.map((s) => ({ t: s, on: speed === s ? 'true' : 'false', pick: () => this.setState({ speed: s }) }));
+    const nPay = Object.keys(ns.payees).filter((k) => ns.payees[k]).length;
+    o.dayOne = nsMode === 'earned' ? 'Spend ' + DEF_LADDER[Number(ns.startTier || 0)][2] + ' a payment and ' + DEF_LADDER[Number(ns.startTier || 0)][3] + ' a day at ' + nPay + ' payees, then earn more.' : nsMode === 'fixed' ? 'Spend ' + (ns.perTx || '0.50') + ' a payment and ' + (ns.perDay || '2.00') + ' a day at ' + nPay + ' payees. Limits never move.' : 'Make ' + (ns.maxUses || '1') + ' payment(s) of up to ' + (ns.perTx || '0.50') + ' at ' + nPay + ' payees within ' + (ns.expiresMin || '30 min') + '.';
+    o.promoTxt = nsMode === 'earned' ? PROMO[speed] : 'none';
+    o.nsName = ns.name || 'Scout';
+    o.payeesPick = Object.keys(ns.payees).map((addr) => {
+      const p = ((D.payees && D.payees.payees) || []).find((x) => x.address.toLowerCase() === addr);
+      const sev = p ? p.severity : (cfg.VIGIL_CHECKOUT_ADDRESS && addr === cfg.VIGIL_CHECKOUT_ADDRESS.toLowerCase() ? 'Vigil' : 'EOA');
+      return { n: labelOf(addr), a: short(addr), r: p && !p.isContract ? 'EOA' : sev, c: SEVC[sev] || '', on: !!ns.payees[addr], toggle: (e) => { ns.payees[addr] = !!(e && e.target && e.target.checked); this.setState({ nsTick: (st.nsTick || 0) + 1 }); } };
+    });
+    o.createSession = () => A.createSession && A.createSession({ name: ns.name || 'Scout', agent: (ns.agent || '').trim(), mode: nsMode, speed: speed, startTier: ns.startTier || 0, ceilingTier: ns.ceilingTier || 2, perTx: ns.perTx, perDay: ns.perDay, maxUses: ns.maxUses, expiresMin: ns.expiresMin, payees: Object.keys(ns.payees).filter((k) => ns.payees[k]) });
+
+    // ---- approvals ----
+    const prefs = ctx.prefs || {};
+    o.thrTxt = 'New sessions: threshold ' + (prefs.approvalThreshold || 'off') + ' · timelock ' + (prefs.timelockThreshold ? '≥ ' + prefs.timelockThreshold + ' waits ' + dur(Number(prefs.timelockDelay || 0)) : 'off');
+    o.reqs = pending.map((r) => ({
+      agent: nameOf(String(r.sessionId)), col: COL.ok, why: (REASON_TXT[r.reasonName] || r.reasonName).toUpperCase(), c: 'rev', amt: F(r.amount), to: labelOf(r.to), addr: short(r.to),
+      reason: r.message + (r.rating ? ' Vigil: ' + r.rating.severity + '.' : ''), memo: 'request #' + r.id + ' · expires in ' + dur(Number(r.expiresAt) - now),
+      open: !ctx.readOnly, closed: !!ctx.readOnly, o: '1', doneT: 'READ-ONLY · CONNECT TO DECIDE', doneC: '',
+      approve: () => A.approve(String(r.id)), reject: () => A.reject(String(r.id))
+    }));
+    o.reqsEmpty = loaded && o.reqs.length === 0;
+    o.queued = queuedRows.map((r) => {
+      const left = Number(r.executeAfter) - now; const total = Math.max(1, Number(prefs.timelockDelay || 600));
+      return { title: nameOf(String(r.sessionId)) + ' → ' + labelOf(r.to) + ' · ' + F(r.amount) + ' tUSD8', sub: left > 0 ? 'Executes when the timelock ends, or cancel it now.' : 'Timelock passed. Anyone can execute it within 24 h.', left: left > 0 ? (Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')) : 'ready', pct: left > 0 ? Math.max(0, Math.min(100, 100 - (left / total) * 100)).toFixed(0) : '100', notYet: left > 0, cancel: () => A.cancel(String(r.id)), execute: () => A.execute(String(r.id)) };
+    });
+    o.queuedEmpty = loaded && o.queued.length === 0;
+
+    // ---- holds ----
+    const HD = (D.holds && D.holds.holds) || [];
+    o.heldTxt = (D.holds && D.holds.reservedFmt) || '0'; o.capturedTxt = (D.holds && D.holds.capturedFmt) || '0';
+    const hs = Math.min(st.hs || 0, Math.max(0, HD.length - 1));
+    o.holds = HD.map((h, i) => ({ id: 'H-' + String(h.holdId).padStart(4, '0'), m: labelOf(h.merchant), ref: String(h.ref || '').slice(0, 10), a: nameOf(String(h.sessionId)), r: F(h.amount), c: h.captured ? F(h.captured) : (h.status === 'Open' ? 'pending' : '0.00'), s: h.status === 'Open' ? (h.expired ? 'EXPIRED' : 'HELD') : h.status.toUpperCase(), sc: h.status === 'Captured' ? 'ok' : h.status === 'Open' ? 'rev' : '', pick: () => this.setState({ hs: i }), on: i === hs ? 'true' : 'false', sel: i === hs ? 'var(--bg2)' : 'transparent' }));
+    o.holdsEmpty = loaded && HD.length === 0;
+    {
+      const H = HD[hs];
+      if (!H) o.hSel = { id: 'No hold', m: '—', a: '—', r: '0', s: 'NONE', sc: '', exp: '', t2: 'Delivery', m2: '', d2: '', t3: 'Capture', m3: '', d3: '', noVoid: true, void: null, url: '#' };
+      else {
+        const cap = H.status === 'Captured', vd = H.status === 'Voided';
+        o.hSel = { id: 'H-' + String(H.holdId).padStart(4, '0'), m: labelOf(H.merchant), a: nameOf(String(H.sessionId)), r: H.amountFmt, s: o.holds[hs].s, sc: o.holds[hs].sc, exp: H.status === 'Open' ? (H.expired ? 'expired: anyone can void it' : 'expires in ' + dur(H.secondsLeft)) : blk(H.endBlock),
+          t2: vd ? 'Not delivered' : cap ? 'Delivered' : 'Waiting for delivery', m2: vd ? 'voided, budget returned' : cap ? '402 → 200 from ' + labelOf(H.merchant) : 'the seller delivers, then captures', d2: cap ? '' : (vd ? 'blk' : 'rev live'),
+          t3: cap ? 'Captured' : (vd ? 'Voided' : 'Waiting for capture'), m3: cap ? H.capturedFmt + ' paid · ' + (U(H.amount) - U(H.captured)).toFixed(2) + ' back to budget' : (vd ? 'budget returned · neutral for Gradus' : 'merchant captures what it delivered'), d3: cap ? '' : (vd ? 'blk' : 'rev'),
+          noVoid: H.status !== 'Open' || !!ctx.readOnly, void: () => A.voidHold(String(H.holdId)), url: H.endTx || H.authTx };
+      }
+    }
+
+    // ---- vigil ----
+    const SC = ctx.scan;
+    const vtab = st.vtab || 'addr'; const vMatch = st.vMatch == null ? true : st.vMatch;
+    o.vtA = vtab === 'addr' ? 'true' : 'false'; o.vtS = vtab === 'src' ? 'true' : 'false'; o.isAddr = vtab === 'addr'; o.isSrc = vtab === 'src';
+    o.vtAddr = () => this.setState({ vtab: 'addr' }); o.vtSrc = () => this.setState({ vtab: 'src' });
+    o.vMatchS = vMatch ? 'true' : 'false'; o.flipMatch = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ vMatch: !vMatch }); };
+    o.vgDefault = cfg.REPORT_VAULT_ADDRESS || ''; o.vgTarget = this.setter('vg', 'target'); o.vgSource = this.setter('vg', 'source'); o.vgBound = this.setter('vg', 'bound'); o.vgRuns = this.setter('vg', 'runs');
+    o.srcText = '// SPDX-License-Identifier: MIT\npragma solidity 0.8.24;\n\ncontract Example {\n    // paste the contract you want checked\n}\n';
+    const pm = st.payWith || 'sig';
+    o.payMe = pm === 'sig' ? 'true' : 'false'; o.payAg = pm === 'hold' ? 'true' : 'false';
+    o.payMeBd = pm === 'sig' ? 'var(--accF)' : 'var(--line)'; o.payAgBd = pm === 'hold' ? 'var(--accF)' : 'var(--line)';
+    o.payMeBg = pm === 'sig' ? 'var(--card2)' : 'transparent'; o.payAgBg = pm === 'hold' ? 'var(--card2)' : 'transparent';
+    o.paySig = () => this.setState({ payWith: 'sig' });
+    o.payHold = () => A.toast && A.toast({ kind: 'ok', title: 'Agents pay by hold', body: 'An agent opens a Quaestor hold to VigilCheckout through the MCP vigil_scan tool or the SDK. From here you pay with your own signature.' });
+    o.runScan = () => {
+      const f = this.form('vg');
+      if (vtab === 'addr') A.scan({ target: (f.target || o.vgDefault || '').trim() });
+      else A.scan({ source: f.source || o.srcText, target: (f.bound || '').trim() || undefined, match: vMatch, runs: Number(f.runs || 200) });
+    };
+    const stageIdx = SC ? (SC.status === 'done' ? 7 : SC.stage === 'quote' || SC.stage === 'sign' || SC.stage === 'verify' ? 0 : SC.stage === 'publish' ? 5 : Math.max(0, STAGES.indexOf(SC.stage === 'checks' ? 'checks' : SC.stage) + (SC.stage === 'checks' ? 1 : 0))) : -1;
+    const sc = SC ? (SC.status === 'failed' ? stageIdx : stageIdx) : -1;
+    const rep = SC && SC.report;
+    const sev = rep ? rep.severity : null;
+    const failed = SC && SC.status === 'failed';
+    o.pipe = PIPE.map((p, i) => { const done = i < sc || (sc >= 7 && !failed); const nowI = i === sc && sc < 7 && !failed; return { t: p[0], d: p[1], r: done ? (i === 3 && rep ? rep.findings.filter((x) => x.source !== 'llm').length + ' findings' : i === 2 && rep ? rep.injectionAttempts.length + ' hits' : i === 6 ? (SC && SC.charged ? '0.05' : 'not charged') : 'ok') : (nowI ? 'running' : ''), rc: done && i === 3 && sev && sev !== 'Low' ? 'var(--red)' : 'var(--lab)', bg: done ? 'var(--accF)' : 'transparent', bd: done ? 'var(--accF)' : (nowI ? 'var(--amberF)' : 'var(--line2)'), ck: done ? '1' : '0', fg: i <= sc ? 'var(--ink)' : 'var(--lab)' }; });
+    o.scanDone = !!(SC && (SC.status === 'done' || SC.status === 'failed'));
+    o.scanChip = !SC ? 'READY' : SC.status === 'done' ? (SC.charged ? 'DONE · CHARGED' : 'DONE · NOT CHARGED') : SC.status === 'failed' ? 'FAILED · NOT CHARGED' : SC.stage === 'sign' ? 'SIGN IN WALLET' : 'SCANNING';
+    o.scanChipC = !SC ? '' : SC.status === 'done' ? 'ok' : SC.status === 'failed' ? 'blk' : 'rev';
+    const sevC = sev === 'Low' ? 'var(--acc)' : sev === 'Medium' ? 'var(--amber)' : 'var(--red)';
+    const sevBg = sev === 'Low' ? 'var(--accSoft)' : sev === 'Medium' ? 'var(--amberSoft)' : 'var(--redSoft)';
+    o.resT = failed ? 'Not rated' : (sev || '—'); o.resC = failed ? 'var(--red)' : sevC; o.resBg = failed ? 'var(--redSoft)' : sevBg;
+    o.resLab = failed ? 'Scan failed · you were not charged' : (SC && SC.charged ? 'Rating posted · fee captured 0.05' : 'Rating posted');
+    o.resD = failed ? (SC.error || '') : rep ? rep.findings.length + ' findings · rating bound to codehash ' + short(rep.codehash) + (SC.verifyMsg ? ' · ' + SC.verifyMsg : '') : '';
+    o.scanOpen = !!(SC && SC.open); o.scanning = !!(SC && SC.status === 'running');
+    o.closeScan = () => A.closeScan && A.closeScan();
+    o.closeLabel = o.scanning ? 'Close: an unfinished scan is never charged' : 'Close';
+    o.scanTarget = SC && SC.input ? (SC.input.source ? 'pasted source' : labelOf(SC.input.target)) : '';
+    o.scanSub = SC ? (SC.stage === 'sign' ? 'Sign the EIP-3009 authorization: nothing moves yet' : 'EIP-3009 signature held, nothing moved until the rating posts') + (SC.scanId ? ' · scan ' + String(SC.scanId).slice(0, 10) : '') : '';
+    o.scanPose = failed ? 'blocked' : sc >= 7 ? (sev === 'Low' ? 'happy' : sev === 'Medium' ? 'scan' : 'blocked') : (sc >= 2 && sc <= 4 ? 'vigil' : 'scan');
+    o.scanMsg = failed ? 'Scan failed: ' + (SC.error || '') + ' You were not charged.' : sc >= 7 ? (sev === 'Low' ? 'Low. The vault will pay this code hash within your limits.' : sev === 'Medium' ? 'Medium. Payments to this code hash need your approval.' : sev + '. The vault will block every payment to this code hash.') : (SC && SC.stage === 'sign' ? 'Waiting for your signature…' : SC && SC.stage === 'verify' ? 'Recompiling your source and matching the deployed bytecode…' : SCANMSG[Math.max(0, Math.min(6, sc))]);
+    o.scanDotC = failed ? 'blk' : sc >= 7 ? (sev === 'Low' ? '' : sev === 'Medium' ? 'rev' : 'blk') : 'rev live';
+    const step = sc < 0 ? 0 : Math.min(sc, 7);
+    o.scanW = (step / 7 * 100).toFixed(0); o.scanPct = Math.round(step / 7 * 100) + '%';
+    o.pipeChips = PIPE.map((p, i) => ({ t: p[0], c: i < step ? 'ok' : (i === step && sc < 7 && !failed ? 'rev' : '') }));
+    {
+      const srcTxt = SC && SC.input && SC.input.source ? SC.input.source : null;
+      let lines = srcTxt ? srcTxt.split('\n').slice(0, 40) : (rep ? ['// ' + (rep.target || 'contract') + ' · ' + rep.sourceFrom + ' source', '// codehash ' + rep.codehash, ''].concat(rep.findings.slice(0, 10).map((f) => '[' + f.severity + '] ' + f.title + (f.location ? '  @ ' + f.location : ''))) : ['// fetching runtime bytecode and source…']);
+      const flagged = rep ? rep.findings.filter((f) => f.severity !== 'Low') : [];
+      o.codeLines = lines.map((t, i) => {
+        const hit = rep && !srcTxt ? (i >= 3 && rep.findings[i - 3] && rep.findings[i - 3].severity !== 'Low') : (rep ? flagged.some((f) => f.location && new RegExp('line ' + (i + 1) + '\\b').test(f.location)) : false);
+        const hf = hit && rep ? (srcTxt ? flagged.find((f) => f.location && new RegExp('line ' + (i + 1) + '\\b').test(f.location)) : rep.findings[i - 3]) : null;
+        const rev = hf && hf.severity === 'Medium';
+        return { n: i + 1, t: t || ' ', fc: hit ? (rev ? '#FFD38A' : '#FF9C8C') : (t.trim().indexOf('//') === 0 ? '#7c7c86' : '#D9D9DE'), bg: hit ? (rev ? 'rgba(255,197,92,.1)' : 'rgba(255,106,87,.12)') : 'transparent', bar: hit ? (rev ? '#FFC55C' : '#FF6A57') : 'transparent', tag: hf ? hf.id.split('-')[0] : '', cc: hit ? (rev ? 'rev' : 'blk') : '', co: hit ? '1' : '0' };
+      });
+    }
+    const RT = (D.registry && D.registry.ratings) || [];
+    o.ratings = RT.slice(0, 12).map((r) => ({ n: labelOf(r.target || '') || 'pasted source', h: short(r.codehash), r: String(r.severity).toUpperCase(), c: SEVC[r.severity] || '', s: (r.flags || []).join(' · ') || 'no flags', w: blk(r.blockNumber), open: go('report', r.reportHash) }));
+    o.ratingsEmpty = o.ratings.length === 0; o.ratingsNote = cfg.VIGIL_API_URL ? 'No ratings yet. The first paid scan posts one.' : 'Vigil is not connected (VIGIL_API_URL).';
+
+    // ---- report ----
+    {
+      const R = D.report && ctx.route && ctx.route.id ? D.report : (SC && SC.report) || null;
+      const rr = R || (RT[0] ? null : null);
+      const s2 = R ? R.severity : 'Unrated';
+      const colr = s2 === 'Low' ? 'var(--acc)' : s2 === 'Medium' ? 'var(--amber)' : s2 === 'Unrated' ? 'var(--mut)' : 'var(--red)';
+      const bgr = s2 === 'Low' ? 'var(--accSoft)' : s2 === 'Medium' ? 'var(--amberSoft)' : s2 === 'Unrated' ? 'var(--bg2)' : 'var(--redSoft)';
+      const det = R ? R.findings.filter((f) => f.source !== 'llm') : [];
+      const llm = R ? R.findings.filter((f) => f.source === 'llm') : [];
+      o.rp = {
+        bg: bgr, col: colr, rules: R ? R.rulesVersion : 'pick a rating', sev: R ? s2 : 'No report',
+        name: R ? labelOf(R.target || '') || 'Pasted source' : 'Open a report from Recent ratings', addr: R ? (R.target ? short(R.target) + ' · chain ' + R.chainId : 'source only') : '',
+        chips: R ? (s2 === 'Low' ? [{ t: 'vault pays within limits', c: 'ok' }] : s2 === 'Medium' ? [{ t: 'owner review on each payment', c: 'rev' }] : [{ t: 'vault blocks payments', c: 'blk' }, { t: 'strike on attempt', c: '' }]) : [],
+        codehash: R ? short(R.codehash) : '—', hash: R && ctx.route && ctx.route.id ? short(ctx.route.id) : (SC && SC.reportHash ? short(SC.reportHash) : '—'),
+        source: R ? ({ explorer: 'Verified on the explorer', verified: 'Verified by Vigil recompile', pasted: 'Pasted source (unproven)', none: 'Bytecode only' }[R.sourceFrom] || R.sourceFrom) : '—',
+        fee: R ? (R.txCapture ? '0.05 captured after rating' : 'not captured') : '—',
+        det: R ? (det.length ? det.reduce((m, f) => (['Low', 'Medium', 'High', 'Critical'].indexOf(f.severity) > ['Low', 'Medium', 'High', 'Critical'].indexOf(m) ? f.severity : m), 'Low') + ' · ' + det.length + ' findings' : 'no findings') : '—',
+        llm: R ? (R.llmStatus === 'ok' ? (llm.length ? '+' + llm.length + ' · may only add' : 'no additions') : R.llmStatus === 'skipped' ? 'not configured' : 'failed (closed)') : '—',
+        nFind: R ? String(R.findings.length) : '0', empty: !R || R.findings.length === 0, emptyTxt: R ? 'No findings. Low risk by every layer that ran.' : 'Pick a contract in Vigil · Recent ratings to read its full report.',
+        inj: R && R.injectionAttempts.length ? R.injectionAttempts.slice(0, 4).map((a) => '[' + a.where + '] ' + a.excerpt).join('\n') : 'No instructions aimed at reviewers were found.',
+        injChips: R ? R.injectionAttempts.slice(0, 4).map((a) => ({ t: a.where + ' · ' + a.rule, c: 'blk' })) : []
+      };
+      o.findings = R ? R.findings.map((f) => ({ t: f.title, s: String(f.severity).toUpperCase(), c: SEVC[f.severity] || '', src: f.source, d: f.explanation, code: (f.location ? 'location: ' + f.location + '\n' : '') + (f.fix ? 'fix: ' + f.fix : '') || ' ' })) : [];
+      void rr;
+    }
+
+    // ---- payees ----
+    const PY = (D.payees && D.payees.payees) || [];
+    o.payees = PY.map((p) => ({ n: labelOf(p.address), a: short(p.address), k: p.isContract ? 'contract' : 'EOA', r: p.isContract ? String(p.severity).toUpperCase() : 'no code', c: p.isContract ? (SEVC[p.severity] || '') : '', u: p.sessions.map((s) => nameOf(s)).join(', '), w: blk(p.firstBlock), remove: () => A.removePayee(p.address, p.sessions) }));
+    o.payeesEmpty = loaded && PY.length === 0;
+    o.pyAddr = this.setter('py', 'addr'); o.pyLabel = this.setter('py', 'label');
+    o.addPayee = () => { const f = this.form('py'); A.addPayee((f.addr || '').trim(), (f.label || '').trim(), agents.filter((a) => !a.revoked).map((a) => a.id)); };
+
+    // ---- trees ----
+    const TR = (D.trees && D.trees.trees) || [];
+    o.trees = TR.map((t) => {
+      const dead = !!t.revoked;
+      const kids = t.nodes.filter((n) => n.parent !== '0');
+      return { name: nameOf(t.sessionId), b: t.spentFmt + ' / ' + t.windowFmt, w: pct(t.spent, t.windowCap), c: dead ? 'blk' : 'ok', s: dead ? 'REVOKED' : (t.active ? 'ACTIVE' : 'INACTIVE'), bd: dead ? 'var(--redF)' : 'var(--line)', o: dead ? '.6' : '1', line: dead ? 'var(--redF)' : 'var(--line2)', dead: dead || !!ctx.readOnly, btn: dead ? 'Revoked' : 'Revoke tree', revoke: () => A.revokeTree(t.sessionId),
+        kids: kids.map((k) => { const kd = dead || k.revoked || !k.active; const c = kd ? 'blk' : (k.paused ? 'blk' : 'ok'); return { n: 'Node ' + k.id + ' · ' + short(k.agent), b: k.spentFmt + ' / ' + k.windowFmt, w: pct(k.spent, k.windowCap), c: c, s: dead ? 'killed' : k.revoked ? 'revoked' : k.paused ? 'paused' : (k.active ? 'active' : 'inactive'), col: COL[c], bc: c === 'blk' ? 'blk' : '', o: kd ? '.45' : '1' }; }) };
+    });
+    o.treesEmpty = loaded && TR.length === 0; o.treesAddr = short(cfg.TREES_ADDRESS || '') || 'not deployed'; o.treesCount = TR.length + ' tree' + (TR.length === 1 ? '' : 's');
+
+    // ---- settings ----
+    const sf = this.form('st');
+    o.st = { cap: cap > 0 ? cap.toFixed(2) : '', thr: prefs.approvalThreshold || '', tl: prefs.timelockDelay ? String(Math.round(Number(prefs.timelockDelay) / 60)) : '', guardian: own.guardian && own.guardian !== '0x0000000000000000000000000000000000000000' ? own.guardian : '',
+      setCap: this.setter('st', 'cap'), setThr: this.setter('st', 'thr'), setTl: this.setter('st', 'tl'), setGuardian: this.setter('st', 'guardian'),
+      save: () => A.saveSettings({ cap: sf.cap != null ? sf.cap : (cap > 0 ? cap.toFixed(2) : ''), approvalThreshold: sf.thr != null ? sf.thr : (prefs.approvalThreshold || ''), timelockThreshold: sf.thr != null ? sf.thr : (prefs.timelockThreshold || ''), timelockDelay: String(Math.round(Number(sf.tl != null ? sf.tl : (prefs.timelockDelay ? Number(prefs.timelockDelay) / 60 : 0)) * 60)), guardian: sf.guardian }) };
+    const al = prefs.alerts || {};
+    o.alerts = ALERTS.map((a, i) => { const on = al[i] == null ? a[2] : al[i]; return { t: a[0], d: a[1], on: on ? 'true' : 'false', flip: () => A.savePrefs({ alerts: Object.assign({}, al, { [i]: !on }) }) }; });
+    const lp = st.lp || 'Standard';
+    const mul = LADDER_PRESETS[lp];
+    const lf = this.form('ladder');
+    o.ladderPresets = SPEEDS.map((s) => ({ t: s, on: lp === s ? 'true' : 'false', pick: () => this.setState({ lp: s }) }));
+    o.ladderRows = DEF_LADDER.map((l) => ({ t: l[0], n: l[1], pp: l[2], pd: l[3], pr: l[4] ? (lp === 'Demo' ? 3 : Math.max(1, Math.ceil(l[4] * mul[0]))) + ' clean' : 'top', mt: l[5] ? (lp === 'Demo' ? '60 s' : dur(l[5] * mul[1])) : 'top', setPp: this.setter('ladder', 'pp' + l[0]), setPd: this.setter('ladder', 'pd' + l[0]) }));
+    o.saveLadder = () => A.setLadder(DEF_LADDER.map((l) => ({ perTxCap: lf['pp' + l[0]] || l[2], windowCap: lf['pd' + l[0]] || l[3], promoteAfter: l[4] ? (lp === 'Demo' ? 3 : Math.max(1, Math.ceil(l[4] * mul[0]))) : 0, minAge: l[5] ? (lp === 'Demo' ? 60 : Math.round(l[5] * mul[1])) : 0 })));
+
+    // ---- developers ----
+    const ex = ctx.explorer || '';
+    const ad = (a) => (a ? short(a) : 'not deployed');
+    const au = (a) => (a ? ex + '/address/' + a : '#');
+    o.addr = { vault: ad(cfg.VAULT_ADDRESS), vaultUrl: au(cfg.VAULT_ADDRESS), registry: ad(cfg.VIGIL_REGISTRY_ADDRESS), registryUrl: au(cfg.VIGIL_REGISTRY_ADDRESS), checkout: ad(cfg.VIGIL_CHECKOUT_ADDRESS), checkoutUrl: au(cfg.VIGIL_CHECKOUT_ADDRESS), trees: ad(cfg.TREES_ADDRESS), treesUrl: au(cfg.TREES_ADDRESS), lens: ad(cfg.LENS_ADDRESS), lensUrl: au(cfg.LENS_ADDRESS), trap: ad(cfg.REPORT_VAULT_ADDRESS), trapUrl: au(cfg.REPORT_VAULT_ADDRESS) };
+    o.appUrl = typeof window !== 'undefined' ? window.location.origin : ''; o.devSession = (agents[0] && agents[0].id) || cfg.DEMO_SESSION_ID || '1';
+    o.deployBlock = cfg.DEPLOY_BLOCK || '—'; o.chainIdTxt = String(ctx.chainId || '');
+
+    // ---- onboarding ----
+    {
+      const s1 = ctx.connected, s2 = s1 && !ctx.wrongChain, s3 = s2 && U(own.walletTusd8) > 0, s4 = s2 && U(own.balance) > 0;
+      const steps = [['1', 'Connect wallet', 'owner key, EIP-712 signatures', s1], ['2', 'Switch to ' + (ctx.chainName || 'Aevum'), 'chain ' + ctx.chainId + ' · legacy transactions', s2], ['3', 'Claim test funds', 'tQDAY + tUSD8 at faucet.qday.info', s3], ['4', 'Deposit', 'gasless, EIP-3009', s4]];
+      const cur = steps.findIndex((x) => !x[3]);
+      o.onboard = steps.map((x, i) => { const state = x[3] ? 'done' : i === cur ? 'now' : 'next'; return { n: x[0], t: x[1], d: x[2], s: state, c: state === 'done' ? 'ok' : state === 'now' ? 'rev' : '', bd: state === 'now' ? 'var(--accF)' : 'var(--line)', bg: state === 'now' ? 'var(--accSoft)' : 'transparent', ib: state === 'done' ? 'var(--accF)' : (state === 'now' ? 'var(--inv)' : 'transparent'), fc: state === 'done' ? 'var(--accInk)' : (state === 'now' ? 'var(--invInk)' : 'var(--lab)') }; });
+      o.onboardBtn = cur === 0 ? 'Connect wallet' : cur === 1 ? 'Switch network' : cur === 2 ? 'Open the faucet' : cur === 3 ? 'Deposit' : 'Go to the vault';
+      o.onboardGo = () => { if (cur === 0) A.connect(); else if (cur === 1) A.switchNetwork && A.switchNetwork(); else if (cur === 2) window.open('https://faucet.qday.info', '_blank'); else if (cur === 3) this.setState({ depositOpen: true, dkind: 'deposit' }, () => A.navigate('overview')); else A.navigate('overview'); };
+    }
+    return o;
+  }
+}
+</script>
+</body>
+</html>
