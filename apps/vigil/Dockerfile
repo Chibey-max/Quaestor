@@ -4,8 +4,12 @@ FROM node:22-bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip python3-venv ca-certificates \
  && rm -rf /var/lib/apt/lists/*
-RUN python3 -m venv /opt/slither && /opt/slither/bin/pip install --no-cache-dir slither-analyzer==0.11.3 solc-select==1.1.0 \
- && /opt/slither/bin/solc-select install 0.8.24 0.8.20 0.8.26 && /opt/slither/bin/solc-select use 0.8.24
+# solc for Slither comes straight from Solidity's GitHub releases: solc-select's version list
+# (binaries.soliditylang.org) answers 403 to some cloud builders, which broke the build on Fly.
+RUN python3 -m venv /opt/slither && /opt/slither/bin/pip install --no-cache-dir slither-analyzer==0.11.3 \
+ && apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* \
+ && curl -fsSL -o /usr/local/bin/solc https://github.com/ethereum/solidity/releases/download/v0.8.24/solc-static-linux \
+ && chmod +x /usr/local/bin/solc && solc --version
 ENV PATH="/opt/slither/bin:${PATH}" SLITHER_ENABLED=true NODE_ENV=production
 
 RUN corepack enable && corepack prepare pnpm@10.12.1 --activate
