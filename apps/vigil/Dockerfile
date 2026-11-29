@@ -26,4 +26,5 @@ USER vigil
 ENV VIGIL_DATA_DIR=/data VIGIL_PORT=8787
 EXPOSE 8787
 WORKDIR /app/apps/vigil
-CMD ["npx", "tsx", "src/main.ts"]
+# boot.mjs starts Vigil, then re-verifies our contracts from verify-bundle.json once it is healthy.
+CMD ["node", "boot.mjs"]
