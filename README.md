@@ -7,7 +7,7 @@ Built for Aevum Builder Challenge #1 (track: Native AI Assistants).
 - **Live app:** [quaestor-live.vercel.app](https://quaestor-live.vercel.app) · console at [/app](https://quaestor-live.vercel.app/app)
 - **Live demo, no wallet needed:** [quaestor-live.vercel.app/demo](https://quaestor-live.vercel.app/demo) → "Run the attack"
 - **Vigil API:** [quaestor-vigil.onrender.com/health](https://quaestor-vigil.onrender.com/health)
-- **Video (3 min):** _(link added at submission)_
+- **Video (3 min):** [youtu.be/1KTguNMPHgM](https://youtu.be/1KTguNMPHgM)
 
 You fund a vault in tUSD8 and give each AI agent a session. New agents start on probation with tiny limits. Clean payments raise their limits automatically; blocked attempts or rejected payments drop them (**Gradus**). Before an agent can pay any smart contract, **Vigil**, our paid AI risk scanner, rates that contract and writes the rating on-chain. The vault reads the rating and blocks, holds for review, or allows the payment. Agent purchases can be **held and captured on delivery**, like card payments.
 
