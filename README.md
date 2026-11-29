@@ -47,7 +47,8 @@ We read the READMEs of all 151 public challenge repos (Nov 28). About 96 are fix
 2. Every step links to the explorer.
 3. `cd contracts && forge test`: 125 Foundry tests (unit, fuzz, invariant; fork tests run when `AEVUM_RPC_URL` is set). `pnpm -r test`: 35 more for Vigil, the SDK and the agent tools, including source verification against a live anvil and a dogfood test that Vigil rates Quaestor's own contracts Low.
 4. `pnpm redteam`: 20 malicious contracts all rated High/Critical, 5 benign stay Low ([results](redteam/results.md)).
-5. `bash scripts/local-e2e.sh`: the whole stack on a local Shanghai anvil with no faucet. It runs the attack demo (11 assertions), an MCP stdio smoke test and the proof run (46 transactions covering every flow). See [docs/proof-31337.md](docs/proof-31337.md).
+5. With the local stack up (`E2E_BUILD_WEB=1 E2E_KEEP=1 bash scripts/local-e2e.sh`), `pnpm --filter @quaestor/web test:ui` drives the real UI in a browser with an injected wallet: connect, gasless deposit, approve, freeze, new session, paid Vigil scan, and the live attack demo.
+6. `bash scripts/local-e2e.sh`: the whole stack on a local Shanghai anvil with no faucet. It runs the attack demo (11 assertions), an MCP stdio smoke test and the proof run (46 transactions covering every flow). See [docs/proof-31337.md](docs/proof-31337.md).
 
 ## How it works
 
