@@ -1,0 +1,15 @@
+# Keep the Docker build context small: Vigil installs its own dependencies in the image.
+**/node_modules
+**/.next
+.git
+.env
+.env.*
+!.env.example
+.vercel
+contracts/out
+contracts/cache
+contracts/broadcast
+contracts/lib
+.e2e
+.vigil-data
+**/*.log
