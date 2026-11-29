@@ -68,6 +68,9 @@ set -a; source "$OUT/.env.local"; set +a
 ENV_FILE="$OUT/.env.local" npx tsx scripts/setup-demo.ts | tee "$OUT/setup.log"
 export DEMO_SESSION_ID=$(grep -oP 'DEMO_SESSION_ID=\K\d+' "$OUT/setup.log")
 
+if [ "${E2E_BUILD_WEB:-}" = 1 ]; then
+  (cd apps/web && NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_CHAIN_ID=31337 NEXT_PUBLIC_AEVUM_RPC_URL=http://127.0.0.1:8545 npx next build > "$OUT/web-build.log" 2>&1)
+fi
 start "cd apps/vigil && exec npx tsx src/main.ts" "$OUT/vigil.log"
 start "cd apps/web && NEXT_TELEMETRY_DISABLED=1 exec npx next start -p 3000 -H 127.0.0.1" "$OUT/web.log"
 for i in $(seq 1 90); do curl -sf http://127.0.0.1:8787/health >/dev/null && curl -sf http://127.0.0.1:3000/api/config >/dev/null && break; sleep 1; done
@@ -89,3 +92,8 @@ n=$(grep -oP '^\d+(?= transactions)' "$OUT/proof.log" || echo 0)
 echo "proof transactions: $n"
 [ "$n" -ge 40 ] || { echo "FAIL  fewer than 40 proof transactions"; exit 1; }
 echo "PASS  proof run"
+
+if [ "${E2E_KEEP:-}" = 1 ]; then
+  echo "stack is up: web http://127.0.0.1:3000 · vigil http://127.0.0.1:8787 · anvil :8545 (Ctrl+C to stop)"
+  while true; do sleep 3600; done
+fi
