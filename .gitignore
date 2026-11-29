@@ -17,3 +17,5 @@ contracts/deployments/31337.json
 .vercel
 .env*
 !.env.example
+contracts/broadcast/*/*/dry-run/
+.claude/
