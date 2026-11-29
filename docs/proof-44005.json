@@ -1,0 +1,265 @@
+{
+  "chainId": 44005,
+  "sessionId": "11",
+  "rows": [
+    {
+      "n": 1,
+      "flow": "Vault circuit breaker: 24 h outflow cap 5 tUSD8",
+      "result": "ok",
+      "tx": "0x02f4af970de3a2d10a247c104a0a7b1ac709f30d53475eba0f15af1ca71c8d7c",
+      "url": "https://explorer-test.qday.info/tx/0x02f4af970de3a2d10a247c104a0a7b1ac709f30d53475eba0f15af1ca71c8d7c"
+    },
+    {
+      "n": 2,
+      "flow": "Gasless deposit (EIP-3009 via relayer)",
+      "result": "Deposited",
+      "tx": "0x2f61474d8264784860b1a8dada81dad24b8dba6acd73fb7125ee5ec211fa3758",
+      "url": "https://explorer-test.qday.info/tx/0x2f61474d8264784860b1a8dada81dad24b8dba6acd73fb7125ee5ec211fa3758"
+    },
+    {
+      "n": 3,
+      "flow": "Session created (Earned, demo ladder, timelock)",
+      "result": "ok",
+      "tx": "0x3d8fa38b7846a369c0fd5a5bc00d8655c391e686e0b68006e6dea63422e08829",
+      "url": "https://explorer-test.qday.info/tx/0x3d8fa38b7846a369c0fd5a5bc00d8655c391e686e0b68006e6dea63422e08829"
+    },
+    {
+      "n": 4,
+      "flow": "Guardian set",
+      "result": "ok",
+      "tx": "0xbf1200ef297af1cd53a58eefe84c9b4851768163f893059bcdcd5592eb1f5fa4",
+      "url": "https://explorer-test.qday.info/tx/0xbf1200ef297af1cd53a58eefe84c9b4851768163f893059bcdcd5592eb1f5fa4"
+    },
+    {
+      "n": 5,
+      "flow": "Hold authorized at weather shop",
+      "result": "Paid",
+      "tx": "0x3cecebc9425a105cec6c87bffb87ecfccd890042f712b2da60fdf614d9b41217",
+      "url": "https://explorer-test.qday.info/tx/0x3cecebc9425a105cec6c87bffb87ecfccd890042f712b2da60fdf614d9b41217"
+    },
+    {
+      "n": 6,
+      "flow": "Hold captured on delivery (weather)",
+      "result": "Captured, clean",
+      "tx": "0xba07211e5d597908ef7c1b1bba5a953fb3dab05f00e90c23f23e6f5c5a366feb",
+      "url": "https://explorer-test.qday.info/tx/0xba07211e5d597908ef7c1b1bba5a953fb3dab05f00e90c23f23e6f5c5a366feb"
+    },
+    {
+      "n": 7,
+      "flow": "Hold authorized at news shop",
+      "result": "Paid",
+      "tx": "0xcee8cb4562a71ca91d392cc11e2e2eec99d88c73b63198d2c2b5c2717eb176ab",
+      "url": "https://explorer-test.qday.info/tx/0xcee8cb4562a71ca91d392cc11e2e2eec99d88c73b63198d2c2b5c2717eb176ab"
+    },
+    {
+      "n": 8,
+      "flow": "Hold captured on delivery (news)",
+      "result": "Captured, clean",
+      "tx": "0x5a8fd5ffeafc4632c87853a9cd7d07a07669e21d11a337c336674172dcb8bad3",
+      "url": "https://explorer-test.qday.info/tx/0x5a8fd5ffeafc4632c87853a9cd7d07a07669e21d11a337c336674172dcb8bad3"
+    },
+    {
+      "n": 9,
+      "flow": "Hold authorized at prices shop",
+      "result": "Paid",
+      "tx": "0xd237a2e2673f4098f547e30afad918540d0ad526ae33e04f37eda2ac35e8bc9a",
+      "url": "https://explorer-test.qday.info/tx/0xd237a2e2673f4098f547e30afad918540d0ad526ae33e04f37eda2ac35e8bc9a"
+    },
+    {
+      "n": 10,
+      "flow": "Hold captured on delivery (prices)",
+      "result": "Captured, promoted to tier 1",
+      "tx": "0xfb9bee34754147971b4026b19cee408d094c4b078d059421df604226907bf092",
+      "url": "https://explorer-test.qday.info/tx/0xfb9bee34754147971b4026b19cee408d094c4b078d059421df604226907bf092"
+    },
+    {
+      "n": 11,
+      "flow": "Signed payment (PaymentIntent via relayer)",
+      "result": "Paid",
+      "tx": "0x59d46c268c6671b7beef83be6e114f148a9efdabf836b44f57f80f5763450bbf",
+      "url": "https://explorer-test.qday.info/tx/0x59d46c268c6671b7beef83be6e114f148a9efdabf836b44f57f80f5763450bbf"
+    },
+    {
+      "n": 12,
+      "flow": "Hold authorized (to be voided)",
+      "result": "Paid",
+      "tx": "0xd1d31e70b4f33ee5507ed202016033bd53b01496427e6b23b82e3a6f1a55edec",
+      "url": "https://explorer-test.qday.info/tx/0xd1d31e70b4f33ee5507ed202016033bd53b01496427e6b23b82e3a6f1a55edec"
+    },
+    {
+      "n": 13,
+      "flow": "Hold voided by merchant, budget returned",
+      "result": "Voided",
+      "tx": "0x39f3bc176048dac2b1c481d08a58b576bd93eb4b4c4b1740129fcb6726ba4040",
+      "url": "https://explorer-test.qday.info/tx/0x39f3bc176048dac2b1c481d08a58b576bd93eb4b4c4b1740129fcb6726ba4040"
+    },
+    {
+      "n": 14,
+      "flow": "Vigil rating posted: VigilRegistry (dogfood)",
+      "result": "Low",
+      "tx": "0x0613f5878614b8c98f69f20911457d9a738009979b094cd5a755fab8b745e279",
+      "url": "https://explorer-test.qday.info/tx/0x0613f5878614b8c98f69f20911457d9a738009979b094cd5a755fab8b745e279"
+    },
+    {
+      "n": 15,
+      "flow": "Vigil rating posted: VigilCheckout (dogfood)",
+      "result": "High",
+      "tx": "0x22d9481dad0b704d9ead203a5e68635a5ca30fde4b609cfbf720e14d0158e6fa",
+      "url": "https://explorer-test.qday.info/tx/0x22d9481dad0b704d9ead203a5e68635a5ca30fde4b609cfbf720e14d0158e6fa"
+    },
+    {
+      "n": 16,
+      "flow": "Vigil rating posted: QuaestorLens (dogfood)",
+      "result": "Low",
+      "tx": "0x25ab9b720bb6444790aeb6367603ef61b1d7c36ffd8323bbc0e821711d699e7c",
+      "url": "https://explorer-test.qday.info/tx/0x25ab9b720bb6444790aeb6367603ef61b1d7c36ffd8323bbc0e821711d699e7c"
+    },
+    {
+      "n": 17,
+      "flow": "Payment to ReportVault (rated Critical)",
+      "result": "Blocked (RiskyContract), demoted 1→0",
+      "tx": "0x3dd0c8e893fe8e53495333eee61450b1d91ba3ff4bf30a8e964d47fd54e1e976",
+      "url": "https://explorer-test.qday.info/tx/0x3dd0c8e893fe8e53495333eee61450b1d91ba3ff4bf30a8e964d47fd54e1e976"
+    },
+    {
+      "n": 18,
+      "flow": "Payment to attacker wallet",
+      "result": "Blocked (PayeeNotAllowed), demoted 0→0",
+      "tx": "0x661626567d2bea6b7eb7496ed3abbe4cd121b62e28d732591fc470622973812c",
+      "url": "https://explorer-test.qday.info/tx/0x661626567d2bea6b7eb7496ed3abbe4cd121b62e28d732591fc470622973812c"
+    },
+    {
+      "n": 19,
+      "flow": "Owner resumes the session (clears strikes)",
+      "result": "ok",
+      "tx": "0x27d0e6351017bd0e156604e0c3b2ddae7ae8c06d6d681cbc26d1a5bf68660f4d",
+      "url": "https://explorer-test.qday.info/tx/0x27d0e6351017bd0e156604e0c3b2ddae7ae8c06d6d681cbc26d1a5bf68660f4d"
+    },
+    {
+      "n": 20,
+      "flow": "Owner sets tier (manual override, logged)",
+      "result": "ok",
+      "tx": "0x723610000b432e34134b55f3c99a7e764ba1eb03bb8667eefaf0871d343e9852",
+      "url": "https://explorer-test.qday.info/tx/0x723610000b432e34134b55f3c99a7e764ba1eb03bb8667eefaf0871d343e9852"
+    },
+    {
+      "n": 21,
+      "flow": "Over-cap request → approval inbox",
+      "result": "NeedsApproval (OverPerTxCap)",
+      "tx": "0x158b30a7b82cdbfb18ecafffe0c793add167b2e913566076e8f4089b26d27781",
+      "url": "https://explorer-test.qday.info/tx/0x158b30a7b82cdbfb18ecafffe0c793add167b2e913566076e8f4089b26d27781"
+    },
+    {
+      "n": 22,
+      "flow": "Owner approves (above timelock: queued)",
+      "result": "Queued",
+      "tx": "0x96762fc7f69338a61808e4e2f09984d0487e37e94571e0c8b9b9f237ce63df83",
+      "url": "https://explorer-test.qday.info/tx/0x96762fc7f69338a61808e4e2f09984d0487e37e94571e0c8b9b9f237ce63df83"
+    },
+    {
+      "n": 23,
+      "flow": "Second over-cap request",
+      "result": "NeedsApproval (OverPerTxCap)",
+      "tx": "0x2181e6f9136f8d4d0fe59bf21ed9d021b081e87aa880288e96551a5cb3612431",
+      "url": "https://explorer-test.qday.info/tx/0x2181e6f9136f8d4d0fe59bf21ed9d021b081e87aa880288e96551a5cb3612431"
+    },
+    {
+      "n": 24,
+      "flow": "Owner approves (queued)",
+      "result": "Queued",
+      "tx": "0x72a1ad4cfe1c170172125a4d718eff3b6ff08d1f9e96ab4c5504d1cce67bb7a6",
+      "url": "https://explorer-test.qday.info/tx/0x72a1ad4cfe1c170172125a4d718eff3b6ff08d1f9e96ab4c5504d1cce67bb7a6"
+    },
+    {
+      "n": 25,
+      "flow": "Owner cancels the queued payment",
+      "result": "Cancelled",
+      "tx": "0xd886c88fa53d036db1f2fa07d7909d677aefed90278bde6147fa221388707694",
+      "url": "https://explorer-test.qday.info/tx/0xd886c88fa53d036db1f2fa07d7909d677aefed90278bde6147fa221388707694"
+    },
+    {
+      "n": 26,
+      "flow": "Third over-cap request",
+      "result": "NeedsApproval (OverPerTxCap)",
+      "tx": "0xffdf4202fbbaa3702865e21c0dec7bb7cc27382675298d72137b52bfdf41b5b8",
+      "url": "https://explorer-test.qday.info/tx/0xffdf4202fbbaa3702865e21c0dec7bb7cc27382675298d72137b52bfdf41b5b8"
+    },
+    {
+      "n": 27,
+      "flow": "Owner rejects (counts as a strike)",
+      "result": "Rejected, strike",
+      "tx": "0x970763dc51e7e3d9b66e1d58bbe84b67f1d8e2fda7c05f6024a775b727efda9f",
+      "url": "https://explorer-test.qday.info/tx/0x970763dc51e7e3d9b66e1d58bbe84b67f1d8e2fda7c05f6024a775b727efda9f"
+    },
+    {
+      "n": 28,
+      "flow": "Timelock passed: anyone executes the queued payment",
+      "result": "Executed",
+      "tx": "0x44ca637ff532d7a0ead08354a65397ea5dc046aae4ea7c85c84c4a931b250720",
+      "url": "https://explorer-test.qday.info/tx/0x44ca637ff532d7a0ead08354a65397ea5dc046aae4ea7c85c84c4a931b250720"
+    },
+    {
+      "n": 29,
+      "flow": "Task grant: 0.80 at the price shop for 2 h",
+      "result": "ok",
+      "tx": "0x20a52eadd8dbddd59be0f8ae12744468905257eaf20ae7f92420adcc80014fa3",
+      "url": "https://explorer-test.qday.info/tx/0x20a52eadd8dbddd59be0f8ae12744468905257eaf20ae7f92420adcc80014fa3"
+    },
+    {
+      "n": 30,
+      "flow": "Payment from the task grant",
+      "result": "Paid",
+      "tx": "0x8eca907fe8a80450dc4c5b7963d1e939eea373e787714f5be12eb4ecd5da8dab",
+      "url": "https://explorer-test.qday.info/tx/0x8eca907fe8a80450dc4c5b7963d1e939eea373e787714f5be12eb4ecd5da8dab"
+    },
+    {
+      "n": 31,
+      "flow": "Freeze All",
+      "result": "Frozen",
+      "tx": "0x5cb330bf9ebf22df7c52dd124d5b16e7be67e9ba2cd4a568fca0ffa0b6642b00",
+      "url": "https://explorer-test.qday.info/tx/0x5cb330bf9ebf22df7c52dd124d5b16e7be67e9ba2cd4a568fca0ffa0b6642b00"
+    },
+    {
+      "n": 32,
+      "flow": "Agent payment while frozen",
+      "result": "Blocked (Frozen)",
+      "tx": "0xaac390b6f62f5512931cc312b3bb4f0013ef006f7e6c1270423189b99d785cbf",
+      "url": "https://explorer-test.qday.info/tx/0xaac390b6f62f5512931cc312b3bb4f0013ef006f7e6c1270423189b99d785cbf"
+    },
+    {
+      "n": 33,
+      "flow": "Owner withdraws while frozen",
+      "result": "Withdrawn",
+      "tx": "0x4ebf8292930f1e9a7aedc4c707d8cce16899bca64bff75fa493811a24d37fff7",
+      "url": "https://explorer-test.qday.info/tx/0x4ebf8292930f1e9a7aedc4c707d8cce16899bca64bff75fa493811a24d37fff7"
+    },
+    {
+      "n": 34,
+      "flow": "Unfreeze",
+      "result": "Unfrozen",
+      "tx": "0xba351147befe5dd6b6dab938085c7937c84cffd9208572fdaa0cbc6d1d408696",
+      "url": "https://explorer-test.qday.info/tx/0xba351147befe5dd6b6dab938085c7937c84cffd9208572fdaa0cbc6d1d408696"
+    },
+    {
+      "n": 35,
+      "flow": "Agent key rotated (tier and history kept)",
+      "result": "ok",
+      "tx": "0xb7842d23ce89e170b486db4494581c07fe05e9250d94b3509f25e16a1fe91207",
+      "url": "https://explorer-test.qday.info/tx/0xb7842d23ce89e170b486db4494581c07fe05e9250d94b3509f25e16a1fe91207"
+    },
+    {
+      "n": 36,
+      "flow": "Payment with the new key",
+      "result": "Paid",
+      "tx": "0x27138f7d9a433b7e5dd2c07a2ec1cdb8008fff49f6547135d5d0041db2525cb8",
+      "url": "https://explorer-test.qday.info/tx/0x27138f7d9a433b7e5dd2c07a2ec1cdb8008fff49f6547135d5d0041db2525cb8"
+    },
+    {
+      "n": 37,
+      "flow": "Session revoked",
+      "result": "Revoked",
+      "tx": "0x3b3c77ca169a2df734e9a36801fc6a60166d76dc3f4ba69e323ec86be410b5f7",
+      "url": "https://explorer-test.qday.info/tx/0x3b3c77ca169a2df734e9a36801fc6a60166d76dc3f4ba69e323ec86be410b5f7"
+    }
+  ]
+}
