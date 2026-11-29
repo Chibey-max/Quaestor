@@ -28,7 +28,8 @@
     "vitest": "3.2.7",
     "@quaestor/aevum": "workspace:*",
     "@quaestor/sdk": "workspace:*",
-    "viem": "2.31.7"
+    "viem": "2.31.7",
+    "htmlparser2": "9.1.0"
   },
   "type": "module"
 }
