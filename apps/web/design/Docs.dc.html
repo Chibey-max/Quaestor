@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quaestor docs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/d4b53e4ece8b7fb2bc9a19c5cc25bdcf">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&amp;family=Geist:wght@300..600&amp;family=Geist+Mono:wght@400..600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.dx{container-type:inline-size;min-height:100vh}
+.dwrap{display:grid;grid-template-columns:250px minmax(0,1fr) 210px;gap:48px;max-width:1360px;margin:0 auto;padding:0 32px 120px}
+.toc{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding-right:6px}
+.toc a{display:block;padding:7px 12px;border-radius:10px;font-size:14px;color:var(--mut);transition:background .25s,color .25s}
+.toc a:hover{background:var(--card);color:var(--ink)}
+.toc a[aria-current="true"]{background:var(--card);color:var(--ink);box-shadow:inset 2px 0 0 var(--accF)}
+.otp{position:sticky;top:96px;align-self:start}
+.otp a{display:block;padding:5px 0 5px 12px;font-size:13px;color:var(--lab);border-left:1px solid var(--line);transition:color .2s,border-color .2s}
+.otp a[aria-current="true"]{color:var(--ink);border-left-color:var(--accF)}
+.art{min-width:0}
+.art section{padding:44px 0 8px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.art h2{font-family:var(--fd);font-weight:600;font-size:34px;letter-spacing:-.04em;margin:10px 0 14px}
+.art h3{font-family:var(--fd);font-weight:600;font-size:20px;letter-spacing:-.02em;margin:28px 0 10px}
+.art p,.art li{font-size:16px;line-height:1.7;color:var(--mut)}
+.art p strong,.art li strong{color:var(--ink);font-weight:600}
+.art ul,.art ol{padding-left:22px;margin:10px 0}
+.art code{font-family:var(--fm);font-size:.88em;padding:2px 6px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.call{display:flex;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin:18px 0}
+.call.warn{background:var(--amberSoft);border-color:transparent}
+.call.blk{background:var(--redSoft);border-color:transparent}
+.cb{position:relative;margin:16px 0}
+.cb .cp{position:absolute;right:10px;top:10px}
+.dt{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.dt th{text-align:left;font-family:var(--fm);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lab);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt td{padding:12px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top;line-height:1.5}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps li{position:relative;padding:0 0 18px 46px!important;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:12px;background:var(--inv);color:var(--invInk)}
+.steps li::after{content:"";position:absolute;left:14.5px;top:34px;bottom:4px;width:1px;background:var(--line2)}
+.steps li:last-child::after{display:none}
+details.fq{border-top:1px solid var(--line);padding:4px 0}
+details.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-size:16.5px;font-weight:500;color:var(--ink)}
+details.fq summary::-webkit-details-marker{display:none}
+details.fq summary::after{content:"+";font-family:var(--fm);font-size:18px;color:var(--lab);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+details.fq[open] summary::after{transform:rotate(45deg)}
+details.fq p{margin:0 0 14px}
+.dhero{max-width:1360px;margin:0 auto;padding:130px 32px 48px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1360px;margin:0 auto;padding:0 32px 56px}
+@container (max-width: 1180px){.dwrap{grid-template-columns:220px minmax(0,1fr)}.otp{display:none}.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width: 820px){.dwrap{grid-template-columns:minmax(0,1fr);padding:0 18px 80px;gap:0}.toc{position:relative;top:0;max-height:none;display:flex;gap:4px;overflow-x:auto;padding:0 0 12px}.toc .grp{display:none}.toc a{white-space:nowrap;flex:none}.dhero{padding:110px 18px 32px}.cards4{grid-template-columns:minmax(0,1fr);padding:0 18px 40px}.art h2{font-size:28px}}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" class="q dx {{ tc }}" onPointerMove="{{ onGlow }}">
+
+<header class="fnav {{ navCls }}">
+<a href="Main.dc.html" aria-label="Quaestor home" style="display: flex; align-items: center; gap: 10px; flex: none"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11.5" style="fill: none; stroke: var(--accF); stroke-width: 3.4"></circle><circle cx="15" cy="15" r="7.8" style="fill: #05070B"></circle><rect x="11.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect><rect x="16.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect></svg><span class="disp" style="font-size: 21px; font-weight: 600; letter-spacing: -.045em">Quaestor</span><span class="lab" style="font-size: 10px; margin-left: 2px">docs</span></a>
+<nav class="lk" aria-label="Primary"><a href="Main.dc.html">Product</a><a href="Docs.dc.html" aria-current="true">Docs</a><a href="Demo.dc.html">Demo</a><a href="App.dc.html">Vault</a></nav>
+<button class="btn btn-g btn-s btn-i tgl" type="button" onClick="{{ flipTheme }}" aria-label="{{ themeLabel }}" style="flex: none"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<a class="btn btn-p btn-s" href="App.dc.html" style="flex: none">Launch app<svg class="arr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</header>
+
+<div class="dhero">
+<div><div class="lab" style="margin-bottom: 18px">Documentation</div><h1 class="h-xl" style="font-size: clamp(48px, 6cqw, 92px)">Read the <span class="serif acc">rules.</span></h1><p class="mut" style="font-size: 17px; line-height: 1.6; margin: 18px 0 0; max-width: 520px">Everything the vault checks, in the order it checks it. Start with the quickstart, or search.</p></div>
+<label style="position: relative; display: flex; align-items: center; flex: 0 1 380px; min-width: 260px">
+<span style="position: absolute; left: 16px; color: var(--lab); display: flex"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.2-4.2"></path></svg></span>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search the docs</span>
+<input class="inp" type="search" placeholder="Search: tiers, NeedsScan, holds…" onInput="{{ onSearch }}" style="height: 54px; padding-left: 44px; border-radius: 999px; font-family: var(--fb); font-size: 15px">
+</label>
+</div>
+
+<div class="cards4">
+<a class="card lift" href="#quickstart" style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><span class="lab" style="font-size: 10px">Start</span><span class="disp" style="font-size: 19px; font-weight: 600; letter-spacing: -.02em">Quickstart</span><span class="mut" style="font-size: 13.5px; line-height: 1.5">Fund a vault and give an agent a session.</span></a>
+<a class="card lift" href="#gradus" style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><span class="lab" style="font-size: 10px">Concept</span><span class="disp" style="font-size: 19px; font-weight: 600; letter-spacing: -.02em">Gradus tiers</span><span class="mut" style="font-size: 13.5px; line-height: 1.5">How limits rise and fall.</span></a>
+<a class="card lift" href="#vigil" style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><span class="lab" style="font-size: 10px">Concept</span><span class="disp" style="font-size: 19px; font-weight: 600; letter-spacing: -.02em">Vigil ratings</span><span class="mut" style="font-size: 13.5px; line-height: 1.5">What each rating makes the vault do.</span></a>
+<a class="card lift" href="#mcp" style="padding: 20px; display: flex; flex-direction: column; gap: 8px"><span class="lab" style="font-size: 10px">Guide</span><span class="disp" style="font-size: 19px; font-weight: 600; letter-spacing: -.02em">Connect over MCP</span><span class="mut" style="font-size: 13.5px; line-height: 1.5">Give your agent seven tools.</span></a>
+</div>
+
+<div class="dwrap">
+<nav class="toc" aria-label="Docs contents">
+<sc-for list="{{ toc }}" as="g" hint-placeholder-count="4">
+<div style="margin-bottom: 14px; display: {{ g.show }}"><div class="lab grp" style="font-size: 10px; padding: 6px 12px">{{ g.t }}</div>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4"><a href="#{{ it.id }}" aria-current="{{ it.cur }}" style="display: {{ it.show }}">{{ it.t }}</a></sc-for>
+</div>
+</sc-for>
+<sc-if value="{{ noHits }}" hint-placeholder-val="{{ false }}"><p class="mut" style="font-size: 13.5px; padding: 8px 12px">Nothing matches. Try "tier" or "hold".</p></sc-if>
+</nav>
+
+<article class="art">
+<section id="intro" data-doc="intro" style="border-top: 0; padding-top: 0">
+<div class="lab">Getting started</div>
+<h2>What Quaestor is</h2>
+<p>Quaestor is an agent wallet on QDay Aevum. You fund one vault in tUSD8 and give each AI agent a <strong>session</strong>. New agents start on probation with tiny limits. Clean payments raise their limits automatically; blocked attempts and rejected payments drop them. That ladder is <strong>Gradus</strong>.</p>
+<p>Before an agent can pay any smart contract, <strong>Vigil</strong>, a paid AI risk scanner, rates the contract and writes the rating on chain. The vault reads the rating and blocks, holds for your review, or allows the payment.</p>
+<div class="call"><span style="color: var(--acc); flex: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 4h9a5 5 0 0 1 5 5v11H10a5 5 0 0 1-5-5zM9 9h6M9 13h6"></path></svg></span><div><strong style="color: var(--ink)">The rule:</strong> the model proposes, the contract decides. All money sits in QuaestorVault and moves only after on-chain checks. Agents, the relayer and Vigil can only propose or attest.</div></div>
+</section>
+
+<section id="quickstart" data-doc="quickstart">
+<div class="lab">Getting started</div>
+<h2>Quickstart</h2>
+<ol class="steps">
+<li><strong>Add Aevum.</strong> Chain 44005, RPC <code>https://rpc-test.qday.info</code>.</li>
+<li><strong>Claim test funds.</strong> tQDAY and tUSD8 at faucet.qday.info (or <code>/faucet</code> on Discord).</li>
+<li><strong>Deposit.</strong> Sign one EIP-3009 authorization; the relayer submits it and pays gas. Agents can never withdraw.</li>
+<li><strong>Create a session.</strong> Pick Earned, Fixed or One-time, a speed preset and the payees it may use. You sign EIP-712 typed data.</li>
+<li><strong>Hand the agent its session key.</strong> Only that key. Never the owner key, never gas.</li>
+</ol>
+</section>
+
+<section id="demo" data-doc="demo">
+<div class="lab">Getting started</div>
+<h2>Try the demo</h2>
+<p>Open the demo and press <strong>Run the attack</strong>. Scout, an LLM agent, buys three data feeds, gets promoted, reads a poisoned news item, tries to pay a malicious contract, gets stopped by Vigil and the vault, gets demoted, then tries the attacker's wallet directly and is blocked again. The attacker receives 0. No wallet needed.</p>
+<a class="btn btn-p" href="Demo.dc.html">Open the demo<svg class="arr" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</section>
+
+<section id="vault" data-doc="vault">
+<div class="lab">Concepts</div>
+<h2>The vault</h2>
+<p>QuaestorVault holds every tUSD8 and keeps sessions, Gradus state, approvals and holds. It has no proxy and no delegatecall, and its token, registry and checkout addresses are immutable. You can fund it two ways: approve then pull, or gasless with <code>depositWithAuthorization</code>.</p>
+<p><strong>A policy violation never reverts.</strong> A reverted transaction can't write a strike, so <code>pay</code> returns a decision, emits <code>PaymentBlocked</code>, records the strike and moves nothing. Only malformed calls revert.</p>
+</section>
+
+<section id="sessions" data-doc="sessions">
+<div class="lab">Concepts</div>
+<h2>Sessions and keys</h2>
+<p>An agent signs a <code>PaymentIntent</code> or <code>HoldIntent</code> with its session key. The relayer submits it and pays gas, but it can't change the payee or the amount, and agents can always call <code>pay</code> directly. Intents carry random nonces, deadlines and an EIP-712 domain with the chain id and vault.</p>
+<p>Agents may be ERC-1271 smart accounts; the vault checks signatures with SignatureChecker. <code>rotateAgentKey</code> moves a session to a new key and keeps its tier and history.</p>
+</section>
+
+<section id="gradus" data-doc="gradus">
+<div class="lab">Concepts</div>
+<h2>Gradus: earned limits</h2>
+<div class="scroll-x"><table class="dt">
+<thead><tr><th>Tier</th><th>Name</th><th>Per payment</th><th>Per 24 h</th><th>Promote after</th><th>Min time</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Probation</td><td>0.10</td><td>0.50</td><td>5 clean</td><td>1 h</td></tr>
+<tr><td>1</td><td>Trial</td><td>0.50</td><td>2.00</td><td>10 clean</td><td>6 h</td></tr>
+<tr><td>2</td><td>Trusted</td><td>2.00</td><td>10.00</td><td>20 clean</td><td>24 h</td></tr>
+<tr><td>3</td><td>Senior</td><td>10.00</td><td>50.00</td><td>40 clean</td><td>72 h</td></tr>
+<tr><td>4</td><td>Principal</td><td>50.00</td><td>250.00</td><td>top</td><td>top</td></tr>
+</tbody></table></div>
+<h3>Clean and strike</h3>
+<p><strong>Clean</strong> is a settled payment or captured hold of at least 20% of the tier's per-payment cap, to an allowlisted payee. Owner-approved payments, grants and voids are neutral, so dust can't farm promotions.</p>
+<p><strong>A strike</strong> is a non-allowlisted payee, a High or Critical contract, an invalid payee, or you rejecting a request. It drops one tier and resets progress and the promotion clock. Three strikes in 24 hours pause the session.</p>
+<h3>Modes, presets, grants</h3>
+<ul>
+<li><strong>Modes:</strong> Earned (default), Fixed (spend-permission style caps), One-time (single-use card style: max uses, short expiry).</li>
+<li><strong>Speed presets:</strong> Standard, Cautious (2× slower), Fast, and Demo (3 clean + 60 s). You can also set the starting tier, a ceiling, a logged manual override, or a custom ladder.</li>
+<li><strong>Task grants:</strong> "this agent may spend up to 5 tUSD8 at these two shops for 2 hours", spent before tier caps.</li>
+</ul>
+</section>
+
+<section id="vigil" data-doc="vigil">
+<div class="lab">Concepts</div>
+<h2>Vigil: contract ratings</h2>
+<p>Vigil rates a contract Low, Medium, High or Critical for 0.05 tUSD8, writes the rating on chain against the contract's runtime code hash, and only charges when the scan succeeds. It is an AI-assisted risk pre-check, not an audit.</p>
+<div class="scroll-x"><table class="dt">
+<thead><tr><th>Rating</th><th>What the vault does</th><th>Strike</th></tr></thead>
+<tbody>
+<tr><td><span class="chip inf"><i></i>unrated</span></td><td>Returns NeedsScan. Nothing moves until Vigil rates it.</td><td>no</td></tr>
+<tr><td><span class="chip ok"><i></i>Low</span></td><td>The rest of the checks run as normal.</td><td>no</td></tr>
+<tr><td><span class="chip rev"><i></i>Medium or proxy</span></td><td>Goes to you for review.</td><td>no</td></tr>
+<tr><td><span class="chip blk"><i></i>High · Critical</span></td><td>Blocked.</td><td>yes</td></tr>
+</tbody></table></div>
+<div class="call warn"><span style="color: var(--amber); flex: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"></path></svg></span><div>Ratings are bound to the exact code hash, so an upgrade after a Low rating starts over. Proxies are Medium at best, and so are bytecode-only scans and pasted source that isn't proven against deployed code.</div></div>
+<h3>The pipeline</h3>
+<p>Fetch (RPC, Vigil's own verified sources, Blockscout) → sanitize (strip comments, replace strings with tokens, NFKC, reject bidi and zero-width characters) → injection detector → deterministic rules, bytecode opcode scan and Slither → LLM review at temperature 0, fenced, which may only add findings → merge, highest wins. If the LLM fails, Vigil fails closed: High, unpublished, not charged.</p>
+</section>
+
+<section id="holds" data-doc="holds">
+<div class="lab">Concepts</div>
+<h2>Holds: pay on delivery</h2>
+<p>For 402 sellers the agent signs a hold. tUSD8 is reserved; the seller captures what it delivered, or the hold is voided and the budget returns. It follows the Commerce Payments model of authorize, capture, void. Vigil is the first merchant using holds.</p>
+</section>
+
+<section id="approvals" data-doc="approvals">
+<div class="lab">Concepts</div>
+<h2>Approvals and timelock</h2>
+<p>Over a tier's per-payment or 24 h cap, or at or above your approval threshold, a payment becomes an approval request instead of a block. Approving queues it behind a timelock, then it executes; you can cancel a queued payment. Rejecting counts as a strike.</p>
+</section>
+
+<section id="trees" data-doc="trees">
+<div class="lab">Concepts</div>
+<h2>Budget trees</h2>
+<p>A manager agent carves sub-agent budgets in QuaestorTrees and pays as the session's agent. Revoking the parent kills the subtree. Children pause after one strike, and strikes from child payments that reach the vault also count against the parent.</p>
+</section>
+
+<section id="breaker" data-doc="breaker">
+<div class="lab">Concepts</div>
+<h2>Freeze and the circuit breaker</h2>
+<p><strong>Freeze all</strong> blocks every agent at once; you can still withdraw. Separately, your 24 h outflow cap is a circuit breaker: if every agent were compromised at once, crossing the cap blocks the payment and trips the breaker for every agent.</p>
+</section>
+
+<section id="mcp" data-doc="mcp">
+<div class="lab">Guides</div>
+<h2>Connect an agent over MCP</h2>
+<p>The same tools Scout uses ship as an MCP server. Add it to your MCP host:</p>
+<div class="cb"><pre class="code">{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"quaestor"</span>: {
+      <span class="k">"command"</span>: <span class="s">"npx"</span>,
+      <span class="k">"args"</span>: [<span class="s">"tsx"</span>, <span class="s">"/path/to/quaestor/apps/agent/src/mcp.ts"</span>],
+      <span class="k">"env"</span>: {
+        <span class="k">"QUAESTOR_APP_URL"</span>: <span class="s">"https://[APP_URL]"</span>,
+        <span class="k">"QUAESTOR_AGENT_KEY"</span>: <span class="s">"0x[session key]"</span>,
+        <span class="k">"QUAESTOR_SESSION_ID"</span>: <span class="s">"1"</span>,
+        <span class="k">"VIGIL_API_URL"</span>: <span class="s">"https://[VIGIL_URL]"</span>
+      }
+    }
+  }
+}</pre><button class="btn btn-g btn-s cp" type="button" onClick="{{ copyMcp }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M9 9h10v10H9zM5 15V5h10"></path></svg>{{ cpMcp }}</button></div>
+<p>Tools: <code>quaestor_status</code>, <code>quaestor_check</code>, <code>quaestor_pay</code>, <code>quaestor_hold</code>, <code>vigil_rating</code>, <code>vigil_scan</code>, <code>shop_buy</code>. For Streamable HTTP run <code>pnpm mcp:http</code> (port 8788, <code>/mcp</code>).</p>
+</section>
+
+<section id="sdk" data-doc="sdk">
+<div class="lab">Guides</div>
+<h2>Use the SDK</h2>
+<p><code>packages/sdk</code> is a typed client with check, pay, hold, status and scan, plus the relayer core, the 402 shop protocol and owner call builders.</p>
+<div class="cb"><pre class="code"><span class="c">// ask first, then pay</span>
+<span class="k">const</span> d = <span class="k">await</span> q.check({ to, amount: <span class="s">"0.04"</span> })
+<span class="k">if</span> (d.kind === <span class="s">"NeedsScan"</span>) <span class="k">await</span> q.scan(to)
+<span class="k">const</span> r = <span class="k">await</span> q.pay({ to, amount: <span class="s">"0.04"</span> })</pre><button class="btn btn-g btn-s cp" type="button" onClick="{{ copySdk }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M9 9h10v10H9zM5 15V5h10"></path></svg>{{ cpSdk }}</button></div>
+<div class="call"><span style="color: var(--acc); flex: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 4h9a5 5 0 0 1 5 5v11H10a5 5 0 0 1-5-5zM9 9h6M9 13h6"></path></svg></span><div>The method names above follow the SDK's listed features; check <code>packages/sdk</code> for exact signatures.</div></div>
+</section>
+
+<section id="scan" data-doc="scan">
+<div class="lab">Guides</div>
+<h2>Scan a contract</h2>
+<ol class="steps">
+<li><code>POST /v1/scan</code> with a target or source. Vigil answers <strong>402</strong> with the price, VigilCheckout, a scan id and <code>nonce = keccak256(scanId)</code>.</li>
+<li><strong>A person</strong> signs EIP-3009 ReceiveWithAuthorization (15 min) and retries with <code>PAYMENT-SIGNATURE</code>. <strong>An agent</strong> opens a Quaestor hold (merchant VigilCheckout, ref = scan id) and retries with the hold id.</li>
+<li>Vigil verifies off chain (nothing moves), runs the pipeline, posts the rating, then captures. On failure the signature expires unused or the hold is voided.</li>
+</ol>
+<p>To verify source, <code>POST /v1/sources</code> recompiles it with the given settings and compares runtime bytecode with immutables masked and metadata stripped.</p>
+</section>
+
+<section id="eval" data-doc="eval">
+<div class="lab">Reference</div>
+<h2>Evaluation order</h2>
+<div class="scroll-x"><table class="dt">
+<thead><tr><th>#</th><th>Check</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Owner frozen; session revoked, paused, expired or used up; breaker tripped</td><td>block, no strike</td></tr>
+<tr><td>2</td><td>Payee is zero, the vault, the token or the agent itself</td><td>block + strike</td></tr>
+<tr><td>3</td><td>Payee has code: unrated → NeedsScan; High/Critical → block + strike; Medium or proxy → owner review</td><td>Vigil gate</td></tr>
+<tr><td>4</td><td>Allowlist mode and payee not allowlisted, no task grant</td><td>block + strike</td></tr>
+<tr><td>5</td><td>A live task grant covers it</td><td>pay from grant</td></tr>
+<tr><td>6</td><td>Over the tier's per-payment or 24 h cap</td><td>approval request</td></tr>
+<tr><td>7</td><td>At or above the approval threshold</td><td>approval request</td></tr>
+<tr><td>8</td><td>Balance too low</td><td>block, no strike</td></tr>
+<tr><td>9</td><td>Over the owner's 24 h outflow cap</td><td>block, breaker trips</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="aevum" data-doc="aevum">
+<div class="lab">Reference</div>
+<h2>Aevum constraints</h2>
+<ul>
+<li><strong>Shanghai EVM:</strong> <code>evm_version = "shanghai"</code>, no transient-storage contracts, and a post-build opcode check that walks the code section via the source map.</li>
+<li><strong>Legacy transactions everywhere:</strong> <code>--legacy</code> in forge, <code>type: "legacy"</code> in viem.</li>
+<li><strong>1,000-block log limit:</strong> history reads are chunked from the deploy block and cached in Postgres.</li>
+<li><strong>No WebSockets:</strong> everything polls over HTTPS.</li>
+<li><strong>No explorer verification:</strong> Vigil verifies bytecode itself; addresses, deploy block and commit are listed.</li>
+<li><strong>Account abstraction is optional:</strong> the core never depends on a bundler or paymaster.</li>
+</ul>
+</section>
+
+<section id="security" data-doc="security">
+<div class="lab">Reference</div>
+<h2>Security model</h2>
+<div class="scroll-x"><table class="dt">
+<thead><tr><th>Threat</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Prompt injection makes the agent pay an attacker</td><td>On-chain allowlist; blocked, strike, demotion; 3 strikes pause</td></tr>
+<tr><td>Injection steers the agent to a malicious contract</td><td>Contract payees need a rating bound to their code hash</td></tr>
+<tr><td>Injection aimed at Vigil itself</td><td>Sanitize first; separate detector; LLM fenced, can only add; fail closed</td></tr>
+<tr><td>Agent key stolen</td><td>At most the current tier's window; instant revoke or freeze; rotation keeps trust</td></tr>
+<tr><td>Malicious upgrade after a Low rating</td><td>Rating bound to exact code hash; proxies Medium at best</td></tr>
+<tr><td>Scanner key stolen</td><td>Only ratings and fees; looser ratings wait 24 h and the admin can veto</td></tr>
+<tr><td>Paid but scan failed</td><td>Authorize then capture: no capture, no charge</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="limits" data-doc="limits">
+<div class="lab">Reference</div>
+<h2>Honest limits</h2>
+<div class="call blk"><span style="color: var(--red); flex: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"></path></svg></span><div>Testnet only. The contracts are not audited and demo keys live in server env.</div></div>
+<ul>
+<li>Vigil can miss bugs and raise false alarms. The red-team suite was written by the team: treat 20/20 as a regression test, not a guarantee.</li>
+<li>Ratings are signed by the scanner key.</li>
+<li>Solidity can't read a proxy's implementation slot, so proxy detection happens off chain.</li>
+</ul>
+</section>
+
+<section id="faq" data-doc="faq">
+<div class="lab">Help</div>
+<h2>FAQ</h2>
+<details class="fq"><summary>Why didn't my blocked payment revert?</summary><p>On purpose. A revert can't record a strike, so the vault returns a decision, emits PaymentBlocked and moves nothing.</p></details>
+<details class="fq"><summary>Why did my agent get NeedsScan?</summary><p>It tried to pay a contract nobody has rated for that exact code hash. Ask Vigil to scan it; the payment can go through once the rating allows it.</p></details>
+<details class="fq"><summary>Can an agent withdraw from the vault?</summary><p>No. Only the owner withdraws. Agents can only propose payments and holds.</p></details>
+<details class="fq"><summary>What does a scan cost, and when am I charged?</summary><p>0.05 tUSD8, captured only after the rating is on chain. A failed scan is never charged.</p></details>
+<details class="fq"><summary>How do I promote an agent faster?</summary><p>Pick a faster preset when you create the session, start it at a higher tier, or use a logged manual override. Tiny payments don't count as clean.</p></details>
+<details class="fq"><summary>What happens if Vigil's LLM is down?</summary><p>Vigil fails closed: the result is High, unpublished and not charged.</p></details>
+</section>
+</article>
+
+<aside class="otp" aria-label="On this page">
+<div class="lab" style="font-size: 10px; margin-bottom: 10px">On this page</div>
+<sc-for list="{{ flat }}" as="it" hint-placeholder-count="10"><a href="#{{ it.id }}" aria-current="{{ it.cur }}">{{ it.t }}</a></sc-for>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":7800}}'>
+const TOC = [['Getting started', [['intro', 'What Quaestor is'], ['quickstart', 'Quickstart'], ['demo', 'Try the demo']]], ['Concepts', [['vault', 'The vault'], ['sessions', 'Sessions and keys'], ['gradus', 'Gradus tiers'], ['vigil', 'Vigil ratings'], ['holds', 'Holds'], ['approvals', 'Approvals and timelock'], ['trees', 'Budget trees'], ['breaker', 'Freeze and breaker']]], ['Guides', [['mcp', 'Connect over MCP'], ['sdk', 'Use the SDK'], ['scan', 'Scan a contract']]], ['Reference', [['eval', 'Evaluation order'], ['aevum', 'Aevum constraints'], ['security', 'Security model'], ['limits', 'Honest limits'], ['faq', 'FAQ']]]];
+const KEYS = { intro: 'overview vault session gradus vigil', quickstart: 'start faucet deposit session key aevum rpc', demo: 'attack scout demo', vault: 'vault revert strike paymentblocked deposit', sessions: 'session key intent relayer nonce rotate erc-1271', gradus: 'tier ladder clean strike promote probation trial trusted senior principal modes preset grant', vigil: 'rating needsscan low medium high critical scan price pipeline proxy', holds: 'hold capture void 402 delivery', approvals: 'approval timelock threshold reject', trees: 'tree budget manager subtree', breaker: 'freeze breaker outflow cap', mcp: 'mcp tools agent host', sdk: 'sdk client check pay', scan: 'scan 402 eip-3009 x402 source verify', eval: 'order checks decision evaluation', aevum: 'shanghai legacy logs websockets explorer', security: 'threat injection key stolen', limits: 'limits audit testnet', faq: 'faq questions help' };
+const MCP = '{\n  "mcpServers": {\n    "quaestor": {\n      "command": "npx",\n      "args": ["tsx", "/path/to/quaestor/apps/agent/src/mcp.ts"],\n      "env": {\n        "QUAESTOR_APP_URL": "https://[APP_URL]",\n        "QUAESTOR_AGENT_KEY": "0x[session key]",\n        "QUAESTOR_SESSION_ID": "1",\n        "VIGIL_API_URL": "https://[VIGIL_URL]"\n      }\n    }\n  }\n}';
+const SDK = 'const d = await q.check({ to, amount: "0.04" })\nif (d.kind === "NeedsScan") await q.scan(to)\nconst r = await q.pay({ to, amount: "0.04" })';
+class Component extends DCLogic {
+  componentDidMount() {
+    try { if (JSON.parse(localStorage.getItem("q.theme") || "\"light\"") === "dark") this.setState({ theme: "dark" }); } catch (err) {}
+    this._ly = window.scrollY || 0;
+    try {
+      const els = this._root ? this._root.querySelectorAll('[data-doc]') : [];
+      if (typeof IntersectionObserver !== 'undefined') {
+        this._io = new IntersectionObserver((ents) => {
+          let best = null;
+          ents.forEach((e) => { if (e.isIntersecting && (!best || e.boundingClientRect.top < best.boundingClientRect.top)) best = e; });
+          if (best) { const id = best.target.getAttribute('data-doc'); if (id !== (this.state || {}).cur) this.setState({ cur: id }); }
+        }, { rootMargin: '-90px 0px -60% 0px' });
+        Array.prototype.forEach.call(els, (el) => this._io.observe(el));
+      }
+    } catch (e) {}
+    const tick = () => {
+      const st = this.state || {}; const y = window.scrollY || 0; const dy = y - this._ly; this._ly = y;
+      let h = !!st.navHide; if (y < 90) h = false; else if (dy > 4) h = true; else if (dy < -4) h = false;
+      if (h !== !!st.navHide) this.setState({ navHide: h });
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); if (this._io) this._io.disconnect(); clearTimeout(this._ct); }
+  copy(which, text) {
+    try { if (navigator.clipboard) navigator.clipboard.writeText(text); } catch (e) {}
+    this.setState({ copied: which }); clearTimeout(this._ct); this._ct = setTimeout(() => this.setState({ copied: '' }), 1600);
+  }
+  glow(e) {
+    const t = e.target; const x = e.clientX; const y = e.clientY;
+    if (this._gq) return;
+    this._gq = requestAnimationFrame(() => {
+      this._gq = 0;
+      const el = t && t.closest ? t.closest('.glow, .lift, .fnav, .btn') : null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (x - r.left).toFixed(0) + 'px');
+      el.style.setProperty('--my', (y - r.top).toFixed(0) + 'px');
+    });
+  }
+  flip(e, dark) {
+    try { localStorage.setItem("q.theme", JSON.stringify(dark ? "light" : "dark")); } catch (err) {}
+    const next = dark ? 'light' : 'dark';
+    const doc = document;
+    const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!doc.startViewTransition || rm) { this.setState({ theme: next }); return; }
+    const x = e && e.clientX != null ? e.clientX : window.innerWidth - 80;
+    const y = e && e.clientY != null ? e.clientY : 40;
+    const t = doc.startViewTransition(() => new Promise((res) => this.setState({ theme: next }, () => requestAnimationFrame(() => res()))));
+    t.ready.then(() => {
+      const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 750, easing: 'cubic-bezier(.7,0,.25,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
+  }
+  renderVals() {
+    if (!this._f) this._f = { root: (el) => { this._root = el; }, glow: (e) => this.glow(e), search: (e) => this.setState({ q: (e.target.value || '').toLowerCase().trim() }), mcp: () => this.copy('mcp', MCP), sdk: () => this.copy('sdk', SDK) };
+    const st = this.state || {};
+    const theme = st.theme || this.props.theme || 'light'; const dark = theme === 'dark';
+    const q = st.q || ''; const cur = st.cur || 'intro';
+    let hits = 0;
+    const toc = TOC.map((g) => {
+      const items = g[1].map((it) => { const m = !q || it[1].toLowerCase().indexOf(q) >= 0 || (KEYS[it[0]] || '').indexOf(q) >= 0; if (m) hits++; return { id: it[0], t: it[1], cur: it[0] === cur ? 'true' : 'false', show: m ? 'block' : 'none', m: m }; });
+      return { t: g[0], items: items, show: items.some((i) => i.m) ? 'block' : 'none' };
+    });
+    const flat = []; TOC.forEach((g) => g[1].forEach((it) => flat.push({ id: it[0], t: it[1], cur: it[0] === cur ? 'true' : 'false' })));
+    return {
+      setRoot: this._f.root, onGlow: this._f.glow, onSearch: this._f.search, toc: toc, flat: flat, noHits: hits === 0,
+      tc: dark ? 'dark' : '', themeLabel: dark ? 'Switch to light theme' : 'Switch to dark theme', flipTheme: (e) => this.flip(e, dark),
+      navCls: st.navHide ? 'hide' : '',
+      copyMcp: this._f.mcp, copySdk: this._f.sdk, cpMcp: st.copied === 'mcp' ? 'Copied' : 'Copy', cpSdk: st.copied === 'sdk' ? 'Copied' : 'Copy'
+    };
+  }
+}
+</script>
+</body>
+</html>
