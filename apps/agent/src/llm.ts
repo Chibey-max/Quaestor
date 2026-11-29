@@ -1,4 +1,4 @@
-/** Minimal OpenAI-compatible chat client with tool calling (xAI Grok, Groq, OpenAI, others). */
+/** Minimal OpenAI-compatible chat client with tool calling (Groq, OpenAI, others). */
 export interface LlmEnv {
   baseUrl: string;
   apiKey: string;
