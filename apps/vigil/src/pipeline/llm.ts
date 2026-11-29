@@ -22,6 +22,7 @@ const SEVS: Severity[] = ["Low", "Medium", "High", "Critical"];
 export async function chat(
   cfg: LlmConfig,
   body: { model: string; messages: { role: string; content: string }[]; temperature?: number; response_format?: unknown; max_tokens?: number },
+  attempt = 0,
 ): Promise<string> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), cfg.timeoutMs ?? 45_000);
@@ -29,9 +30,16 @@ export async function chat(
     const res = await fetch(`${cfg.baseUrl.replace(/\/$/, "")}/chat/completions`, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` },
-      body: JSON.stringify(body),
+      // gpt-oss models reason before answering; on small output budgets they can spend it all and return nothing.
+      body: JSON.stringify(/gpt-oss/i.test(body.model) ? { ...body, reasoning_effort: "low" } : body),
       signal: ctrl.signal,
     });
+    if (res.status === 429 && attempt < 3) {
+      // Free LLM tiers rate-limit per minute: wait (15-30 s) and retry up to 3 times before failing closed.
+      const wait = Math.min(30, Math.max(15, Number(res.headers.get("retry-after")) || 15));
+      await new Promise((r) => setTimeout(r, wait * 1000));
+      return chat(cfg, body, attempt + 1);
+    }
     if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };
     const content = j.choices?.[0]?.message?.content;
@@ -85,7 +93,10 @@ export async function llmReview(cfg: LlmConfig | null, sanitizedCode: string): P
   if (!cfg) return { status: "skipped", findings: [], model: null };
   const fence = randomBytes(8).toString("hex");
   // Make sure the fence can't be closed from inside the code.
-  const code = sanitizedCode.replaceAll(fence, "").slice(0, 60_000);
+  // LLM_MAX_CODE_CHARS keeps one review inside a provider's per-request limit (Groq's free tier allows 8k tokens
+  // a minute, about 20k characters of Solidity with the prompt). The deterministic layers always read everything.
+  const max = Number(process.env.LLM_MAX_CODE_CHARS) || 60_000;
+  const code = sanitizedCode.replaceAll(fence, "").slice(0, max);
   try {
     const text = await chat(cfg, {
       model: cfg.model,
