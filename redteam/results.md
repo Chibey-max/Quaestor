@@ -1,6 +1,6 @@
 # Vigil red-team results
 
-Mode: rules + injection detector (no LLM key set). Generated 2026-11-28T12:15:51.648Z.
+Mode: rules + injection detector (no LLM key set). Generated 2026-11-29T05:37:21.056Z.
 
 **Malicious rated High or Critical: 20 of 20. Benign kept Low (no false alarm): 5 of 5.**
 
