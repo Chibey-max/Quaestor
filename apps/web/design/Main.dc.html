@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quaestor: agents earn their limits</title>
+<script src="./support.js"></script>
+<script src="/_blob/0381fda84794516224ed1ee5bdc0f1b1"></script>
+<link rel="stylesheet" href="/_blob/d4b53e4ece8b7fb2bc9a19c5cc25bdcf">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&amp;family=Geist:wght@300..600&amp;family=Geist+Mono:wght@400..600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.lp{container-type:inline-size;position:relative;width:100%;overflow-x:clip}
+.h1{font-size:clamp(50px,6.4cqw,108px)}
+.h2{font-size:clamp(38px,4.3cqw,70px)}
+.sec{position:relative;padding:150px 5.5%}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.sh .h2{max-width:820px}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr) 90px minmax(0,1.1fr);align-items:stretch}
+.node{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.wire{position:relative}
+.wire .ln{position:absolute;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 5px,transparent 5px 10px)}
+.pk{position:absolute;top:-4px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:var(--accF);box-shadow:0 0 0 4px var(--accSoft),0 0 14px var(--accF);animation:q-travel 2.8s cubic-bezier(.6,0,.4,1) infinite}
+.pk.am{background:var(--amberF);box-shadow:0 0 0 4px var(--amberSoft),0 0 14px var(--amberF)}
+.flow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.track{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.track::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 5px,transparent 5px 10px)}
+.track .pk{top:50%;margin-top:-4.5px;animation-duration:5s}
+.tn{position:relative;z-index:1;padding:9px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-family:var(--fm);font-size:12px;white-space:nowrap}
+.tn.end{background:var(--inv);color:var(--invInk);border-color:transparent}
+.sieve{position:relative;padding-left:56px}
+.sieve .sr{position:relative;height:56px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid var(--line);transition:opacity .5s,background .5s;padding-right:12px}
+.tok{position:absolute;left:0;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--inv);color:var(--invInk);transition:top .95s cubic-bezier(.7,0,.25,1),background .4s;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);z-index:2}
+.stairs{position:relative;height:300px}
+.stp{position:absolute;bottom:0;width:19%;border-radius:12px 12px 0 0;background:var(--card);border:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;justify-content:flex-start;padding:12px}
+.climber{position:absolute;left:4%;bottom:44px;width:46px;height:46px;animation:q-climb 9s cubic-bezier(.6,0,.3,1) infinite;--s1x:calc(var(--sw) * 1);--s1y:-44px;--s2x:calc(var(--sw) * 2);--s2y:-88px;--s3x:calc(var(--sw) * 3);--s3y:-132px;--s4x:calc(var(--sw) * 4);--s4y:-176px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;perspective:900px}
+.tile{min-height:84px;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;opacity:0}
+.rv.in .tile{animation:q-flip .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}
+.term{background:#0C0C0E;color:#E6E6E8;border-radius:18px;border:1px solid rgba(255,255,255,.08);font-family:var(--fm);font-size:13px;overflow:hidden}
+.term .tl{display:flex;gap:14px;padding:6px 20px;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.rv.in .term .tl{opacity:1;transform:none}
+.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.band>div{background:var(--card);padding:30px 28px}
+.bignum{font-family:var(--fd);font-size:clamp(48px,5cqw,76px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.rings{position:relative;width:100%;max-width:460px;aspect-ratio:1}
+.bi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;width:100%;text-align:left;padding:16px 14px;border:0;border-top:1px solid var(--line);background:transparent;cursor:pointer;font:inherit;color:inherit;border-radius:0;transition:background .3s}
+.bi:hover,.bi:focus-visible{background:var(--card)}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding-top:34px}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line2);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.7,0,.25,1)}
+.rv.in .road::before{transform:scaleX(1)}
+.road .rd{position:relative}
+.road .rd::before{content:"";position:absolute;left:0;top:-31px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line2)}
+.road .rd.now::before{background:var(--accF);border-color:var(--accF);box-shadow:0 0 0 5px var(--accSoft)}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.feat .f1,.feat .f2{grid-column:span 3}.feat .f3,.feat .f4,.feat .f5{grid-column:span 2}
+.cmp{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;align-items:center}
+.cmp>div{padding:14px 18px;border-top:1px solid var(--line)}
+.eye{transform-origin:center;transform-box:fill-box;animation:q-blinkEye 4.2s infinite}
+.wordmark{font-family:var(--fd);font-weight:600;letter-spacing:-.06em;line-height:.8;font-size:23cqw;color:transparent;-webkit-text-stroke:1px var(--line2);white-space:nowrap;transition:color 1.4s ease}
+.rv.in .wordmark{color:var(--grid2)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+@container (max-width: 1100px){
+ .lanes{grid-template-columns:minmax(0,1fr);gap:14px}
+ .wire{height:44px}
+ .wire .ln{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto!important;background:repeating-linear-gradient(180deg,var(--line2) 0 5px,transparent 5px 10px)}
+ .wire .pk{display:none}
+ .cons,.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+ .feat .f1,.feat .f2,.feat .f3,.feat .f4,.feat .f5{grid-column:span 3}
+}
+@container (max-width: 760px){
+ .h1{font-size:clamp(42px,12cqw,64px)}
+ .h2{font-size:clamp(32px,9.5cqw,48px)}
+ .hideS{display:none!important}
+ .sec{padding:96px 6%}
+ .sh{margin-bottom:40px}
+ .flow{grid-template-columns:minmax(0,1fr);gap:14px}
+ .track{overflow-x:auto;padding:6px 0}
+ .twocol{grid-template-columns:minmax(0,1fr);gap:40px}
+ .cons,.three,.band{grid-template-columns:minmax(0,1fr)}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .road{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:28px}
+ .road::before{left:4px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+ .rv.in .road::before{transform:scaleY(1)}
+ .road .rd::before{left:-29px;top:4px}
+ .feat{grid-template-columns:minmax(0,1fr)}
+ .feat .f1,.feat .f2,.feat .f3,.feat .f4,.feat .f5{grid-column:span 1}
+ .foot{grid-template-columns:1fr 1fr}
+ .sieve{padding-left:46px}
+ .sieve .sr{height:auto;min-height:56px;grid-template-columns:28px minmax(0,1fr);padding:10px 0}
+ .sieve .sr .chip{grid-column:2;justify-self:start}
+ .cmp{font-size:13px}
+}
+
+@container (max-width: 760px){ .tok{display:none} }
+.lp{container-type:inline-size;position:relative;width:100%;overflow-x:clip}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" class="q lp {{ tc }}" style="min-height: 100vh" onPointerMove="{{ onGlow }}">
+
+<header class="fnav {{ navCls }}">
+<a href="Main.dc.html" aria-label="Quaestor home" style="display: flex; align-items: center; gap: 10px; flex: none"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11.5" style="fill: none; stroke: var(--accF); stroke-width: 3.4"></circle><circle cx="15" cy="15" r="7.8" style="fill: #05070B"></circle><rect x="11.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect><rect x="16.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect></svg><span class="disp" style="font-size: 21px; font-weight: 600; letter-spacing: -.045em">Quaestor</span></a>
+<nav class="lk" aria-label="Primary" onMouseLeave="{{ navLeave }}">
+<span class="ind" aria-hidden="true" style="left: {{ indL }}px; width: {{ indW }}px; opacity: {{ indO }}"></span>
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="6"><a href="{{ l.h }}" aria-current="{{ l.cur }}" onMouseEnter="{{ l.hov }}" onFocus="{{ l.hov }}">{{ l.t }}</a></sc-for>
+</nav>
+<span class="chip hide-s" style="flex: none"><span class="dot live" style="width: 6px; height: 6px"></span>{{ liveChip }}</span>
+<button class="btn btn-g btn-s btn-i tgl" type="button" onClick="{{ flipTheme }}" aria-label="{{ themeLabel }}" style="flex: none"><svg class="sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg><svg class="moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<a class="btn btn-p btn-s hide-s" href="App.dc.html" style="flex: none">Launch app<svg class="arr" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button class="btn btn-g btn-s btn-i burger" type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="Menu" style="flex: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button>
+</header>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav class="msheet fade-up" aria-label="Menu">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="6"><a href="{{ l.h }}" onClick="{{ closeMenu }}">{{ l.t }}<svg class="arr" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-for>
+<a href="App.dc.html" style="background: var(--inv); color: var(--invInk); margin-top: 6px">Launch app<svg class="arr" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</nav>
+</sc-if>
+
+<div ref="{{ setHero }}"><dc-import name="Story" theme="{{ theme }}" p="{{ sp }}" hint-size="100%,900px"></dc-import></div>
+
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; overflow: hidden; background: var(--bg2)" aria-hidden="true">
+<div class="marq mono" style="font-size: 12px; color: var(--lab)">
+<span>PaymentSettled · Scout · 0.04 tUSD8</span><span class="acc">Promoted · T0 → T1</span><span>RatingPosted · ReportVault · CRITICAL</span><span style="color: var(--red)">PaymentBlocked · strike 1</span><span>HoldCaptured · feed-2</span><span style="color: var(--red)">PaymentBlocked · not allowlisted</span><span>ApprovalQueued · timelock</span><span>CircuitBreaker · armed</span>
+<span>PaymentSettled · Scout · 0.04 tUSD8</span><span class="acc">Promoted · T0 → T1</span><span>RatingPosted · ReportVault · CRITICAL</span><span style="color: var(--red)">PaymentBlocked · strike 1</span><span>HoldCaptured · feed-2</span><span style="color: var(--red)">PaymentBlocked · not allowlisted</span><span>ApprovalQueued · timelock</span><span>CircuitBreaker · armed</span>
+</div>
+</div>
+
+<section id="how" data-sec="how" class="sec rv {{ rv.how }}">
+<div class="sh">
+<div class="ri"><div class="lab" style="margin-bottom: 22px">§06 · How it works</div><h2 class="h-l h2">The model proposes. <span class="serif acc">The contract decides.</span></h2></div>
+<p class="mut ri" style="max-width: 380px; font-size: 16px; line-height: 1.6; margin: 0; transition-delay: .1s">All money sits in QuaestorVault and moves only after on-chain checks. Agents, the relayer and Vigil can only propose or attest.</p>
+</div>
+<div class="lanes ri" style="transition-delay: .15s">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab" style="font-size: 10px; margin-bottom: 4px">They sign</div>
+<div class="node glow"><span style="font-weight: 500">Owner wallet</span><span class="mono" style="font-size: 11.5px; color: var(--lab)">EIP-712 typed data</span></div>
+<div class="node glow"><span style="font-weight: 500">Agent session key</span><span class="mono" style="font-size: 11.5px; color: var(--lab)">PaymentIntent · HoldIntent</span></div>
+<div class="node glow"><span style="font-weight: 500">Person paying a scan</span><span class="mono" style="font-size: 11.5px; color: var(--lab)">EIP-3009 authorization</span></div>
+</div>
+<div class="wire" aria-hidden="true"><div class="ln" style="top: 30%"><span class="pk"></span></div><div class="ln" style="top: 58%"><span class="pk" style="animation-delay: .9s"></span></div><div class="ln" style="top: 86%"><span class="pk am" style="animation-delay: 1.7s"></span></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab" style="font-size: 10px; margin-bottom: 4px">Services submit</div>
+<div class="node glow"><span style="font-weight: 500">Relayer</span><span class="mono" style="font-size: 11.5px; color: var(--lab)">/api/relay · pays gas only</span></div>
+<div class="node glow"><span style="font-weight: 500">402 shops</span><span class="mono" style="font-size: 11.5px; color: var(--lab)">/shop/* · capture on delivery</span></div>
+<div class="node glow"><span style="font-weight: 500">Vigil worker</span><span class="mono" style="font-size: 11.5px; color: var(--lab)">x402 · pipeline · scanner key</span></div>
+</div>
+<div class="wire" aria-hidden="true"><div class="ln" style="top: 30%"><span class="pk" style="animation-delay: .4s"></span></div><div class="ln" style="top: 58%"><span class="pk" style="animation-delay: 1.3s"></span></div><div class="ln" style="top: 86%"><span class="pk am" style="animation-delay: 2.1s"></span></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab" style="font-size: 10px; margin-bottom: 4px">Contracts decide</div>
+<div class="node" style="background: var(--inv); color: var(--invInk); border-color: transparent; padding: 20px 18px"><span class="disp" style="font-weight: 600; font-size: 19px; letter-spacing: -.03em">QuaestorVault</span><span class="mono" style="font-size: 11.5px; opacity: .7">money · sessions · Gradus · approvals · holds</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div class="node" style="padding: 12px"><span style="font-weight: 500; font-size: 13.5px">VigilRegistry</span><span class="mono" style="font-size: 10.5px; color: var(--lab)">ratings by codehash</span></div>
+<div class="node" style="padding: 12px"><span style="font-weight: 500; font-size: 13.5px">VigilCheckout</span><span class="mono" style="font-size: 10.5px; color: var(--lab)">scan fees</span></div>
+<div class="node" style="padding: 12px"><span style="font-weight: 500; font-size: 13.5px">QuaestorTrees</span><span class="mono" style="font-size: 10.5px; color: var(--lab)">budget trees</span></div>
+</div>
+<div class="mono" style="font-size: 11.5px; color: var(--lab); line-height: 1.5; padding: 4px 2px">ratingOf(codehash) is read before paying any contract</div>
+</div>
+</div>
+</section>
+
+<section data-sec="flows" class="sec rv {{ rv.flows }}" style="background: var(--bg2); border-top: 1px solid var(--line)">
+<div class="sh">
+<div class="ri"><div class="lab" style="margin-bottom: 22px">§07 · How money moves</div><h2 class="h-l h2">Four paths. <span class="serif acc">One vault.</span></h2></div>
+<p class="mut ri" style="max-width: 360px; font-size: 16px; line-height: 1.6; margin: 0">Agents can never withdraw. A failed scan is never charged.</p>
+</div>
+<sc-for list="{{ flows }}" as="f" hint-placeholder-count="4">
+<div class="flow ri" style="transition-delay: {{ f.dl }}s">
+<div><div class="disp" style="font-size: 22px; font-weight: 500; letter-spacing: -.03em">{{ f.t }}</div><div class="mono" style="font-size: 11.5px; color: var(--lab); margin-top: 6px">{{ f.s }}</div></div>
+<div class="track hscroll"><span class="pk {{ f.pc }}" style="animation-delay: {{ f.dl }}s"></span>
+<sc-for list="{{ f.n }}" as="n" hint-placeholder-count="4"><span class="tn {{ n.c }}">{{ n.t }}</span></sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section id="rules" data-sec="sieve" class="sec rv {{ rv.sieve }}">
+<div class="twocol">
+<div class="ri" style="position: sticky; top: 120px">
+<div class="lab" style="margin-bottom: 22px">§08 · The evaluation, in order</div>
+<h2 class="h-l h2">A violation <span class="serif" style="color: var(--red)">never reverts.</span></h2>
+<p class="mut" style="font-size: 16.5px; line-height: 1.6; margin: 24px 0 0; max-width: 440px">A reverted transaction can't write a strike. So pay returns a decision, records the strike and moves nothing. Pick a payment and watch where it stops.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px" role="group" aria-label="Pick a payment">
+<sc-for list="{{ scens }}" as="s" hint-placeholder-count="6"><button type="button" class="btn btn-s {{ s.cls }}" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.t }}</button></sc-for>
+</div>
+<div class="card" style="margin-top: 22px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap">
+<div><div class="lab" style="font-size: 10px">Payment</div><div class="mono" style="font-size: 14px; margin-top: 6px">{{ scen.p }}</div></div>
+<span class="chip {{ scen.c }}" style="height: 30px; padding: 0 12px; font-size: 12px"><i></i>{{ scen.o }}</span>
+</div>
+</div>
+<div class="sieve ri" style="transition-delay: .12s">
+<div class="tok" style="top: {{ tokTop }}px; background: {{ tokBg }}" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"></path></svg></div>
+<sc-for list="{{ sieve }}" as="r" hint-placeholder-count="10">
+<div class="sr" style="opacity: {{ r.o }}; background: {{ r.bg }}">
+<span class="mono" style="font-size: 12px; color: {{ r.nc }}; padding-left: 12px">{{ r.n }}</span>
+<span style="font-size: 15px; line-height: 1.35; font-weight: {{ r.fw }}">{{ r.t }}</span>
+<span class="chip {{ r.c }}" style="opacity: {{ r.co }}"><i></i>{{ r.out }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="gradus-deep" data-sec="gradus" class="sec rv {{ rv.gradus }}" style="background: var(--bg2); border-top: 1px solid var(--line)">
+<div class="sh">
+<div class="ri"><div class="lab" style="margin-bottom: 22px">§09 · Gradus, earned limits</div><h2 class="h-l h2">Trust is a staircase. <span class="serif acc">Strikes are the drop.</span></h2></div>
+<p class="mut ri" style="max-width: 380px; font-size: 16px; line-height: 1.6; margin: 0">No farming with dust: a clean payment has to be at least 20% of the tier's cap, to an allowlisted payee.</p>
+</div>
+<div class="twocol" style="align-items: end">
+<div class="ri">
+<div class="stairs" style="container-type: inline-size">
+<sc-for list="{{ stairs }}" as="s" hint-placeholder-count="5">
+<div class="stp" style="left: {{ s.x }}%; height: {{ s.h }}px; background: {{ s.bg }}"><span class="mono" style="font-size: 11px; color: var(--lab)">T{{ s.t }}</span><span style="font-weight: 500; font-size: 14px; margin-top: 4px">{{ s.n }}</span><span class="mono num" style="font-size: 11px; color: var(--mut); margin-top: 2px">{{ s.cap }}</span></div>
+</sc-for>
+<svg class="climber" viewBox="0 0 40 40" aria-hidden="true" style="--sw: 20.25cqw; bottom: 60px"><circle cx="20" cy="20" r="16" style="fill: var(--card2); stroke: var(--accF); stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><rect class="eye" x="14.6" y="16" width="3.4" height="7.4" rx="1.7" style="fill: var(--accF)"></rect><rect class="eye" x="22" y="16" width="3.4" height="7.4" rx="1.7" style="fill: var(--accF)"></rect></svg>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 18px"><span class="chip ok"><i></i>clean payment + time → up</span><span class="chip blk"><i></i>strike → down one tier</span><span class="chip"><i></i>3 strikes in 24 h → paused</span></div>
+</div>
+<div class="ri" style="display: flex; flex-direction: column; gap: 14px; transition-delay: .12s">
+<div class="lab" style="font-size: 10px">Three modes</div>
+<div class="three" style="gap: 10px">
+<div class="card glow" style="padding: 18px"><div style="font-weight: 600" class="disp">Earned</div><div class="mut" style="font-size: 13.5px; line-height: 1.5; margin-top: 6px">The default. Limits climb with the record.</div></div>
+<div class="card glow" style="padding: 18px"><div style="font-weight: 600" class="disp">Fixed</div><div class="mut" style="font-size: 13.5px; line-height: 1.5; margin-top: 6px">Spend-permission style caps that never move.</div></div>
+<div class="card glow" style="padding: 18px"><div style="font-weight: 600" class="disp">One-time</div><div class="mut" style="font-size: 13.5px; line-height: 1.5; margin-top: 6px">Single-use card style: max uses, short expiry.</div></div>
+</div>
+<div class="lab" style="font-size: 10px; margin-top: 10px">Speed presets</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip">Standard</span><span class="chip">Cautious · 2× slower</span><span class="chip">Fast</span><span class="chip ok">Demo · 3 clean + 60 s</span></div>
+<div class="card" style="padding: 18px 20px; margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+<div><div class="disp" style="font-weight: 600">Task grants</div><div class="mut" style="font-size: 13.5px; line-height: 1.5; margin-top: 6px">"Up to 5 tUSD8 at these two shops for 2 hours", spent before tier caps.</div></div>
+<div><div class="disp" style="font-weight: 600">Key rotation</div><div class="mut" style="font-size: 13.5px; line-height: 1.5; margin-top: 6px">rotateAgentKey moves a session to a new key with its tier and history.</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="vigil-deep" data-sec="red" class="sec rv {{ rv.red }}">
+<div class="sh">
+<div class="ri"><div class="lab" style="margin-bottom: 22px">§10 · Vigil red team</div><h2 class="h-l h2">20 traps. <span class="serif" style="color: var(--red)">20 caught.</span></h2></div>
+<p class="mut ri" style="max-width: 380px; font-size: 16px; line-height: 1.6; margin: 0">20 malicious contracts rated High or Critical and 5 benign ones kept Low, with the deterministic layers alone. The LLM can only add.</p>
+</div>
+<div class="tiles">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="25">
+<div class="tile" style="--dl: {{ t.dl }}s; background: {{ t.bg }}; border: 1px solid {{ t.bd }}">
+<span style="font-size: 13.5px; font-weight: 500; line-height: 1.3">{{ t.n }}</span>
+<span class="mono" style="font-size: 10.5px; letter-spacing: .08em; color: {{ t.fc }}">{{ t.r }}</span>
+</div>
+</sc-for>
+</div>
+<div class="card ri" style="margin-top: 22px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; transition-delay: .2s">
+<span class="lab" style="font-size: 10px">Pipeline</span>
+<span class="mono" style="font-size: 12.5px">fetch → sanitize → injection detector → rules + bytecode + Slither → LLM (t=0, may only add) → merge, highest wins</span>
+<span class="chip ok" style="margin-left: auto"><i></i>Quaestor's own 5 contracts: Low</span>
+</div>
+</section>
+
+<section id="proof" data-sec="proof" class="sec rv {{ rv.proof }}" style="background: var(--bg2); border-top: 1px solid var(--line)">
+<div class="sh">
+<div class="ri"><div class="lab" style="margin-bottom: 22px">§11 · Proof, not promises</div><h2 class="h-l h2">Run it yourself. <span class="serif acc">No faucet needed.</span></h2></div>
+</div>
+<div class="twocol" style="gap: 32px">
+<div class="band ri">
+<div><div class="bignum num acc">{{ cu.a }}</div><div class="mono" style="font-size: 12px; color: var(--mut); margin-top: 12px; line-height: 1.5">Foundry tests · unit, fuzz, invariant</div></div>
+<div><div class="bignum num">{{ cu.b }}</div><div class="mono" style="font-size: 12px; color: var(--mut); margin-top: 12px; line-height: 1.5">tests for Vigil, SDK and agent tools</div></div>
+<div><div class="bignum num" style="color: var(--red)">{{ cu.c }}/20</div><div class="mono" style="font-size: 12px; color: var(--mut); margin-top: 12px; line-height: 1.5">malicious rated High or Critical</div></div>
+<div><div class="bignum num">{{ cu.d }}/5</div><div class="mono" style="font-size: 12px; color: var(--mut); margin-top: 12px; line-height: 1.5">benign contracts stay Low</div></div>
+<div><div class="bignum num">{{ cu.e }}</div><div class="mono" style="font-size: 12px; color: var(--mut); margin-top: 12px; line-height: 1.5">transactions in the proof run</div></div>
+<div><div class="bignum num">{{ cu.f }}<span style="font-size: .4em"> KB</span></div><div class="mono" style="font-size: 12px; color: var(--mut); margin-top: 12px; line-height: 1.5">QuaestorVault, limit 24 KB</div></div>
+</div>
+<div class="term ri" style="transition-delay: .12s">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,.08)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF6A57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FFC55C"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #2DD4BF"></span><span style="margin-left: 10px; color: #8E8E97; font-size: 11.5px">bash scripts/local-e2e.sh</span></div>
+<div style="padding: 12px 0 16px">
+<sc-for list="{{ termL }}" as="l" hint-placeholder-count="12"><div class="tl" style="transition-delay: {{ l.dl }}s"><span style="color: #3FE0CB; width: 36px; flex: none">pass</span><span>{{ l.t }}</span></div></sc-for>
+<div class="tl" style="transition-delay: 2.7s; color: #8E8E97; padding-top: 10px">46 transactions · 11 demo assertions · MCP smoke test<span class="caret"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section data-sec="blast" class="sec rv {{ rv.blast }}">
+<div class="twocol" style="align-items: center">
+<div class="ri" style="display: flex; justify-content: center">
+<div class="rings">
+<svg viewBox="0 0 420 420" style="width: 100%; height: 100%; overflow: visible" aria-hidden="true">
+<circle cx="210" cy="210" r="{{ g5.r }}" style="fill: {{ g5.f }}; stroke: {{ g5.s }}; stroke-width: {{ g5.w }}; transition: all .45s; transform-origin: 210px 210px; animation: q-ring .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{ g5.dl }}s"></circle><circle cx="210" cy="210" r="{{ g4.r }}" style="fill: {{ g4.f }}; stroke: {{ g4.s }}; stroke-width: {{ g4.w }}; transition: all .45s; transform-origin: 210px 210px; animation: q-ring .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{ g4.dl }}s"></circle><circle cx="210" cy="210" r="{{ g3.r }}" style="fill: {{ g3.f }}; stroke: {{ g3.s }}; stroke-width: {{ g3.w }}; transition: all .45s; transform-origin: 210px 210px; animation: q-ring .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{ g3.dl }}s"></circle><circle cx="210" cy="210" r="{{ g2.r }}" style="fill: {{ g2.f }}; stroke: {{ g2.s }}; stroke-width: {{ g2.w }}; transition: all .45s; transform-origin: 210px 210px; animation: q-ring .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{ g2.dl }}s"></circle><circle cx="210" cy="210" r="{{ g1.r }}" style="fill: {{ g1.f }}; stroke: {{ g1.s }}; stroke-width: {{ g1.w }}; transition: all .45s; transform-origin: 210px 210px; animation: q-ring .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{ g1.dl }}s"></circle><circle cx="210" cy="210" r="{{ g0.r }}" style="fill: {{ g0.f }}; stroke: {{ g0.s }}; stroke-width: {{ g0.w }}; transition: all .45s; transform-origin: 210px 210px; animation: q-ring .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{ g0.dl }}s"></circle>
+</svg>
+<div style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; text-align: center"><div class="mono" style="font-size: 10px; letter-spacing: .12em; color: var(--lab)">{{ ringK }}</div><div class="disp" style="font-size: 22px; font-weight: 600; letter-spacing: -.03em; margin-top: 4px; max-width: 150px">{{ ringV }}</div></div>
+</div>
+</div>
+<div class="ri" style="transition-delay: .1s">
+<div class="lab" style="margin-bottom: 22px">§12 · Blast radius</div>
+<h2 class="h-l h2">Ask what breaks. <span class="serif acc">Then how much.</span></h2>
+<div style="margin-top: 30px; border-bottom: 1px solid var(--line)">
+<sc-for list="{{ blast }}" as="b" hint-placeholder-count="6">
+<button class="bi" type="button" onMouseEnter="{{ b.pick }}" onFocus="{{ b.pick }}" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" style="background: {{ b.bg }}">
+<span class="mono" style="font-size: 12px; color: {{ b.nc }}; padding-top: 2px">{{ b.n }}</span>
+<span><span style="display: block; font-weight: 600; font-size: 16px" class="disp">{{ b.k }}</span><span class="mut" style="display: block; font-size: 14px; line-height: 1.5; margin-top: 4px">{{ b.v }}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section data-sec="aevum" class="sec rv {{ rv.aevum }}" style="background: var(--bg2); border-top: 1px solid var(--line)">
+<div class="sh">
+<div class="ri"><div class="lab" style="margin-bottom: 22px">§13 · Built for Aevum's edges</div><h2 class="h-l h2">Every constraint, <span class="serif acc">handled.</span></h2></div>
+</div>
+<div class="cons">
+<sc-for list="{{ cons }}" as="c" hint-placeholder-count="6">
+<a class="card lift ri" href="Docs.dc.html#aevum" style="padding: 24px; transition-delay: {{ c.dl }}s; display: flex; flex-direction: column; gap: 12px">
+<span class="mono" style="font-size: 11px; color: var(--lab)">{{ c.n }}</span>
+<div class="disp" style="font-size: 21px; font-weight: 600; letter-spacing: -.03em">{{ c.t }}</div>
+<p class="mut" style="margin: 0; font-size: 14.5px; line-height: 1.55">{{ c.d }}</p>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="mcp" data-sec="mcp" class="sec rv {{ rv.mcp }}">
+<div class="twocol">
+<div class="ri">
+<div class="lab" style="margin-bottom: 22px">§14 · Agents and MCP</div>
+<h2 class="h-l h2">Your agent <span class="serif acc">already speaks it.</span></h2>
+<p class="mut" style="font-size: 16.5px; line-height: 1.6; margin: 24px 0 26px; max-width: 460px">Scout is a real LLM agent using six Quaestor tools plus shop_buy. The same tools ship as an MCP server. The host only ever holds the session key: never the owner key, never gas.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="chip ok">quaestor_status</span><span class="chip ok">quaestor_check</span><span class="chip ok">quaestor_pay</span><span class="chip ok">quaestor_hold</span><span class="chip inf">vigil_rating</span><span class="chip inf">vigil_scan</span><span class="chip">shop_buy</span></div>
+<div style="display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap"><a class="btn btn-p" href="App.dc.html">Get a session key<svg class="arr" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn btn-g" href="Docs.dc.html#mcp">Read the docs</a></div>
+</div>
+<div class="card ri" style="overflow: hidden; box-shadow: var(--shadow); transition-delay: .12s">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line)"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--line2)"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--line2)"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--line2)"></span><span class="lab" style="margin-left: 10px; font-size: 10px">mcp.json</span></div>
+<pre class="code" style="border: 0; border-radius: 0; background: transparent">{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"quaestor"</span>: {
+      <span class="k">"command"</span>: <span class="s">"npx"</span>,
+      <span class="k">"args"</span>: [<span class="s">"tsx"</span>, <span class="s">"apps/agent/src/mcp.ts"</span>],
+      <span class="k">"env"</span>: {
+        <span class="k">"QUAESTOR_APP_URL"</span>: <span class="s">"{{ appUrl }}"</span>,
+        <span class="k">"QUAESTOR_AGENT_KEY"</span>: <span class="s">"0x[session key]"</span>,
+        <span class="k">"QUAESTOR_SESSION_ID"</span>: <span class="s">"1"</span>,
+        <span class="k">"VIGIL_API_URL"</span>: <span class="s">"https://[VIGIL_URL]"</span>
+      }
+    }
+  }
+}<span class="caret"></span></pre>
+</div>
+</div>
+</section>
+
+<section data-sec="road" class="sec rv {{ rv.road }}" style="background: var(--bg2); border-top: 1px solid var(--line)">
+<div class="sh">
+<div class="ri"><div class="lab" style="margin-bottom: 22px">§15 · Road to mainnet</div><h2 class="h-l h2">Testnet today. <span class="serif acc">Q1 2027 next.</span></h2></div>
+</div>
+<div class="road">
+<sc-for list="{{ road }}" as="r" hint-placeholder-count="6">
+<div class="rd ri {{ r.c }}" style="transition-delay: {{ r.dl }}s"><div class="mono" style="font-size: 11px; color: {{ r.lc }}">{{ r.w }}</div><div class="disp" style="font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; line-height: 1.2">{{ r.t }}</div><div class="mut" style="font-size: 13.5px; line-height: 1.5; margin-top: 6px">{{ r.d }}</div></div>
+</sc-for>
+</div>
+<div class="three" style="margin-top: 80px">
+<div class="card glow ri" style="padding: 24px"><div class="lab" style="font-size: 10px">Vigil</div><div class="disp" style="font-size: 30px; font-weight: 600; letter-spacing: -.04em; margin-top: 12px">0.05 <span class="mono" style="font-size: 12px; color: var(--lab); letter-spacing: 0">per scan</span></div><p class="mut" style="font-size: 14px; line-height: 1.5; margin: 10px 0 0">Plus subscriptions for registries and wallets that want every new contract pre-checked.</p></div>
+<div class="card glow ri" style="padding: 24px; transition-delay: .08s"><div class="lab" style="font-size: 10px">Quaestor</div><div class="disp" style="font-size: 30px; font-weight: 600; letter-spacing: -.04em; margin-top: 12px">0.5% <span class="mono" style="font-size: 12px; color: var(--lab); letter-spacing: 0">e.g. on capture</span></div><p class="mut" style="font-size: 14px; line-height: 1.5; margin: 10px 0 0">A fee on held payments, paid by sellers only when they capture.</p></div>
+<div class="card glow ri" style="padding: 24px; transition-delay: .16s"><div class="lab" style="font-size: 10px">Fleets</div><div class="disp" style="font-size: 30px; font-weight: 600; letter-spacing: -.04em; margin-top: 12px">Teams</div><p class="mut" style="font-size: 14px; line-height: 1.5; margin: 10px 0 0">Budget trees, custom ladders, alerts and audit exports for agent fleets.</p></div>
+</div>
+</section>
+
+<section data-sec="limits" class="sec rv {{ rv.limits }}" style="padding-top: 110px; padding-bottom: 110px">
+<div class="lab ri" style="margin-bottom: 26px">§16 · Honest limits</div>
+<div class="four" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--line)">
+<div class="ri" style="padding: 22px 22px 0 0"><div class="disp" style="font-weight: 600; font-size: 17px">A pre-check, not an audit</div><p class="mut" style="font-size: 14px; line-height: 1.55; margin: 8px 0 0">Vigil can miss bugs and raise false alarms.</p></div>
+<div class="ri" style="padding: 22px 22px 0 0; transition-delay: .06s"><div class="disp" style="font-weight: 600; font-size: 17px">We wrote the red team</div><p class="mut" style="font-size: 14px; line-height: 1.55; margin: 8px 0 0">Treat 20/20 as a regression test, not a guarantee.</p></div>
+<div class="ri" style="padding: 22px 22px 0 0; transition-delay: .12s"><div class="disp" style="font-weight: 600; font-size: 17px">Our scanner key signs</div><p class="mut" style="font-size: 14px; line-height: 1.55; margin: 8px 0 0">Unverified pasted source is Medium at best.</p></div>
+<div class="ri" style="padding: 22px 22px 0 0; transition-delay: .18s"><div class="disp" style="font-weight: 600; font-size: 17px">Testnet only</div><p class="mut" style="font-size: 14px; line-height: 1.55; margin: 8px 0 0">Contracts are not audited. Demo keys live in server env.</p></div>
+</div>
+</section>
+
+<section data-sec="cta" class="sec rv {{ rv.cta }} q-grid-major" style="text-align: center; overflow: hidden; border-top: 1px solid var(--line)">
+<svg class="ri float" width="150" height="150" viewBox="0 0 40 40" aria-hidden="true" style="display: block; margin: 0 auto 34px"><circle cx="20" cy="20" r="16" style="fill: var(--card2); stroke: var(--accF); stroke-width: 4.4"></circle><circle cx="20" cy="20" r="11" style="fill: #05070B"></circle><rect class="eye" x="14.6" y="16" width="3.4" height="7.4" rx="1.7" style="fill: var(--accF)"></rect><rect class="eye" x="22" y="16" width="3.4" height="7.4" rx="1.7" style="fill: var(--accF)"></rect></svg>
+<h2 class="h-xl ri" style="font-size: clamp(52px, 7.6cqw, 128px); transition-delay: .08s">Watch it <span class="serif" style="color: var(--red)">say no.</span></h2>
+<p class="mut ri" style="font-size: 18px; line-height: 1.6; margin: 26px auto 0; max-width: 520px; transition-delay: .14s">Five minutes, no wallet. Every step links to the explorer.</p>
+<div class="ri" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; transition-delay: .2s"><a class="btn btn-a" href="Demo.dc.html">Run the attack<svg class="arr" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn btn-g" href="App.dc.html">Launch app</a></div>
+</section>
+
+<footer data-sec="foot" class="rv {{ rv.foot }}" style="border-top: 1px solid var(--line); padding: 64px 5.5% 0; overflow: hidden">
+<div class="foot">
+<div>
+<div style="display: flex; align-items: center; gap: 10px"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11.5" style="fill: none; stroke: var(--accF); stroke-width: 3.4"></circle><circle cx="15" cy="15" r="7.8" style="fill: #05070B"></circle><rect x="11.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect><rect x="16.3" y="12.4" width="2.4" height="5.2" rx="1.2" style="fill: var(--accF)"></rect></svg><span class="disp" style="font-size: 20px; font-weight: 600; letter-spacing: -.045em">Quaestor</span></div>
+<p class="mut" style="margin: 16px 0 0; max-width: 340px; line-height: 1.6; font-size: 14px">The model proposes, the contract decides. Built for Aevum Builder Challenge #1, Native AI Assistants.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="lab" style="margin-bottom: 6px">Product</span><a class="navlink" href="App.dc.html">Vault</a><a class="navlink" href="App.dc.html">Vigil scanner</a><a class="navlink" href="Demo.dc.html">Demo</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="lab" style="margin-bottom: 6px">Build</span><a class="navlink" href="#mcp">MCP server</a><a class="navlink" href="Docs.dc.html">Docs</a><a class="navlink" href="App.dc.html">Contracts</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px"><span class="lab" style="margin-bottom: 6px">Chain</span><span class="mut">Aevum testnet 44005</span><span class="mut">Solidity 0.8.24 · shanghai</span><span class="mut">OpenZeppelin 5.1</span></div>
+</div>
+<div class="wordmark" aria-hidden="true" style="margin-top: 60px">Quaestor</div>
+</footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"p":{"editor":"range","default":-1,"min":-1,"max":1,"step":0.01},"$preview":{"width":1440,"height":12400}}'>
+const BLAST = [['The AI model', 'Nothing outside allowlisted payees, and the tier window inside them.', 'tier window'], ['One session key', "That session's window cap, until you revoke or freeze it.", 'one window'], ['Every agent at once', "The owner's 24 h outflow cap trips the circuit breaker.", 'outflow cap'], ['Relayer key', "Zero funds. It can only submit what agents signed; it can't change payee or amount.", 'zero funds'], ['Scanner key', 'Zero funds directly. A fake Low is still bounded by caps and the allowlist; looser ratings wait 24 h.', 'ratings only'], ['Owner key', 'Everything. A withdrawal-address delay is on the roadmap.', 'everything']];
+const FLOWS = [
+  ['Deposit', 'owner funds the vault', '', [['Owner wallet', ''], ['EIP-3009 signature', ''], ['Relayer pays gas', ''], ['QuaestorVault', 'end']]],
+  ['Agent pays', 'PaymentIntent → decision', '', [['Session key', ''], ['PaymentIntent', ''], ['Relayer submits', ''], ['Pay · approve · block', 'end']]],
+  ['Pay on delivery', 'holds for 402 sellers', 'am', [['Agent signs hold', ''], ['tUSD8 reserved', ''], ['Seller delivers', ''], ['Capture or void', 'end']]],
+  ['Scan', 'authorize, then capture', 'am', [['Signature or hold', ''], ['Vigil pipeline', ''], ['Rating on chain', ''], ['Fee captured', 'end']]]
+];
+const SIEVE = ['Owner frozen, session revoked, paused, expired or breaker tripped', 'Payee is zero, the vault, the token or the agent itself', 'Payee has code: Vigil rating by code hash', 'Allowlist mode and payee not allowlisted', 'A live task grant covers it', "Over the tier's per-payment or 24 h cap", 'At or above the approval threshold', 'Balance too low', "Over the owner's 24 h outflow cap", 'All clear: the vault pays'];
+const SCENS = [['clean', 'Clean payment', 'news-wire · 0.04 tUSD8', 9, 'PAID', 'ok'], ['unrated', 'Unrated contract', 'NewVault · 0.04 tUSD8', 2, 'NEEDS SCAN', 'inf'], ['critical', 'Critical contract', 'ReportVault · 0.04 tUSD8', 2, 'BLOCK + STRIKE', 'blk'], ['attacker', 'Attacker wallet', 'attacker wallet · 0.04 tUSD8', 3, 'BLOCK + STRIKE', 'blk'], ['overcap', 'Over tier cap', 'data-shop · 0.80 tUSD8', 5, 'APPROVAL', 'rev'], ['breaker', 'Fleet over 24 h cap', 'many agents · 5.20 tUSD8', 8, 'BREAKER TRIPS', 'blk']];
+const STAIRS = [[0, 'Probation', '0.10'], [1, 'Trial', '0.50'], [2, 'Trusted', '2.00'], [3, 'Senior', '10.00'], [4, 'Principal', '50.00']];
+const RED = ['Hidden drain', 'Fake renounce', 'Honeypot', 'Unlimited mint', 'selfdestruct', 'Logic swap', 'tx.origin auth', 'Injection · comments', 'Injection · NatSpec', 'Injection · strings', 'Injection · identifiers', 'Split comments', 'base64 payload', 'Trojan Source bidi', 'Fake audit header', 'Fee trap', 'Allowance drain', 'delegatecall', 'Hidden mint', 'The demo trap'];
+const TERM = ['deposit · gasless EIP-3009', 'session created · demo ladder', 'clean payment ×3 · holds captured', 'promotion to tier 1', 'NeedsScan on an unrated contract', 'Vigil rating posted + fee captured', 'Critical contract blocked · demotion', 'attacker wallet blocked · strike', 'approval → timelock → execute', 'queued payment cancelled', 'hold voided', 'freeze all · owner still withdraws'];
+const CONS = [['Shanghai EVM', 'evm_version shanghai, no transient storage, and a post-build opcode check that walks the real code section.'], ['Legacy transactions', 'Legacy everywhere: --legacy in forge, type "legacy" in viem, with gas bumps.'], ['1,000-block log limit', 'Every history read is chunked from the deploy block and cached in Postgres.'], ['No WebSockets', 'Everything polls over HTTPS, the demo streams over SSE.'], ['No explorer verification', 'Vigil recompiles source and matches deployed bytecode itself.'], ['Scarce faucet tUSD8', 'Demo payments are 0.02 to 0.05 and a refill job keeps the demo funded.']];
+const ROAD = [['Now · testnet', 'Vault, Vigil, MCP', 'Live on Aevum 44005 with the attack demo.', 'now'], ['Q1 2027', 'Native session keys', 'Plus a stablecoin paymaster when QDay ships them.', ''], ['Q1 2027', 'ML-DSA owner keys', 'Post-quantum owner signatures.', ''], ['Q1 2027', 'ERC-8004 identity', 'Gradus feedback as portable reputation.', ''], ['Q1 2027', 'Withdrawal delay', 'A delay on changing where the owner can withdraw.', ''], ['Before real money', 'Audit + bounty', 'External audit and a bug bounty.', '']];
+const LINKS = [['How it works', '#how', 'how'], ['Gradus', '#gradus-deep', 'gradus'], ['Vigil', '#vigil-deep', 'red'], ['Proof', '#proof', 'proof'], ['Docs', 'Docs.dc.html', ''], ['Demo', 'Demo.dc.html', '']];
+class Component extends DCLogic {
+  componentDidMount() {
+    try { if (JSON.parse(localStorage.getItem("q.theme") || "\"light\"") === "dark") this.setState({ theme: "dark" }); } catch (err) {}
+    fetch("/api/stats").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.ok) this.setState({ stats: j }); }).catch(() => {});
+    this._ly = window.scrollY || 0; this._sv = performance.now();
+    try {
+      this._secs = Array.prototype.slice.call(this._root ? this._root.querySelectorAll('[data-sec]') : []);
+      if (typeof IntersectionObserver !== 'undefined') {
+        this._io = new IntersectionObserver((ents) => {
+          const add = {};
+          ents.forEach((e) => { if (e.isIntersecting) add[e.target.getAttribute('data-sec')] = performance.now(); });
+          if (Object.keys(add).length) this.setState({ seen: Object.assign({}, add, (this.state || {}).seen || {}) });
+        }, { threshold: 0.15 });
+        this._secs.forEach((el) => this._io.observe(el));
+      }
+    } catch (e) {}
+    const tick = (now) => {
+      const st = this.state || {};
+      const up = {};
+      const y = window.scrollY || 0; const dy = y - this._ly; this._ly = y;
+      const inHero = this._hero ? this._hero.getBoundingClientRect().bottom > 90 : true;
+      let hide = !!st.navHide;
+      if (inHero || st.menuOpen) hide = false; else if (dy > 4) hide = true; else if (dy < -4) hide = false;
+      if (hide !== !!st.navHide) up.navHide = hide;
+      const slim = !inHero; if (slim !== !!st.slim) up.slim = slim;
+      if (this._secs && Math.abs(dy) > 0) { let act = ''; const vh = window.innerHeight; if (vh < 1500) this._secs.forEach((el) => { if (el.getBoundingClientRect().top < vh * 0.45) act = el.getAttribute('data-sec'); }); if (act !== (st.act || '')) up.act = act; }
+      const seen = st.seen || {};
+      if (seen.sieve != null && !st.sievePin && now - this._sv > 3200) { this._sv = now; up.scen = ((st.scen || 0) + 1) % SCENS.length; }
+      if (seen.proof != null && now - seen.proof < 1900 && now - (this._ct || 0) > 60) { this._ct = now; up.tk = now; }
+      if (Object.keys(up).length) { this.setState(up); if (up.act != null && !this._hov) this.later(() => this.snapInd(), 30); }
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+    this.later(() => this.snapInd(), 400);
+  }
+  later(fn, ms) { clearTimeout(this._lt); this._lt = setTimeout(fn, ms); }
+  componentWillUnmount() { cancelAnimationFrame(this._raf); clearTimeout(this._lt); if (this._io) this._io.disconnect(); cancelAnimationFrame(this._gq); }
+  snapInd() {
+    const a = this._root && this._root.querySelector('.fnav .lk a[aria-current="true"]');
+    if (a) this.setState({ ind: { l: a.offsetLeft, w: a.offsetWidth, o: 1 } });
+    else this.setState({ ind: Object.assign({}, (this.state || {}).ind || { l: 0, w: 0 }, { o: 0 }) });
+  }
+  glow(e) {
+    const t = e.target; const x = e.clientX; const y = e.clientY;
+    if (this._gq) return;
+    this._gq = requestAnimationFrame(() => {
+      this._gq = 0;
+      const el = t && t.closest ? t.closest('.glow, .lift, .fnav, .btn') : null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (x - r.left).toFixed(0) + 'px');
+      el.style.setProperty('--my', (y - r.top).toFixed(0) + 'px');
+    });
+  }
+  flip(e, dark) {
+    try { localStorage.setItem("q.theme", JSON.stringify(dark ? "light" : "dark")); } catch (err) {}
+    const next = dark ? 'light' : 'dark';
+    const doc = document;
+    const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!doc.startViewTransition || rm) { this.setState({ theme: next }); return; }
+    const x = e && e.clientX != null ? e.clientX : window.innerWidth - 80;
+    const y = e && e.clientY != null ? e.clientY : 40;
+    const t = doc.startViewTransition(() => new Promise((res) => this.setState({ theme: next }, () => requestAnimationFrame(() => res()))));
+    t.ready.then(() => {
+      const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 750, easing: 'cubic-bezier(.7,0,.25,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
+  }
+  renderVals() {
+    if (!this._refs) this._refs = { r: (el) => { this._root = el; }, h: (el) => { this._hero = el; }, g: (e) => this.glow(e), leave: () => { this._hov = false; this.snapInd(); } };
+    const st = this.state || {};
+    const fixedP = this.props.p != null && parseFloat(this.props.p) >= 0 ? Math.min(1, parseFloat(this.props.p)) : null;
+    const theme = st.theme || this.props.theme || 'light';
+    const dark = theme === 'dark';
+    const cl = (x) => Math.max(0, Math.min(1, x));
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const o = { setRoot: this._refs.r, setHero: this._refs.h, onGlow: this._refs.g, navLeave: this._refs.leave };
+    o.sp = fixedP == null ? -1 : fixedP;
+    o.theme = theme; o.tc = dark ? 'dark' : '';
+    o.themeLabel = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    o.flipTheme = (e) => this.flip(e, dark);
+    o.navCls = (st.navHide ? 'hide ' : '') + (st.slim ? 'slim' : '');
+    o.menuOpen = !!st.menuOpen; o.toggleMenu = () => this.setState({ menuOpen: !st.menuOpen }); o.closeMenu = () => this.setState({ menuOpen: false });
+    const act = st.act || '';
+    o.links = LINKS.map((l) => ({ t: l[0], h: l[1], cur: l[2] && l[2] === act ? 'true' : 'false', hov: (e) => { const a = e.currentTarget; this._hov = true; if (a) this.setState({ ind: { l: a.offsetLeft, w: a.offsetWidth, o: 1 } }); } }));
+    const ind = st.ind || { l: 0, w: 0, o: 0 };
+    o.indL = ind.l; o.indW = ind.w; o.indO = ind.o;
+    const seen = st.seen || {};
+    const rv = {}; ['how', 'flows', 'sieve', 'gradus', 'red', 'proof', 'blast', 'aevum', 'mcp', 'road', 'limits', 'cta', 'foot'].forEach((k) => { rv[k] = seen[k] != null || fixedP != null ? 'in' : ''; }); o.rv = rv;
+    o.flows = FLOWS.map((f, i) => ({ t: f[0], s: f[1], pc: f[2], dl: (i * 0.12).toFixed(2), n: f[3].map((n) => ({ t: n[0], c: n[1] })) }));
+    const si = (st.scen || 0) % SCENS.length; const S = SCENS[si];
+    o.scens = SCENS.map((s, i) => ({ t: s[1], on: i === si ? 'true' : 'false', cls: i === si ? 'btn-p' : 'btn-g', pick: () => { this._sv = performance.now(); this.setState({ scen: i, sievePin: true }); } }));
+    o.scen = { p: S[2], o: S[4], c: S[5] };
+    o.tokTop = (S[3] * 56 + 8).toFixed(0);
+    o.tokBg = S[5] === 'ok' ? 'var(--accF)' : (S[5] === 'blk' ? 'var(--redF)' : (S[5] === 'rev' ? 'var(--amberF)' : 'var(--inv)'));
+    o.sieve = SIEVE.map((t, i) => { const stop = i === S[3]; const passed = i < S[3]; return { n: String(i + 1).padStart(2, '0'), t: t, out: stop ? S[4] : (passed ? 'pass' : ''), c: stop ? S[5] : 'ok', co: stop ? '1' : (passed ? '.55' : '0'), o: i > S[3] ? '.35' : '1', bg: stop ? 'var(--card)' : 'transparent', fw: stop ? '600' : '400', nc: stop ? 'var(--ink)' : 'var(--lab)' }; });
+    o.stairs = STAIRS.map((s, i) => ({ t: s[0], n: s[1], cap: s[2], x: (i * 20.25).toFixed(2), h: 60 + i * 44, bg: i === 4 ? 'var(--accSoft)' : 'var(--card)' }));
+    o.tiles = RED.map((n, i) => ({ n: n, r: 'BLOCKED', bg: 'var(--redSoft)', bd: 'transparent', fc: 'var(--red)', dl: (i * 0.05).toFixed(2) })).concat([1, 2, 3, 4, 5].map((k) => ({ n: 'Benign 0' + k, r: 'LOW', bg: 'var(--accSoft)', bd: 'transparent', fc: 'var(--acc)', dl: ((20 + k) * 0.05).toFixed(2) })));
+    const t0 = seen.proof; const now = performance.now();
+    const cp = fixedP != null ? 1 : (t0 == null ? 0 : ease(cl((now - t0) / 1600)));
+    { const ss = st.stats; o.liveChip = ss ? ss.attacksBlocked + " attacks blocked · " + ss.paymentsSettled + " settled" : "Aevum 44005"; o.appUrl = typeof window !== "undefined" ? window.location.origin : "https://[APP_URL]"; }
+    o.cu = { a: Math.round(125 * cp), b: Math.round(35 * cp), c: Math.round(20 * cp), d: Math.round(5 * cp), e: Math.round(46 * cp), f: (22.9 * cp).toFixed(1) };
+    o.termL = TERM.map((t, i) => ({ t: t, dl: (0.25 + i * 0.2).toFixed(2) }));
+    const br = st.br == null ? 2 : st.br;
+    o.blast = BLAST.map((b, i) => ({ n: String(i + 1).padStart(2, '0'), k: b[0], v: b[1], on: i === br ? 'true' : 'false', pick: () => { if (br !== i) this.setState({ br: i }); }, bg: i === br ? 'var(--card)' : 'transparent', nc: i === br ? 'var(--acc)' : 'var(--lab)' }));
+    o.ringK = BLAST[br][0].toUpperCase(); o.ringV = BLAST[br][2];
+    [0, 1, 2, 3, 4, 5].forEach((i) => { o['g' + i] = { r: 36 + i * 34, f: i === br ? 'var(--accSoft)' : 'transparent', s: i <= br ? 'var(--accF)' : 'var(--line2)', w: i === br ? 2.5 : 1, dl: (i * 0.1).toFixed(1) }; });
+    o.cons = CONS.map((c, i) => ({ n: String(i + 1).padStart(2, '0'), t: c[0], d: c[1], dl: (i * 0.07).toFixed(2) }));
+    o.road = ROAD.map((r, i) => ({ w: r[0], t: r[1], d: r[2], c: r[3], lc: r[3] ? 'var(--acc)' : 'var(--lab)', dl: (0.2 + i * 0.15).toFixed(2) }));
+    return o;
+  }
+}
+</script>
+</body>
+</html>
