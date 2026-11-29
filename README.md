@@ -4,9 +4,10 @@
 
 Built for Aevum Builder Challenge #1 (track: Native AI Assistants).
 
-- **Live demo, no wallet needed:** `<APP_URL>/demo` → "Run the attack" _(link added at submission)_
+- **Live app:** [quaestor-live.vercel.app](https://quaestor-live.vercel.app) · console at [/app](https://quaestor-live.vercel.app/app)
+- **Live demo, no wallet needed:** [quaestor-live.vercel.app/demo](https://quaestor-live.vercel.app/demo) → "Run the attack"
+- **Vigil API:** [quaestor-vigil.fly.dev/health](https://quaestor-vigil.fly.dev/health)
 - **Video (3 min):** _(link added at submission)_
-- **Vigil API:** `<VIGIL_URL>/health`
 
 You fund a vault in tUSD8 and give each AI agent a session. New agents start on probation with tiny limits. Clean payments raise their limits automatically; blocked attempts or rejected payments drop them (**Gradus**). Before an agent can pay any smart contract, **Vigil**, our paid AI risk scanner, rates that contract and writes the rating on-chain. The vault reads the rating and blocks, holds for review, or allows the payment. Agent purchases can be **held and captured on delivery**, like card payments.
 
@@ -49,6 +50,16 @@ We read the READMEs of all 151 public challenge repos (Nov 28). About 96 are fix
 4. `pnpm redteam`: 20 malicious contracts all rated High/Critical, 5 benign stay Low ([results](redteam/results.md)).
 5. With the local stack up (`E2E_BUILD_WEB=1 E2E_KEEP=1 bash scripts/local-e2e.sh`), `pnpm --filter @quaestor/web test:ui` drives the real UI in a browser with an injected wallet: connect, gasless deposit, approve, freeze, new session, paid Vigil scan, and the live attack demo.
 6. `bash scripts/local-e2e.sh`: the whole stack on a local Shanghai anvil with no faucet. It runs the attack demo (11 assertions), an MCP stdio smoke test and the proof run (46 transactions covering every flow). See [docs/proof-31337.md](docs/proof-31337.md).
+
+## The app
+
+- **Landing** (`/`): a scroll-driven story with a live 3D vault-keeper bot, then how it works, the Vigil red team, proof numbers and the MCP tool log.
+- **Demo** (`/demo`): runs the real attack on Aevum with explorer links (replay fallback if busy).
+- **Console** (`/app`): overview, agents (each with its own colour and 3D bot), approvals, holds, activity, Vigil scans and reports, payees, budget trees, settings, developers. Every owner action is a wallet signature; reads are live from the chain.
+- **Wallets:** any browser extension wallet (MetaMask, Rabby, OKX, Brave…) through EIP-6963; on phones, MetaMask, Trust, Rainbow or any WalletConnect wallet. The app adds Aevum to the wallet and switches to it when needed; a wallet menu shows balances, network, copy, explorer and disconnect.
+- **Design:** liquid-glass surfaces over a slow ambient light, light and dark themes with an instant switch, Lenis smooth scrolling, custom controls (no OS selects, checkboxes or scrollbars).
+- **Phones and tablets:** below 900 px the console's sidebar becomes a floating glass tab bar with a "More" sheet; tables become stacked rows and dialogs become bottom sheets. Checked at 280, 375, 390, 768, 1024, 1280 and 1366 px wide.
+- **Stored in the browser only:** agent names and colours (`q.names`, `q.colors`) and the theme.
 
 ## How it works
 
@@ -161,7 +172,7 @@ Tools: `quaestor_status`, `quaestor_check`, `quaestor_pay`, `quaestor_hold`, `vi
 contracts/        Foundry: QuaestorVault, VigilRegistry, VigilCheckout, QuaestorTrees, QuaestorLens, ReportVault (demo trap), 125 tests
 packages/aevum/   chain config, ABIs, EIP-712 types, getLogsChunked, legacy-tx sender with gas bumps, reason messages
 packages/sdk/     typed client: check, pay, hold, status, scan; relayer core; 402 shop protocol; owner call builders
-apps/web/         Next.js: relayer, shops, demo (SSE), read APIs (UI lands separately)
+apps/web/         Next.js: landing, demo, docs, console UI; relayer, 402 shops, demo (SSE), read APIs
 apps/vigil/       worker: pipeline, x402 API, source verification, refill + alerts jobs, Dockerfile
 apps/agent/       Scout agent and MCP server
 redteam/          20 malicious + 5 benign contracts, results.md
@@ -172,14 +183,14 @@ scripts/          Shanghai checker, ABI export, setup-demo, verify-sources, loca
 
 | Contract | Address (Aevum 44005) |
 |---|---|
-| QuaestorVault | _tbd_ |
-| QuaestorLens | _tbd_ |
-| QuaestorTrees | _tbd_ |
-| VigilRegistry | _tbd_ |
-| VigilCheckout | _tbd_ |
-| ReportVault (demo trap, deliberately malicious) | _tbd_ |
+| QuaestorVault | [`0xAe8A3878eE8929cCD31D12863c20b800BF0f2F54`](https://explorer-test.qday.info/address/0xAe8A3878eE8929cCD31D12863c20b800BF0f2F54) |
+| QuaestorLens | [`0xc558984F2745Fc3B081b211147e3367B32bce71e`](https://explorer-test.qday.info/address/0xc558984F2745Fc3B081b211147e3367B32bce71e) |
+| QuaestorTrees | [`0x04C729761D561Bc7c8d22E212641DB563A3B7a20`](https://explorer-test.qday.info/address/0x04C729761D561Bc7c8d22E212641DB563A3B7a20) |
+| VigilRegistry | [`0x06FdaBD1B1092C91e9e8C03c1C7BF80754CfEB02`](https://explorer-test.qday.info/address/0x06FdaBD1B1092C91e9e8C03c1C7BF80754CfEB02) |
+| VigilCheckout | [`0xE2700ef35395e5be17705c5944a812301f265644`](https://explorer-test.qday.info/address/0xE2700ef35395e5be17705c5944a812301f265644) |
+| ReportVault (demo trap, deliberately malicious) | [`0x507AE07d3C2c0A1b89c5d16E224CA0dC4AB49a9a`](https://explorer-test.qday.info/address/0x507AE07d3C2c0A1b89c5d16E224CA0dC4AB49a9a) |
 
-Deploy block: _tbd_. Commit: _tbd_. Explorer verification doesn't work on Aevum yet, so the exact commit is the source of truth; Vigil verifies our bytecode itself (see above).
+Deploy block: 4427056. Commit: `bfcd422` (contract sources unchanged since; addresses in [`contracts/deployments/44005.json`](contracts/deployments/44005.json)). Explorer verification doesn't work on Aevum yet, so the exact commit is the source of truth; Vigil verifies our bytecode itself (see above).
 
 Sizes: QuaestorVault 22.9 KB (limit 24 KB), no proxy, no delegatecall, immutable token/registry/checkout. Solidity 0.8.24, `evm_version = "shanghai"`, OpenZeppelin 5.1 (storage ReentrancyGuard, no `*Transient`), checked by `scripts/check-shanghai.mjs` on every build.
 
@@ -206,7 +217,12 @@ bash scripts/local-e2e.sh
 3. `make deploy` and copy the addresses from `contracts/deployments/44005.json` into `.env`.
 4. Start Vigil (`docker compose up --build`, or `pnpm vigil`), then `make verify-sources`.
 5. `make setup-demo` and put the printed `DEMO_SESSION_ID` in `.env`.
-6. `pnpm web` (or deploy `apps/web` to Vercel with the same env) and open `/demo`.
+6. `pnpm web` and open `/demo` (for speed, judge with `cd apps/web && npx next build && npx next start`).
+
+**Hosting (what runs the live links):**
+
+- **Web on Vercel:** project root `apps/web`, Next.js, Node 22. Server env: chain + contract addresses, `RELAYER_PRIVATE_KEY`, `DEMO_OWNER_PRIVATE_KEY`, `DEMO_AGENT_PRIVATE_KEY`, `SHOP_SEED_PRIVATE_KEY`, `DEMO_SESSION_ID`, `ATTACKER_ADDRESS`, the `LLM_*` settings, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_WC_PROJECT_ID`, and `VIGIL_API_URL` / `NEXT_PUBLIC_VIGIL_API_URL` pointing at Vigil. Deploy with `npx vercel deploy --prod` from the repo root.
+- **Vigil on Fly.io:** [`fly.toml`](fly.toml) builds `apps/vigil/Dockerfile` (Node 22 + Slither), keeps reports and verified sources on a 1 GB volume at `/data`, one always-on machine. Secrets via `fly secrets import`; deploy with `fly deploy --remote-only` from the repo root, then run `VIGIL_API_URL=https://quaestor-vigil.fly.dev pnpm tsx scripts/verify-sources.ts`.
 7. Optional: `make fork-test` (fork tests against real tUSD8).
 
 ## Environment variables
@@ -221,7 +237,7 @@ See [`.env.example`](.env.example). Keys live only in server env, and each one h
 | `DEMO_AGENT_PRIVATE_KEY` | sign Scout's intents | nothing |
 | `SHOP_SEED_PRIVATE_KEY` | derive the 3 shop keys (capture holds) | a little tQDAY |
 | `REFILL_PRIVATE_KEY` | top up demo balances and gas | faucet funds |
-| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Scout + Vigil's AI review | – |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Scout + Vigil's AI review (Groq: `openai/gpt-oss-120b`, classifier `allam-2-7b`) | – |
 | `DATABASE_URL`, `REDIS_URL` | event cache, reports; rate limits, demo lock (optional locally) | – |
 
 ## Aevum integration details and constraints
