@@ -3,8 +3,9 @@
  * the deployed bytecode. After this, Vigil scans those addresses with real source (Aevum's explorer can't verify
  * yet). It also dogfoods Vigil on Quaestor's own contracts. Run `forge build` first.
  *   ENV_FILE=.env pnpm tsx scripts/verify-sources.ts [contracts/deployments/44005.json]
+ *   VERIFY_BUNDLE=apps/vigil/verify-bundle.json pnpm tsx scripts/verify-sources.ts   (write the requests, send nothing)
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const envFile = process.env.ENV_FILE ?? ".env";
@@ -34,6 +35,8 @@ type Meta = {
   settings: { optimizer: { enabled: boolean; runs: number }; viaIR?: boolean; evmVersion?: string; remappings?: string[] };
 };
 
+const bundleFile = process.env.VERIFY_BUNDLE;
+const bundle: unknown[] = [];
 let failed = 0;
 for (const [key, file, name] of targets) {
   const address = dep[key];
@@ -47,10 +50,7 @@ for (const [key, file, name] of targets) {
   const meta = (JSON.parse(readFileSync(artifact, "utf8")) as { metadata: Meta }).metadata;
   const s = meta.settings;
   const sources = Object.fromEntries(Object.keys(meta.sources).map((p) => [p, readFileSync(join("contracts", p), "utf8")]));
-  const res = await fetch(`${vigil}/v1/sources`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
+  const body = {
       address,
       sources,
       contractName: name,
@@ -59,10 +59,17 @@ for (const [key, file, name] of targets) {
       viaIR: s.viaIR ?? false,
       evmVersion: s.evmVersion ?? "shanghai",
       remappings: s.remappings ?? [],
-    }),
-  });
+  };
+  // Bundle mode: a hosted Vigil without a disk replays these requests against itself on every start.
+  if (bundleFile) {
+    bundle.push({ name, body });
+    console.log(`+ ${name} added to the bundle`);
+    continue;
+  }
+  const res = await fetch(`${vigil}/v1/sources`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const j = (await res.json()) as { ok?: boolean; message?: string; codehash?: string };
   console.log(`${j.ok ? "✓" : "✗"} ${name} ${address} ${j.ok ? `verified (${j.codehash?.slice(0, 10)}…)` : j.message}`);
   if (!j.ok) failed++;
 }
+if (bundleFile) writeFileSync(bundleFile, JSON.stringify(bundle));
 process.exit(failed ? 1 : 0);
