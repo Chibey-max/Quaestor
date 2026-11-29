@@ -60,7 +60,7 @@
 /* ---- canvas: a slow light field the glass can refract --------------------------------------- */
 html, body { background: #ECE9E2; }
 html.dark, html.dark body { background: #08090B; }
-.q-ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.q-ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .q-ambient i { position: absolute; border-radius: 50%; filter: blur(80px); will-change: transform; animation: q-drift 28s ease-in-out infinite alternate; }
 .q-ambient i:nth-child(1) { width: 46vw; height: 46vw; left: -8vw; top: -10vw; background: radial-gradient(circle, rgba(20, 184, 166, .42), transparent 68%); }
 .q-ambient i:nth-child(2) { width: 40vw; height: 40vw; right: -10vw; top: 18vh; background: radial-gradient(circle, rgba(104, 132, 255, .30), transparent 68%); animation-duration: 34s; animation-delay: -9s; }
@@ -69,7 +69,8 @@ html.dark .q-ambient i:nth-child(1) { background: radial-gradient(circle, rgba(4
 html.dark .q-ambient i:nth-child(2) { background: radial-gradient(circle, rgba(124, 108, 255, .15), transparent 68%); }
 html.dark .q-ambient i:nth-child(3) { background: radial-gradient(circle, rgba(45, 120, 212, .10), transparent 68%); }
 @keyframes q-drift { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(4vw, 3vh, 0) scale(1.08); } 100% { transform: translate3d(-3vw, -2vh, 0) scale(.96); } }
-body > *:not(.q-ambient) { position: relative; z-index: 1; }
+/* the light field sits behind everything; no rule on body's other children, so third-party
+   overlays (WalletConnect, RainbowKit) keep their own fixed positioning */
 
 /* ---- type ------------------------------------------------------------------------------------ */
 .q p, .q li { text-wrap: pretty; }
