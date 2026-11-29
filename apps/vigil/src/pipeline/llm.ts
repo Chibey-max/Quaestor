@@ -18,7 +18,7 @@ export interface LlmReview {
 
 const SEVS: Severity[] = ["Low", "Medium", "High", "Critical"];
 
-/** Minimal OpenAI-compatible chat call (works with xAI Grok, Groq and others). No SDK dependency. */
+/** Minimal OpenAI-compatible chat call (works with Groq and others). No SDK dependency. */
 export async function chat(
   cfg: LlmConfig,
   body: { model: string; messages: { role: string; content: string }[]; temperature?: number; response_format?: unknown; max_tokens?: number },
