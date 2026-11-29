@@ -2,14 +2,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useAccount, useChainId, usePublicClient, useSwitchChain, useWalletClient } from "wagmi";
+import { useAccount, useDisconnect, usePublicClient, useSwitchChain } from "wagmi";
+import { getAccount, getWalletClient } from "wagmi/actions";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { isAddress, type Address, type Hex } from "viem";
 import { receiveWithAuthorizationTypes, tusd8Domain, revertName, ERROR_MESSAGES, parseUsd, MODES } from "@quaestor/aevum";
 import { ownerCalls, randomNonce, decodeLogs, type Call } from "@quaestor/sdk";
 import { AppView } from "./Views";
-import { appChain } from "@/lib/wagmi";
-import { FormModal, Toasts, type AskSpec, type Toast } from "./Overlays";
+import { appChain, wagmiConfig } from "@/lib/wagmi";
+import { FormModal, Toasts, WalletMenu, type AskSpec, type Toast } from "./Overlays";
+import MobileNav from "./MobileNav";
+import { claimNextColor } from "@/lib/agentColors";
 
 const POLL_MS = 6000;
 const LS = {
@@ -59,9 +62,11 @@ export default function AppContainer() {
   const pathname = usePathname() ?? "/app";
   const router = useRouter();
   const route = routeOf(pathname);
-  const { address, isConnected } = useAccount();
-  const chainId = useChainId();
-  const { data: walletClient } = useWalletClient();
+  // The connection's own chain: useChainId() only reports configured chains, so a wallet left on
+  // another network would look "right" and every action would fail with no wallet client.
+  const { address, isConnected, chainId, connector, status: walletStatus } = useAccount();
+  const { disconnect } = useDisconnect();
+  const [walletMenu, setWalletMenu] = useState(false);
   const publicClient = usePublicClient();
   const { switchChainAsync } = useSwitchChain();
   const { openConnectModal } = useConnectModal();
@@ -127,19 +132,30 @@ export default function AppContainer() {
 
   // ---- wallet helpers ----------------------------------------------------------------------------
   const needWallet = useCallback(async () => {
-    if (!isConnected || !walletClient || !address) {
+    // Right after a reload the wallet is still reconnecting: wait for it instead of failing.
+    let acc = getAccount(wagmiConfig);
+    for (let i = 0; i < 40 && (acc.status === "reconnecting" || acc.status === "connecting"); i++) {
+      await new Promise((r) => setTimeout(r, 250));
+      acc = getAccount(wagmiConfig);
+    }
+    if (acc.status !== "connected" || !acc.address) {
       openConnectModal?.();
       throw new Error("Connect a wallet first.");
     }
-    if (chainId !== appChain.id) {
+    if (acc.chainId !== appChain.id) {
       try {
+        // Adds Aevum to the wallet first if it doesn't know the chain yet.
         await switchChainAsync({ chainId: appChain.id });
       } catch {
-        throw new Error(`Switch your wallet to ${appChain.name} (chain ${appChain.id}).`);
+        throw new Error(`Switch your wallet to ${appChain.name} (chain ${appChain.id}), then try again.`);
       }
     }
-    return walletClient;
-  }, [isConnected, walletClient, address, chainId, switchChainAsync, openConnectModal]);
+    try {
+      return await getWalletClient(wagmiConfig, { chainId: appChain.id, account: acc.address, connector: acc.connector });
+    } catch {
+      throw new Error("Your wallet didn't respond. Unlock it and try again.");
+    }
+  }, [switchChainAsync, openConnectModal]);
 
   const explorer = config?.EXPLORER_URL || "https://explorer-test.qday.info";
 
@@ -221,7 +237,8 @@ export default function AppContainer() {
     return {
       navigate: (page: string, id?: string) => router.push(urlOf(page, id)),
       switchNetwork: () => switchChainAsync({ chainId: appChain.id }).catch(() => toast({ kind: "err", title: "Switch network", body: `Add ${appChain.name} (chain ${appChain.id}) to your wallet, then try again.` })),
-      connect: () => (isConnected ? undefined : openConnectModal?.()),
+      connect: () => (isConnected ? setWalletMenu((x) => !x) : openConnectModal?.()),
+      walletMenu: () => (isConnected ? setWalletMenu((x) => !x) : openConnectModal?.()),
       ask: askUser,
       toast,
       refresh,
@@ -315,6 +332,7 @@ export default function AppContainer() {
           const id = ev ? String(ev.args.id) : undefined;
           if (id) {
             saveNames({ ...names, [id]: f.name || `Agent ${id}` });
+            claimNextColor(id);
             router.push(urlOf("agent", id));
           }
         }),
@@ -505,6 +523,7 @@ export default function AppContainer() {
     address: address ?? "",
     readOnly,
     connected: isConnected,
+    walletBusy: walletStatus === "reconnecting" || walletStatus === "connecting",
     wrongChain: isConnected && chainId !== appChain.id,
     chainName: appChain.name,
     chainId: appChain.id,
@@ -524,6 +543,27 @@ export default function AppContainer() {
         ask?.resolve(v);
         setAsk(null);
       }} />
+      <MobileNav
+        page={route.page}
+        pending={((data.requests?.requests ?? []) as any[]).filter((r) => r.statusName === "Pending" && Number(r.expiresAt) > Date.now() / 1000).length}
+        onGo={(pg) => actions.navigate(pg)}
+      />
+      <WalletMenu
+        open={walletMenu && isConnected}
+        address={address ?? ""}
+        wallet={connector?.name ?? "Wallet"}
+        wrongChain={isConnected && chainId !== appChain.id}
+        chainName={appChain.name}
+        explorer={explorer}
+        balance={data.owner?.walletTusd8}
+        vault={data.owner?.balance}
+        onSwitch={() => void actions.switchNetwork()}
+        onDisconnect={() => {
+          setWalletMenu(false);
+          disconnect();
+        }}
+        onClose={() => setWalletMenu(false)}
+      />
       <Toasts toasts={toasts} onClose={(id) => setToasts((x) => x.filter((t) => t.id !== id))} />
     </>
   );
