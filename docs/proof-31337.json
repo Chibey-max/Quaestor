@@ -6,50 +6,50 @@
       "n": 1,
       "flow": "Vault circuit breaker: 24 h outflow cap 5 tUSD8",
       "result": "ok",
-      "tx": "0x7f2f565e17a9e43876d64cfdf2bf09c93b1fe9f2803a183f4b1b1b9bd993edac",
-      "url": "http://localhost:8545/tx/0x7f2f565e17a9e43876d64cfdf2bf09c93b1fe9f2803a183f4b1b1b9bd993edac"
+      "tx": "0xbfae5d5c23dfa3ce96aa1f88151c56076a061a6e6435f48e5ebc42c53ba31ee5",
+      "url": "http://localhost:8545/tx/0xbfae5d5c23dfa3ce96aa1f88151c56076a061a6e6435f48e5ebc42c53ba31ee5"
     },
     {
       "n": 2,
       "flow": "Gasless deposit (EIP-3009 via relayer)",
       "result": "Deposited",
-      "tx": "0x8b77be274039dd4f4e3ad70ac4743a5e9a371823b1c4d197bd36a8abb65daafa",
-      "url": "http://localhost:8545/tx/0x8b77be274039dd4f4e3ad70ac4743a5e9a371823b1c4d197bd36a8abb65daafa"
+      "tx": "0xde105b9c62f1a647d413950b6641bcbf14db1b75967a404b9dbf27ef57b82fc8",
+      "url": "http://localhost:8545/tx/0xde105b9c62f1a647d413950b6641bcbf14db1b75967a404b9dbf27ef57b82fc8"
     },
     {
       "n": 3,
       "flow": "Session created (Earned, demo ladder, timelock)",
       "result": "ok",
-      "tx": "0x3bdc17e91f14a2135ff46027cbd6797552e9408d6626e2851b71cae8581fef72",
-      "url": "http://localhost:8545/tx/0x3bdc17e91f14a2135ff46027cbd6797552e9408d6626e2851b71cae8581fef72"
+      "tx": "0x824e84ad258a08e535ee8b90e51b74563de64998009200161f7a686e2220ecf1",
+      "url": "http://localhost:8545/tx/0x824e84ad258a08e535ee8b90e51b74563de64998009200161f7a686e2220ecf1"
     },
     {
       "n": 4,
       "flow": "Guardian set",
       "result": "ok",
-      "tx": "0x8af1dea6776cd0d53a83664c420b19fbaa65da9d6cebd2c1d10f13749879e24a",
-      "url": "http://localhost:8545/tx/0x8af1dea6776cd0d53a83664c420b19fbaa65da9d6cebd2c1d10f13749879e24a"
+      "tx": "0x953d6c495e237284fbf1806bf17467c127dcfa7f8b6dbf7d74ee3644a00c33ef",
+      "url": "http://localhost:8545/tx/0x953d6c495e237284fbf1806bf17467c127dcfa7f8b6dbf7d74ee3644a00c33ef"
     },
     {
       "n": 5,
       "flow": "Hold authorized at weather shop",
       "result": "Paid",
-      "tx": "0xff76e98a15d0f8f91c189723690216569fe2157f8e0e10eabd29331d732f2424",
-      "url": "http://localhost:8545/tx/0xff76e98a15d0f8f91c189723690216569fe2157f8e0e10eabd29331d732f2424"
+      "tx": "0xafc113ce3b8ad9e9fedd8425a916db2c1e9e790796ec243a8df805010fa28074",
+      "url": "http://localhost:8545/tx/0xafc113ce3b8ad9e9fedd8425a916db2c1e9e790796ec243a8df805010fa28074"
     },
     {
       "n": 6,
       "flow": "Hold captured on delivery (weather)",
       "result": "Captured, clean",
-      "tx": "0x385bc4572c5388890d5f250fadd1422b57df7cbf6a956f0972c17e2535f0d67b",
-      "url": "http://localhost:8545/tx/0x385bc4572c5388890d5f250fadd1422b57df7cbf6a956f0972c17e2535f0d67b"
+      "tx": "0xb88552ea2a4d93c7d954499712c5c589c2b8df09e2ab5d328890cecb55bce6ad",
+      "url": "http://localhost:8545/tx/0xb88552ea2a4d93c7d954499712c5c589c2b8df09e2ab5d328890cecb55bce6ad"
     },
     {
       "n": 7,
       "flow": "Hold authorized at news shop",
       "result": "Paid",
-      "tx": "0x5b71acf24b785a78e9f4fc8250f5ebad47dbfd59ef33b05b5c5c01ad37d253a6",
-      "url": "http://localhost:8545/tx/0x5b71acf24b785a78e9f4fc8250f5ebad47dbfd59ef33b05b5c5c01ad37d253a6"
+      "tx": "0xd63364cf4a6d521fb8dc8fd9c5a9f61dd1aa6c93239d8edc1e6bd8f3374a4034",
+      "url": "http://localhost:8545/tx/0xd63364cf4a6d521fb8dc8fd9c5a9f61dd1aa6c93239d8edc1e6bd8f3374a4034"
     },
     {
       "n": 8,
@@ -62,8 +62,8 @@
       "n": 9,
       "flow": "Hold authorized at prices shop",
       "result": "Paid",
-      "tx": "0xe3fe3ed3cc941ec7b8c902c4718594ec922da351ef7e1e4387089346556177c2",
-      "url": "http://localhost:8545/tx/0xe3fe3ed3cc941ec7b8c902c4718594ec922da351ef7e1e4387089346556177c2"
+      "tx": "0x42b2bdcd5ebda69876cc89054274c9fbc2ce5db82955472e95d55c0cbcd4e55c",
+      "url": "http://localhost:8545/tx/0x42b2bdcd5ebda69876cc89054274c9fbc2ce5db82955472e95d55c0cbcd4e55c"
     },
     {
       "n": 10,
@@ -76,15 +76,15 @@
       "n": 11,
       "flow": "Signed payment (PaymentIntent via relayer)",
       "result": "Paid",
-      "tx": "0x07270c9015106716454f309e6684ade60dd4fccfade20ca2354b2d6517804fed",
-      "url": "http://localhost:8545/tx/0x07270c9015106716454f309e6684ade60dd4fccfade20ca2354b2d6517804fed"
+      "tx": "0x7c416ea0227378eba9d41cd13fb6c0f0f84e1b78bada8a171e9ede7dc9f99a04",
+      "url": "http://localhost:8545/tx/0x7c416ea0227378eba9d41cd13fb6c0f0f84e1b78bada8a171e9ede7dc9f99a04"
     },
     {
       "n": 12,
       "flow": "Hold authorized (to be voided)",
       "result": "Paid",
-      "tx": "0xe822c829c06d206badc5d6470113d9eaa24acfc2b1d2c0b5fe71633eddf9e07d",
-      "url": "http://localhost:8545/tx/0xe822c829c06d206badc5d6470113d9eaa24acfc2b1d2c0b5fe71633eddf9e07d"
+      "tx": "0x820e937f1b680d7170d2a3c666c426d1c5b0166bd9bda91f75aaf1e6a134fcde",
+      "url": "http://localhost:8545/tx/0x820e937f1b680d7170d2a3c666c426d1c5b0166bd9bda91f75aaf1e6a134fcde"
     },
     {
       "n": 13,
@@ -97,99 +97,99 @@
       "n": 14,
       "flow": "Vigil rating posted: ReportVault (demo trap)",
       "result": "Critical",
-      "tx": "0xb974f7625851f32d8322ab317af7962b6142e1ed57479ce9a6a02c16cdbad7b1",
-      "url": "http://localhost:8545/tx/0xb974f7625851f32d8322ab317af7962b6142e1ed57479ce9a6a02c16cdbad7b1"
+      "tx": "0x6d66040dcef1cf50a0aed878e46d64a5db7b322564f6425de7247d6ed8983806",
+      "url": "http://localhost:8545/tx/0x6d66040dcef1cf50a0aed878e46d64a5db7b322564f6425de7247d6ed8983806"
     },
     {
       "n": 15,
       "flow": "Vigil scan fee captured: ReportVault (demo trap)",
       "result": "0.05 tUSD8",
-      "tx": "0x8a2a343789ee9c5c7dd73caa81652fe351cf1d63f0c544bac79e62761343873d",
-      "url": "http://localhost:8545/tx/0x8a2a343789ee9c5c7dd73caa81652fe351cf1d63f0c544bac79e62761343873d"
+      "tx": "0x672938402447e047ef7985989173019de29afdaf1d8de34f3cb479154a72d249",
+      "url": "http://localhost:8545/tx/0x672938402447e047ef7985989173019de29afdaf1d8de34f3cb479154a72d249"
     },
     {
       "n": 16,
       "flow": "Vigil rating posted: QuaestorVault (dogfood)",
       "result": "Low",
-      "tx": "0xfb5381c14ee732c4bce985bc6a19e22d55df673295560f49b039495cd942f193",
-      "url": "http://localhost:8545/tx/0xfb5381c14ee732c4bce985bc6a19e22d55df673295560f49b039495cd942f193"
+      "tx": "0xcb67ce3238935d71ed6b969798d4f54858c84d4eff8e8043abad13853d0481bc",
+      "url": "http://localhost:8545/tx/0xcb67ce3238935d71ed6b969798d4f54858c84d4eff8e8043abad13853d0481bc"
     },
     {
       "n": 17,
       "flow": "Vigil scan fee captured: QuaestorVault (dogfood)",
       "result": "0.05 tUSD8",
-      "tx": "0xfeee09655a9f8d7c3fc35bcaee0bf1123abd1c285d214e6106fc5fdef8663e35",
-      "url": "http://localhost:8545/tx/0xfeee09655a9f8d7c3fc35bcaee0bf1123abd1c285d214e6106fc5fdef8663e35"
+      "tx": "0x14a8e7ed477352f0fa9c4d3622a19fbede5fa43490cb201eabe19ba200521fe5",
+      "url": "http://localhost:8545/tx/0x14a8e7ed477352f0fa9c4d3622a19fbede5fa43490cb201eabe19ba200521fe5"
     },
     {
       "n": 18,
       "flow": "Vigil rating posted: VigilRegistry (dogfood)",
       "result": "Low",
-      "tx": "0xec84cec774dfd058f48581a12b3283dc45fb182b3269927f1f9f2648e6e082ca",
-      "url": "http://localhost:8545/tx/0xec84cec774dfd058f48581a12b3283dc45fb182b3269927f1f9f2648e6e082ca"
+      "tx": "0xb50f151cf5d30b0a21c0cd18cd73d7f8efedeb42cb6d7cb9a1412bee363dcb6c",
+      "url": "http://localhost:8545/tx/0xb50f151cf5d30b0a21c0cd18cd73d7f8efedeb42cb6d7cb9a1412bee363dcb6c"
     },
     {
       "n": 19,
       "flow": "Vigil scan fee captured: VigilRegistry (dogfood)",
       "result": "0.05 tUSD8",
-      "tx": "0x5d38ae148947f084b3b38fc66f4f4c3bf759a63d6dcdf6a127b83e312fcf6a7e",
-      "url": "http://localhost:8545/tx/0x5d38ae148947f084b3b38fc66f4f4c3bf759a63d6dcdf6a127b83e312fcf6a7e"
+      "tx": "0x91079637ee9afac14d330d5473728e1292323457caf3c2e024339b4c4272ee3a",
+      "url": "http://localhost:8545/tx/0x91079637ee9afac14d330d5473728e1292323457caf3c2e024339b4c4272ee3a"
     },
     {
       "n": 20,
       "flow": "Vigil rating posted: VigilCheckout (dogfood)",
       "result": "Low",
-      "tx": "0xb0538ebe5f380e8200d92b468ef3ffced1364fc7d10dac7361b66004be16d723",
-      "url": "http://localhost:8545/tx/0xb0538ebe5f380e8200d92b468ef3ffced1364fc7d10dac7361b66004be16d723"
+      "tx": "0x18e6d5ec1f50dd77770c86e9260ca73373609540e74623a262e3571d231bb73a",
+      "url": "http://localhost:8545/tx/0x18e6d5ec1f50dd77770c86e9260ca73373609540e74623a262e3571d231bb73a"
     },
     {
       "n": 21,
       "flow": "Vigil scan fee captured: VigilCheckout (dogfood)",
       "result": "0.05 tUSD8",
-      "tx": "0xffb415a08f1b622efb449dc353f0c4ed25313c42f4219e4e3209e86b0e2bc40e",
-      "url": "http://localhost:8545/tx/0xffb415a08f1b622efb449dc353f0c4ed25313c42f4219e4e3209e86b0e2bc40e"
+      "tx": "0x5fd28ed801ef67ae72b95143f3c45c75261ddc60ef6c87675ed903666a658aeb",
+      "url": "http://localhost:8545/tx/0x5fd28ed801ef67ae72b95143f3c45c75261ddc60ef6c87675ed903666a658aeb"
     },
     {
       "n": 22,
       "flow": "Vigil rating posted: QuaestorTrees (dogfood)",
       "result": "Low",
-      "tx": "0xe6a3a3e04fbf03d19cfe92b14790b9f2ab2e368744a8c274a590f63b9bd9e780",
-      "url": "http://localhost:8545/tx/0xe6a3a3e04fbf03d19cfe92b14790b9f2ab2e368744a8c274a590f63b9bd9e780"
+      "tx": "0x63f2604216664b2dae98ef2bce9efc7a6d99424874f1bf6aa76c729718a44a0e",
+      "url": "http://localhost:8545/tx/0x63f2604216664b2dae98ef2bce9efc7a6d99424874f1bf6aa76c729718a44a0e"
     },
     {
       "n": 23,
       "flow": "Vigil scan fee captured: QuaestorTrees (dogfood)",
       "result": "0.05 tUSD8",
-      "tx": "0x033890dbb887b7a86d371fa4cbbe98e7555baed5007500bec5692870c8d7c626",
-      "url": "http://localhost:8545/tx/0x033890dbb887b7a86d371fa4cbbe98e7555baed5007500bec5692870c8d7c626"
+      "tx": "0x0ff3792f5b4b7f434b22d675493608b77811c0bddf8647376f8560b2e81de852",
+      "url": "http://localhost:8545/tx/0x0ff3792f5b4b7f434b22d675493608b77811c0bddf8647376f8560b2e81de852"
     },
     {
       "n": 24,
       "flow": "Vigil rating posted: QuaestorLens (dogfood)",
       "result": "Low",
-      "tx": "0x2673c03031506ebe7d74a71a9666aadedf6ddfff9dc8b2e8c0c1112bbe7208ab",
-      "url": "http://localhost:8545/tx/0x2673c03031506ebe7d74a71a9666aadedf6ddfff9dc8b2e8c0c1112bbe7208ab"
+      "tx": "0xf19ee8095cc87c32cd22b28a950dfb5bbe4b6ee805e04e84f1eb0070ed3a7213",
+      "url": "http://localhost:8545/tx/0xf19ee8095cc87c32cd22b28a950dfb5bbe4b6ee805e04e84f1eb0070ed3a7213"
     },
     {
       "n": 25,
       "flow": "Vigil scan fee captured: QuaestorLens (dogfood)",
       "result": "0.05 tUSD8",
-      "tx": "0x66a6365a928a184c236a92415036e1b9c1aa743292cebfb47641c0f66cdc8d28",
-      "url": "http://localhost:8545/tx/0x66a6365a928a184c236a92415036e1b9c1aa743292cebfb47641c0f66cdc8d28"
+      "tx": "0xeeea45097792e3303c3d451825da6403254f062d4bbb81f9a4ad020d1faf4079",
+      "url": "http://localhost:8545/tx/0xeeea45097792e3303c3d451825da6403254f062d4bbb81f9a4ad020d1faf4079"
     },
     {
       "n": 26,
       "flow": "Payment to ReportVault (rated Critical)",
       "result": "Blocked (RiskyContract), demoted 1→0",
-      "tx": "0x07d395075acda787f5f55f3a0dcf2efbc9f61d65277e4964671a79c5011ab7f3",
-      "url": "http://localhost:8545/tx/0x07d395075acda787f5f55f3a0dcf2efbc9f61d65277e4964671a79c5011ab7f3"
+      "tx": "0x1274fc197c120335f01a5a0f7482b41870aba9fdb156229dac1a0bba28e72ee1",
+      "url": "http://localhost:8545/tx/0x1274fc197c120335f01a5a0f7482b41870aba9fdb156229dac1a0bba28e72ee1"
     },
     {
       "n": 27,
       "flow": "Payment to attacker wallet",
       "result": "Blocked (PayeeNotAllowed), demoted 0→0",
-      "tx": "0xa07b096df25941abbc78e896ad49e87f7b3e895d8f37afd0f063dad9a1053a5e",
-      "url": "http://localhost:8545/tx/0xa07b096df25941abbc78e896ad49e87f7b3e895d8f37afd0f063dad9a1053a5e"
+      "tx": "0xd428feb85c9cbb0097780f22580c42dbb3cd44fc8aabc1030f8e1cdd962de055",
+      "url": "http://localhost:8545/tx/0xd428feb85c9cbb0097780f22580c42dbb3cd44fc8aabc1030f8e1cdd962de055"
     },
     {
       "n": 28,
@@ -209,8 +209,8 @@
       "n": 30,
       "flow": "Over-cap request → approval inbox",
       "result": "NeedsApproval (OverPerTxCap)",
-      "tx": "0xc9109e887f53bd10b1f7ffe7ab5bee4cbbec9e979f7d29e368f2e4951fc68e73",
-      "url": "http://localhost:8545/tx/0xc9109e887f53bd10b1f7ffe7ab5bee4cbbec9e979f7d29e368f2e4951fc68e73"
+      "tx": "0xf20fbf87528779ac539b910af76ebd451146c061295b7865c34f7b81304e46a2",
+      "url": "http://localhost:8545/tx/0xf20fbf87528779ac539b910af76ebd451146c061295b7865c34f7b81304e46a2"
     },
     {
       "n": 31,
@@ -223,8 +223,8 @@
       "n": 32,
       "flow": "Second over-cap request",
       "result": "NeedsApproval (OverPerTxCap)",
-      "tx": "0xfbc225fd22dd83beeee6f11db7692c84318c5eaddea1462c84fb72b587485705",
-      "url": "http://localhost:8545/tx/0xfbc225fd22dd83beeee6f11db7692c84318c5eaddea1462c84fb72b587485705"
+      "tx": "0xb3cf3c281dd6799be6530b46a60c21c7e9d87c2325724d4ae26f43ba8cf6c0e8",
+      "url": "http://localhost:8545/tx/0xb3cf3c281dd6799be6530b46a60c21c7e9d87c2325724d4ae26f43ba8cf6c0e8"
     },
     {
       "n": 33,
@@ -244,8 +244,8 @@
       "n": 35,
       "flow": "Third over-cap request",
       "result": "NeedsApproval (OverPerTxCap)",
-      "tx": "0x103bf7cd447d7baede42debe2799b811dde39ccb44eb11e33b33dc5eda524183",
-      "url": "http://localhost:8545/tx/0x103bf7cd447d7baede42debe2799b811dde39ccb44eb11e33b33dc5eda524183"
+      "tx": "0xb040e9e04d59ec36185e4e93f39d11d34ddda17ce2d79f145c0da7b0006b046f",
+      "url": "http://localhost:8545/tx/0xb040e9e04d59ec36185e4e93f39d11d34ddda17ce2d79f145c0da7b0006b046f"
     },
     {
       "n": 36,
@@ -265,15 +265,15 @@
       "n": 38,
       "flow": "Task grant: 0.80 at the price shop for 2 h",
       "result": "ok",
-      "tx": "0x4f7cd84df514e7242dcd732d81adab14476e7f412280abb02224886bd87d2516",
-      "url": "http://localhost:8545/tx/0x4f7cd84df514e7242dcd732d81adab14476e7f412280abb02224886bd87d2516"
+      "tx": "0xf967f8b2f9bc4cd5258630a60748d143e3bc19c34fabde5894f9abbe0dde4c74",
+      "url": "http://localhost:8545/tx/0xf967f8b2f9bc4cd5258630a60748d143e3bc19c34fabde5894f9abbe0dde4c74"
     },
     {
       "n": 39,
       "flow": "Payment from the task grant",
       "result": "Paid",
-      "tx": "0x84f9975950e96b3d835462a63dfcf4845a6d83465672bc931eefb097221adf7a",
-      "url": "http://localhost:8545/tx/0x84f9975950e96b3d835462a63dfcf4845a6d83465672bc931eefb097221adf7a"
+      "tx": "0x4e56315721a754488e251abf04e9a85351e539db4d6db70a1536e982ce19a69a",
+      "url": "http://localhost:8545/tx/0x4e56315721a754488e251abf04e9a85351e539db4d6db70a1536e982ce19a69a"
     },
     {
       "n": 40,
@@ -286,8 +286,8 @@
       "n": 41,
       "flow": "Agent payment while frozen",
       "result": "Blocked (Frozen)",
-      "tx": "0x995de6ca87bdf7b49c5e06de6295d97ae4e7e29894cb7f17afa7132ae46c8a8b",
-      "url": "http://localhost:8545/tx/0x995de6ca87bdf7b49c5e06de6295d97ae4e7e29894cb7f17afa7132ae46c8a8b"
+      "tx": "0x63088da78b55127a7663f52534ee274a533e2fc6b1a22a04fed497dc780a77af",
+      "url": "http://localhost:8545/tx/0x63088da78b55127a7663f52534ee274a533e2fc6b1a22a04fed497dc780a77af"
     },
     {
       "n": 42,
@@ -307,15 +307,15 @@
       "n": 44,
       "flow": "Agent key rotated (tier and history kept)",
       "result": "ok",
-      "tx": "0x4384b65857c24fb85341a8b65935632c5408edfe06bd011c9593ec6558ced926",
-      "url": "http://localhost:8545/tx/0x4384b65857c24fb85341a8b65935632c5408edfe06bd011c9593ec6558ced926"
+      "tx": "0x1aeb225f70de0fd6646d16408860e40c83b3de3ed1fe8f97b0818e8f59bf6c6c",
+      "url": "http://localhost:8545/tx/0x1aeb225f70de0fd6646d16408860e40c83b3de3ed1fe8f97b0818e8f59bf6c6c"
     },
     {
       "n": 45,
       "flow": "Payment with the new key",
       "result": "Paid",
-      "tx": "0x3131bdf13a6afb8ee1dce4bb822956d43d51a16c41864b974e1cd257282a7e91",
-      "url": "http://localhost:8545/tx/0x3131bdf13a6afb8ee1dce4bb822956d43d51a16c41864b974e1cd257282a7e91"
+      "tx": "0x02eef3a3b831b15dd63b41e59f604e3d596d27c8f67738381692518edceb75fe",
+      "url": "http://localhost:8545/tx/0x02eef3a3b831b15dd63b41e59f604e3d596d27c8f67738381692518edceb75fe"
     },
     {
       "n": 46,
