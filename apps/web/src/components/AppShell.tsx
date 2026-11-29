@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import Splash from "./Splash";
 
 // Wallet providers (WalletConnect touches indexedDB) and the design component need the browser,
 // so the whole console renders client-side only.
@@ -14,7 +15,7 @@ const Console = dynamic(
       );
     };
   },
-  { ssr: false },
+  { ssr: false, loading: () => <Splash /> },
 );
 
 export default function AppShell() {
