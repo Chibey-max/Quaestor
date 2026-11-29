@@ -96,7 +96,7 @@ export function startNotifier(d: Deployment, client: PublicClient, log = console
     const head = await client.getBlockNumber();
     if (last === 0n) last = head;
     if (head <= last) return;
-    const logs = await getLogsChunked(client, { address: d.vault, events: quaestorVaultAbi.filter((x) => x.type === "event") as never, fromBlock: last + 1n, toBlock: head });
+    const logs = await getLogsChunked(client, { address: d.vault, fromBlock: last + 1n, toBlock: head });
     last = head;
     for (const e of decodeLogs(logs)) {
       const a = e.args as Record<string, bigint | number | string>;
