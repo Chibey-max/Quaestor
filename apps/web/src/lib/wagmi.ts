@@ -1,6 +1,6 @@
 "use client";
 import { connectorsForWallets } from "@rainbow-me/rainbowkit";
-import { injectedWallet, metaMaskWallet, rabbyWallet, coinbaseWallet, walletConnectWallet } from "@rainbow-me/rainbowkit/wallets";
+import { injectedWallet, rabbyWallet, walletConnectWallet } from "@rainbow-me/rainbowkit/wallets";
 import { createConfig, http } from "wagmi";
 import { defineChain } from "viem";
 import { anvil } from "viem/chains";
@@ -14,15 +14,18 @@ export const appChain =
   chainId === 31337 ? defineChain({ ...anvil, rpcUrls: { default: { http: [rpc] } } }) : defineChain({ ...aevum, rpcUrls: { default: { http: [rpc] } } });
 
 /**
- * Wallets: any EVM wallet works once Aevum is added (MetaMask, Rabby, Coinbase Wallet, WalletConnect for mobile).
+ * Wallets: any EVM wallet works once Aevum is added (MetaMask, Rabby and other extensions, WalletConnect for mobile).
  * Transactions are sent as legacy (type 0), as Aevum expects.
  */
 const projectId = process.env.NEXT_PUBLIC_WC_PROJECT_ID || "00000000000000000000000000000000";
 const connectors = connectorsForWallets(
   [
-    // "Browser Wallet" picks up any injected or EIP-6963 wallet (MetaMask, Rabby, OKX, Brave, ...).
+    // Installed wallets (MetaMask, Rabby, OKX, Brave, ...) are found through EIP-6963 and connect through the
+    // extension directly. MetaMask's SDK connector is left out on purpose: on a slow network it took ~15 s to
+    // reconnect after a reload, and every action in that window failed with "connect a wallet".
+    // Coinbase Wallet's SDK is left out too: it phones home to Coinbase analytics on every page load.
     { groupName: "Installed", wallets: [injectedWallet] },
-    { groupName: "Popular", wallets: [metaMaskWallet, rabbyWallet, coinbaseWallet, walletConnectWallet] },
+    { groupName: "Popular", wallets: [rabbyWallet, walletConnectWallet] },
   ],
   { appName: "Quaestor", projectId },
 );
