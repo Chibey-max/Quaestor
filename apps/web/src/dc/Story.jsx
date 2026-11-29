@@ -27,7 +27,8 @@ class Component extends DCLogic {
             this._tgt = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 0;
             if (r.bottom < -200 || r.top > window.innerHeight + 200) { this._raf = requestAnimationFrame(tick); return; }
           }
-          this._cur += (this._tgt - this._cur) * (this._rm ? 1 : 0.09);
+          // Lenis already smooths the scroll; a light follow here keeps the bot in step without lag.
+          this._cur += (this._tgt - this._cur) * (this._rm ? 1 : 0.22);
         } else {
           const dt = now - (this._last || now); this._last = now;
           if (!this._rm) this._acc += dt;
@@ -46,7 +47,8 @@ class Component extends DCLogic {
     const st = this.state || {};
     if (st.scroll && this._pin && this._stage) {
       const r = this._pin.getBoundingClientRect(); const span = r.height - this._stage.offsetHeight;
-      window.scrollTo({ top: window.scrollY + r.top + span * to, behavior: this._rm ? 'auto' : 'smooth' });
+      const top = window.scrollY + r.top + span * to;
+      if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.4 }); else window.scrollTo({ top, behavior: this._rm ? 'auto' : 'smooth' });
     } else { this._acc = to * 36000; }
   }
   renderVals() {
@@ -57,7 +59,7 @@ class Component extends DCLogic {
     const dark = (this.props.theme || 'light') === 'dark';
     const cl = (x) => Math.max(0, Math.min(1, x));
     const win = (a, b, f) => Math.min(cl((p - a) / f), cl((b - p) / f));
-    const segs = [[-1, 0.115, 0.03], [0.13, 0.30, 0.03], [0.32, 0.485, 0.03], [0.50, 0.68, 0.03], [0.70, 0.83, 0.03], [0.85, 2, 0.035]];
+    const segs = [[-1, 0.115, 0.018], [0.13, 0.30, 0.018], [0.32, 0.485, 0.018], [0.50, 0.68, 0.018], [0.70, 0.83, 0.018], [0.85, 2, 0.02]];
     const o = {};
     segs.forEach((s, i) => { const v = win(s[0], s[1], s[2]); const dir = p < (s[0] + s[1]) / 2 ? 1 : -1; o['o' + i] = v.toFixed(3); o['y' + i] = (dir * (1 - v) * 36).toFixed(1); o['pe' + i] = v > 0.5 ? 'auto' : 'none'; });
     const lp = (i) => cl((p - segs[i][0]) / (segs[i][1] - segs[i][0]));
@@ -75,15 +77,16 @@ class Component extends DCLogic {
     o.vSteps = VSTEPS.map((s, i) => { const done = i < vd || (vd >= 6 && i === 6); return { t: s[0], d: i <= vd ? s[1] : '', bg: done ? 'var(--accF)' : 'transparent', bd: done ? 'var(--accF)' : (i === vd ? 'var(--amberF)' : 'var(--line2)'), ck: done ? '1' : '0', fg: i <= vd ? 'var(--ink)' : 'var(--lab)' }; });
     o.vChip = vd >= 5 ? 'CRITICAL' : 'SCANNING'; o.vChipC = vd >= 5 ? 'blk' : 'rev';
     const la = lp(3);
-    o.aLines = ALINES.map((l, i) => { const v = cl((la - 0.06 - i * 0.12) / 0.08); return { k: l[0], v: l[1], s: l[2], c: l[3], o: (0.1 + 0.9 * v).toFixed(2), x: ((1 - v) * 12).toFixed(1) }; });
+    o.aLines = ALINES.map((l, i) => { const v = cl((la - 0.06 - i * 0.12) / 0.08); return { k: l[0], v: l[1], s: l[2], c: l[3], o: v.toFixed(2), x: ((1 - v) * 12).toFixed(1) }; });
     o.aRecv = cl((la - 0.8) / 0.1).toFixed(2);
     const lh = lp(4);
     const hs = lh < 0.3 ? 0 : lh < 0.62 ? 1 : 2;
     const HS = [['01 · Authorize', 'Hold signed', '0.05 reserved'], ['02 · Deliver', 'Delivered', '402 → 200'], ['03 · Capture', 'Captured', '0.04 · 0.01 back']];
     o.hSteps = HS.map((s, i) => ({ n: s[0], t: s[1], v: s[2], bg: i === hs ? 'var(--card2)' : 'transparent', bd: i === hs ? (i === 2 ? 'var(--accF)' : 'var(--amberF)') : 'var(--line)', lc: i <= hs ? (i === 2 ? 'var(--acc)' : 'var(--amber)') : 'var(--lab)' }));
     o.hBar = hs === 2 ? '80' : '100'; o.hTxt = hs === 2 ? '0.04 / 0.05' : '0.05';
-    const lb = lp(5);
-    o.blastS = BLAST_S.map((b, i) => ({ k: b[0], v: b[1], o: (0.15 + 0.85 * cl((lb - i * 0.08) / 0.1)).toFixed(2) }));
+    // The last chapter's window runs to p = 2, so lp(5) never got past ~0.13 and most rows stayed hidden.
+    const lb = cl((p - 0.85) / 0.1);
+    o.blastS = BLAST_S.map((b, i) => ({ k: b[0], v: b[1], o: cl((lb - i * 0.12) / 0.25).toFixed(2) }));
     o.boxL = ch % 2 === 0 ? '51.5' : '2.5';
     o.dialR = (p * 540).toFixed(1); o.dialArc = (1056 * (1 - cl(p / 0.95))).toFixed(1);
     o.hudTier = tier >= 0 ? TN[tier] : (ch === 0 ? 'T0 PROBATION' : 'T2 TRUSTED');
@@ -96,7 +99,8 @@ class Component extends DCLogic {
     o.cueO = (1 - cl(p / 0.05)).toFixed(2);
     o.live = ch === 0 ? 'Introduction' : 'Chapter ' + RAIL[ch - 1][0] + ', ' + RAIL[ch - 1][1];
     const scroll = !!st.scroll && fixedP == null;
-    o.pinH = scroll ? '720vh' : '900px'; o.stageH = scroll ? '100vh' : '900px';
+    // Phones get a shorter scroll: the data cards are hidden there, so each chapter needs less room.
+    o.pinH = scroll ? (st.narrow ? '480vh' : '640vh') : '900px'; o.stageH = scroll ? '100vh' : '900px';
     o.pose = pose; o.tier = tier; o.theme = dark ? 'dark' : 'light'; o.tc = dark ? 'dark' : '';
     o.setRoot = this._refs.r; o.setPin = this._refs.p; o.setStage = this._refs.s;
     return o;
