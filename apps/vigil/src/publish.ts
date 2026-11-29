@@ -34,9 +34,12 @@ export async function publishRating(scanner: TxSender, d: Deployment, r: Pipelin
     }));
   }
   const ev = decodeLogs(receipt.logs);
+  // Use the code hash the registry actually stored: recordAddress reads EXTCODEHASH on-chain, and on Aevum
+  // that differs from keccak256(runtime code) computed off-chain, so capturing with ours failed with NotRated.
+  const onchain = ev.find((e) => e.name === "Rated" || e.name === "DowngradeProposed")?.args?.codehash as Hex | undefined;
   return {
     txRating: receipt.transactionHash,
-    codehash: r.fetched.codehash as Hex,
+    codehash: onchain ?? (r.fetched.codehash as Hex),
     downgradePending: ev.some((e) => e.name === "DowngradeProposed"),
   };
 }
