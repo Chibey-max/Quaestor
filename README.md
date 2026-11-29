@@ -139,7 +139,7 @@ Vigil rates a contract Low, Medium, High or Critical for 0.05 tUSD8, writes the 
 
 ## Agents and MCP
 
-Scout is one real LLM agent (any OpenAI-compatible API: Grok via xAI, or a model on Groq) using six Quaestor tools plus `shop_buy`. The same tools ship as an MCP server. Without an LLM key Scout runs the same plan scripted, so the demo never depends on a model being up.
+Scout is one real LLM agent (Groq, through its OpenAI-compatible API) using six Quaestor tools plus `shop_buy`. The same tools ship as an MCP server. Without an LLM key Scout runs the same plan scripted, so the demo never depends on a model being up.
 
 ```json
 {
