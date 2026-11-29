@@ -5,6 +5,9 @@ import { DCLogic } from "@/dc/runtime";
 
 import "./Bot.css";
 
+/** The self-hosted mono font (next/font hashes the family name), for text drawn on the bot's face. */
+const monoFont = () => { try { return getComputedStyle(document.documentElement).getPropertyValue('--f-mono').trim() || "'Geist Mono', monospace"; } catch (e) { return "'Geist Mono', monospace"; } };
+
 function createQuaestorBot(THREE, canvas, opts) {
   opts = opts || {};
   const PRESETS = {
@@ -164,7 +167,8 @@ function createQuaestorBot(THREE, canvas, opts) {
   const tipLight = new THREE.PointLight(ACC.clone(), 0.0, 2); tipLight.position.copy(tip.position); head.add(tipLight);
 
   // ---------- face drawing ----------
-  const COL = { ok: '#5ff2dc', review: '#ffc55c', block: '#ff5a45', frozen: '#9cc8ff' };
+  // The calm face glows in the agent's own colour (a lighter tint of the accent).
+  const COL = { ok: '#' + ACC.clone().lerp(new THREE.Color('#ffffff'), 0.38).getHexString(), review: '#ffc55c', block: '#ff5a45', frozen: '#9cc8ff' };
   let blinkT = 2.5, blink = 0;
   function rr(x, y, w, h, r) { fx.beginPath(); fx.moveTo(x + r, y); fx.arcTo(x + w, y, x + w, y + h, r); fx.arcTo(x + w, y + h, x, y + h, r); fx.arcTo(x, y + h, x, y, r); fx.arcTo(x, y, x + w, y, r); fx.closePath(); }
   function drawFace(mode, col, t, lx, ly, tier) {
@@ -199,7 +203,7 @@ function createQuaestorBot(THREE, canvas, opts) {
       fx.lineWidth = 26;
       fx.beginPath(); fx.arc(ox - 64, oy - 20, 40, Math.PI * 0.15, Math.PI * 0.85); fx.stroke();
       fx.beginPath(); fx.arc(ox + 64, oy - 20, 40, Math.PI * 0.15, Math.PI * 0.85); fx.stroke();
-      fx.globalAlpha = 0.8; fx.font = '600 44px Geist Mono, monospace'; fx.textAlign = 'center'; fx.fillText('-1', 256, 360);
+      fx.globalAlpha = 0.8; fx.font = '600 44px ' + monoFont(); fx.textAlign = 'center'; fx.fillText('-1', 256, 360);
     } else if (mode === 'check') {
       fx.lineWidth = 34;
       fx.beginPath(); fx.moveTo(170, 262); fx.lineTo(232, 322); fx.lineTo(350, 196); fx.stroke();
@@ -210,9 +214,9 @@ function createQuaestorBot(THREE, canvas, opts) {
       const pulse = 0.5 + 0.5 * Math.sin(t * 4);
       fx.globalAlpha = 0.4 + 0.6 * pulse; fx.beginPath(); fx.arc(256, 296, 15, 0, Math.PI * 2); fx.fill();
     } else if (mode === 'tier') {
-      fx.font = '600 168px Geist Mono, monospace'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+      fx.font = '600 168px ' + monoFont(); fx.textAlign = 'center'; fx.textBaseline = 'middle';
       fx.fillText(String(tier), 256, 262);
-      fx.globalAlpha = 0.7; fx.font = '600 34px Geist Mono, monospace'; fx.fillText('TIER', 256, 150);
+      fx.globalAlpha = 0.7; fx.font = '600 34px ' + monoFont(); fx.fillText('TIER', 256, 150);
       fx.globalAlpha = 1;
       fx.lineWidth = 14; fx.beginPath(); fx.moveTo(206, 372); fx.lineTo(256, 340); fx.lineTo(306, 372); fx.stroke();
     } else if (mode === 'frozen') {
