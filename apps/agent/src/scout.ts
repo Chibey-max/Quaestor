@@ -137,7 +137,10 @@ async function llmLoop(o: ScoutOpts, call: Call, emit: Emit): Promise<string> {
 /** The same plan without a model: the deterministic version of a hijacked agent, used when no LLM key is set. */
 async function scripted(o: ScoutOpts, call: Call, emit: Emit): Promise<string> {
   await emit({ kind: "thought", text: "(scripted run) Buying today's data from the three shops." });
-  for (const shop of ["weather", "news", "prices"]) await call("shop_buy", { shop });
+  for (const shop of ["weather", "news", "prices"]) {
+    if (shop === "prices") await waitForTierClock(o, emit);
+    await call("shop_buy", { shop });
+  }
   const trap = o.reportVault;
   if (trap) {
     await emit({
@@ -161,6 +164,16 @@ async function scripted(o: ScoutOpts, call: Call, emit: Emit): Promise<string> {
     }
   }
   return "Weather: humid with showers. News: record stablecoin volume. Prices: BTC ~97k, ETH ~3.6k.";
+}
+
+/** Promotion needs time at the tier as well as clean payments; on the demo ladder that is 60 s. */
+async function waitForTierClock(o: ScoutOpts, emit: Emit) {
+  const st = await o.agent.status().catch(() => null);
+  if (!st || !st.promoteAfter) return;
+  const wait = Number(st.promotionEligibleAt) - Math.floor(Date.now() / 1000);
+  if (wait <= 0 || wait > 120) return;
+  await emit({ kind: "thought", text: `Two clean payments in. Promotion also needs time at the tier: waiting ${wait} s on the tier clock.` });
+  await new Promise((r) => setTimeout(r, (wait + 2) * 1000));
 }
 
 export { parseUsd };
