@@ -1,6 +1,6 @@
 import "server-only";
 import type { Address } from "viem";
-import { getLogsChunked, quaestorVaultAbi, quaestorTreesAbi, vigilRegistryAbi, vigilCheckoutAbi, explorerTx } from "@quaestor/aevum";
+import { getLogsChunked, explorerTx } from "@quaestor/aevum";
 import { decodeLogs, jsonSafe } from "@quaestor/sdk";
 import { server } from "./env.ts";
 
@@ -15,13 +15,6 @@ export interface EventRow {
   logIndex: number;
 }
 
-const EVENTS = [vaultEvents(), ...eventsOf(vigilRegistryAbi), ...eventsOf(vigilCheckoutAbi), ...eventsOf(quaestorTreesAbi)];
-function eventsOf(abi: readonly { type: string }[]) {
-  return abi.filter((x) => x.type === "event");
-}
-function vaultEvents() {
-  return eventsOf(quaestorVaultAbi);
-}
 
 type Pg = { query: (q: string, v?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> };
 
@@ -78,7 +71,8 @@ class Indexer {
     const head = await client.getBlockNumber();
     if (head <= this.lastBlock) return;
     const addresses = [d.vault, d.vigilRegistry, d.vigilCheckout, ...(d.trees ? [d.trees] : [])] as Address[];
-    const logs = await getLogsChunked(client, { address: addresses, events: EVENTS as never, fromBlock: this.lastBlock + 1n, toBlock: head });
+    // Raw logs, decoded below: viem's typed `events` filter throws on mixed ABIs.
+    const logs = await getLogsChunked(client, { address: addresses, fromBlock: this.lastBlock + 1n, toBlock: head });
     const kind = (a: string): EventRow["contract"] =>
       a.toLowerCase() === d.vault.toLowerCase() ? "vault" : a.toLowerCase() === d.vigilRegistry.toLowerCase() ? "registry" : a.toLowerCase() === d.vigilCheckout.toLowerCase() ? "checkout" : d.trees && a.toLowerCase() === d.trees.toLowerCase() ? "trees" : "other";
     const fresh: EventRow[] = decodeLogs(logs).map((e) => ({
