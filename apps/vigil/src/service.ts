@@ -1,5 +1,5 @@
 import { keccak256, toBytes, toHex, isAddress, type Address, type Hex, type PublicClient } from "viem";
-import { getLogsChunked, vigilRegistryAbi, severityName, flagNames, shortError, type Deployment, type TxSender } from "@quaestor/aevum";
+import { getLogsChunked, severityName, flagNames, shortError, type Deployment, type TxSender } from "@quaestor/aevum";
 import { decodeLogs } from "@quaestor/sdk";
 import { runPipeline, canonicalJson, type Report, type ScanInput, type Stage, type PipelineResult } from "./pipeline/index.ts";
 import type { LlmConfig } from "./pipeline/llm.ts";
@@ -275,7 +275,6 @@ export class VigilService {
     if (from <= head) {
       const logs = await getLogsChunked(this.deps.client, {
         address: d.vigilRegistry,
-        events: vigilRegistryAbi.filter((x) => x.type === "event") as never,
         fromBlock: from,
         toBlock: head,
       });
