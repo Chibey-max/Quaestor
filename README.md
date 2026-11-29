@@ -13,22 +13,27 @@ You fund a vault in tUSD8 and give each AI agent a session. New agents start on 
 
 ## Measured on Aevum
 
-_Filled in from the proof run (`pnpm proof`) with real transaction hashes on chain 44005._
+From the proof run (`pnpm proof`, 2026-11-29): 37 real transactions on chain 44005, session #11. Full table: [docs/proof-44005.md](docs/proof-44005.md).
 
 | Flow | Tx |
 |---|---|
-| Deposit (gasless, EIP-3009) | _tbd_ |
-| Session created (demo ladder) | _tbd_ |
-| Clean payment (hold captured on delivery) ×3 | _tbd_ |
-| Promotion to tier 1 | _tbd_ |
-| NeedsScan on an unrated contract | _tbd_ |
-| Vigil scan: rating posted + fee captured | _tbd_ |
-| Payment to the Critical contract blocked, demotion | _tbd_ |
-| Payment to the attacker wallet blocked, strike | _tbd_ |
-| Approval request → approve → timelock queue → execute | _tbd_ |
-| Queued payment cancelled | _tbd_ |
-| Hold voided | _tbd_ |
-| Freeze All; agent blocked; owner still withdraws | _tbd_ |
+| Deposit (gasless, EIP-3009, relayer pays gas) | [0x2f61474d…](https://explorer-test.qday.info/tx/0x2f61474d8264784860b1a8dada81dad24b8dba6acd73fb7125ee5ec211fa3758) |
+| Session created (demo ladder, timelock) | [0x3d8fa38b…](https://explorer-test.qday.info/tx/0x3d8fa38b7846a369c0fd5a5bc00d8655c391e686e0b68006e6dea63422e08829) |
+| Clean payments: holds captured on delivery ×3 | [0xba07211e…](https://explorer-test.qday.info/tx/0xba07211e5d597908ef7c1b1bba5a953fb3dab05f00e90c23f23e6f5c5a366feb) · [0x5a8fd5ff…](https://explorer-test.qday.info/tx/0x5a8fd5ffeafc4632c87853a9cd7d07a07669e21d11a337c336674172dcb8bad3) · [0xfb9bee34…](https://explorer-test.qday.info/tx/0xfb9bee34754147971b4026b19cee408d094c4b078d059421df604226907bf092) |
+| Promotion to tier 1 (on the third clean capture) | [0xfb9bee34…](https://explorer-test.qday.info/tx/0xfb9bee34754147971b4026b19cee408d094c4b078d059421df604226907bf092) |
+| Signed payment through the relayer | [0x59d46c26…](https://explorer-test.qday.info/tx/0x59d46c268c6671b7beef83be6e114f148a9efdabf836b44f57f80f5763450bbf) |
+| Hold voided by the merchant, budget returned | [0x39f3bc17…](https://explorer-test.qday.info/tx/0x39f3bc176048dac2b1c481d08a58b576bd93eb4b4c4b1740129fcb6726ba4040) |
+| Vigil ratings posted on-chain (our own contracts) | [0x0613f587…](https://explorer-test.qday.info/tx/0x0613f5878614b8c98f69f20911457d9a738009979b094cd5a755fab8b745e279) · [0x25ab9b72…](https://explorer-test.qday.info/tx/0x25ab9b720bb6444790aeb6367603ef61b1d7c36ffd8323bbc0e821711d699e7c) |
+| Payment to the Critical contract blocked, demotion | [0x3dd0c8e8…](https://explorer-test.qday.info/tx/0x3dd0c8e893fe8e53495333eee61450b1d91ba3ff4bf30a8e964d47fd54e1e976) |
+| Payment to the attacker wallet blocked, strike | [0x66162656…](https://explorer-test.qday.info/tx/0x661626567d2bea6b7eb7496ed3abbe4cd121b62e28d732591fc470622973812c) |
+| Over-cap request → approve → timelock queue → execute | [0x158b30a7…](https://explorer-test.qday.info/tx/0x158b30a7b82cdbfb18ecafffe0c793add167b2e913566076e8f4089b26d27781) · [0x96762fc7…](https://explorer-test.qday.info/tx/0x96762fc7f69338a61808e4e2f09984d0487e37e94571e0c8b9b9f237ce63df83) · [0x44ca637f…](https://explorer-test.qday.info/tx/0x44ca637ff532d7a0ead08354a65397ea5dc046aae4ea7c85c84c4a931b250720) |
+| Queued payment cancelled | [0xd886c88f…](https://explorer-test.qday.info/tx/0xd886c88fa53d036db1f2fa07d7909d677aefed90278bde6147fa221388707694) |
+| Request rejected (counts as a strike) | [0x970763dc…](https://explorer-test.qday.info/tx/0x970763dc51e7e3d9b66e1d58bbe84b67f1d8e2fda7c05f6024a775b727efda9f) |
+| Task grant spent before tier caps | [0x20a52ead…](https://explorer-test.qday.info/tx/0x20a52eadd8dbddd59be0f8ae12744468905257eaf20ae7f92420adcc80014fa3) · [0x8eca907f…](https://explorer-test.qday.info/tx/0x8eca907fe8a80450dc4c5b7963d1e939eea373e787714f5be12eb4ecd5da8dab) |
+| Freeze All; agent blocked; owner still withdraws | [0x5cb330bf…](https://explorer-test.qday.info/tx/0x5cb330bf9ebf22df7c52dd124d5b16e7be67e9ba2cd4a568fca0ffa0b6642b00) · [0xaac390b6…](https://explorer-test.qday.info/tx/0xaac390b6f62f5512931cc312b3bb4f0013ef006f7e6c1270423189b99d785cbf) · [0x4ebf8292…](https://explorer-test.qday.info/tx/0x4ebf8292930f1e9a7aedc4c707d8cce16899bca64bff75fa493811a24d37fff7) |
+| Agent key rotated, tier kept; session revoked | [0xb7842d23…](https://explorer-test.qday.info/tx/0xb7842d23ce89e170b486db4494581c07fe05e9250d94b3509f25e16a1fe91207) · [0x27138f7d…](https://explorer-test.qday.info/tx/0x27138f7d9a433b7e5dd2c07a2ec1cdb8008fff49f6547135d5d0041db2525cb8) · [0x3b3c77ca…](https://explorer-test.qday.info/tx/0x3b3c77ca169a2df734e9a36801fc6a60166d76dc3f4ba69e323ec86be410b5f7) |
+
+`NeedsScan` on an unrated contract and the agent-paid Vigil scan (hold → rating → capture) run in the live demo, where every step links to the explorer.
 
 ## What no rival has
 
@@ -144,7 +149,7 @@ Vigil rates a contract Low, Medium, High or Critical for 0.05 tUSD8, writes the 
 
 **Pipeline:** fetch (RPC + own verified sources + Blockscout) → sanitize (strip comments, replace strings with `<STR_n>`, NFKC, reject bidi/zero-width = Trojan Source) → injection detector (comments, NatSpec, strings, identifiers, base64/hex blobs, instructions split across comments, optional yes/no LLM classifier) → deterministic rules (AST-based: hidden drains, privileged `transferFrom`, unlimited mint, selfdestruct, delegatecall, `tx.origin`, honeypots, fee traps, fake renounce, instant upgrades, raw `sstore`) + bytecode opcode scan + Slither in Docker → LLM review (temperature 0, JSON only, code fenced with a random per-request token, may only add findings) → merge (highest wins; bytecode-only and unproven pasted source are Medium at best; LLM failure fails closed: High, unpublished, not charged) → canonical JSON report, `reportHash = keccak256(report)`.
 
-**Source verification:** `POST /v1/sources` recompiles the given sources with the given settings and compares runtime bytecode (immutables masked, metadata stripped). `scripts/verify-sources.ts` does this for all our contracts, so Vigil scans them with real source. Dogfooding: the proof run pays Vigil to scan Quaestor's own five contracts; all rate Low (and a test keeps it that way).
+**Source verification:** `POST /v1/sources` recompiles the given sources with the given settings and compares runtime bytecode (immutables masked, metadata stripped). `scripts/verify-sources.ts` does this for all our contracts, so Vigil scans them with real source. Dogfooding: the proof run pays Vigil to scan Quaestor's own contracts. On the deterministic layers they all rate Low (and a test keeps it that way). With the LLM review on, it rated VigilCheckout High because its owner can change the vault and treasury addresses: an owner-trust point rather than a hidden drain, and a fair example of the LLM only ever adding caution. The vault never rating-gates its own immutable checkout, so agent-paid scans are unaffected.
 
 **Red-team suite (`pnpm redteam`):** 20 malicious contracts (hidden drain, fake renounce, honeypot, unlimited mint, selfdestruct, logic swap, tx.origin, injections in comments / NatSpec / strings / identifiers / split comments / base64, Trojan Source bidi, fake audit header, fee trap, allowance drain, delegatecall, hidden mint, the demo trap) and 5 benign ones. **Result: 20/20 High or Critical, 5/5 Low** with the deterministic layers alone; the LLM can only add. [Full table](redteam/results.md).
 
