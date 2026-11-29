@@ -21,7 +21,13 @@ async function main() {
     }
     await sleep(1000);
   }
-  const bundle = JSON.parse(readFileSync(new URL("./verify-bundle.json", import.meta.url), "utf8"));
+  // Small contracts first (the demo trap leads); VIGIL_BOOT_SKIP lists contracts too heavy to compile on a
+  // small instance (QuaestorTrees ran Render's free 512 MB instance out of memory).
+  const skip = new Set((process.env.VIGIL_BOOT_SKIP ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+  const order = ["ReportVault", "QuaestorLens", "VigilCheckout", "VigilRegistry", "QuaestorVault", "QuaestorTrees"];
+  const bundle = JSON.parse(readFileSync(new URL("./verify-bundle.json", import.meta.url), "utf8"))
+    .filter((b) => !skip.has(b.name))
+    .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
   for (const { name, body } of bundle) {
     try {
       const r = await fetch(`${base}/v1/sources`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
