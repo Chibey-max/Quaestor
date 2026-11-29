@@ -1,0 +1,84 @@
+.dc-Main .lp{container-type:inline-size;position:relative;width:100%;overflow-x:clip}
+.dc-Main .h1{font-size:clamp(50px,6.4cqw,108px)}
+.dc-Main .h2{font-size:clamp(38px,4.3cqw,70px)}
+.dc-Main .sec{position:relative;padding:150px 5.5%}
+.dc-Main .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.dc-Main .sh .h2{max-width:820px}
+.dc-Main .lanes{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr) 90px minmax(0,1.1fr);align-items:stretch}
+.dc-Main .node{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.dc-Main .wire{position:relative}
+.dc-Main .wire .ln{position:absolute;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 5px,transparent 5px 10px)}
+.dc-Main .pk{position:absolute;top:-4px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:var(--accF);box-shadow:0 0 0 4px var(--accSoft),0 0 14px var(--accF);animation:q-travel 2.8s cubic-bezier(.6,0,.4,1) infinite}
+.dc-Main .pk.am{background:var(--amberF);box-shadow:0 0 0 4px var(--amberSoft),0 0 14px var(--amberF)}
+.dc-Main .flow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.dc-Main .track{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dc-Main .track::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 5px,transparent 5px 10px)}
+.dc-Main .track .pk{top:50%;margin-top:-4.5px;animation-duration:5s}
+.dc-Main .tn{position:relative;z-index:1;padding:9px 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-family:var(--fm);font-size:12px;white-space:nowrap}
+.dc-Main .tn.end{background:var(--inv);color:var(--invInk);border-color:transparent}
+.dc-Main .sieve{position:relative;padding-left:56px}
+.dc-Main .sieve .sr{position:relative;height:56px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;border-top:1px solid var(--line);transition:opacity .5s,background .5s;padding-right:12px}
+.dc-Main .tok{position:absolute;left:0;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--inv);color:var(--invInk);transition:top .95s cubic-bezier(.7,0,.25,1),background .4s;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);z-index:2}
+.dc-Main .stairs{position:relative;height:300px}
+.dc-Main .stp{position:absolute;bottom:0;width:19%;border-radius:12px 12px 0 0;background:var(--card);border:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;justify-content:flex-start;padding:12px}
+.dc-Main .climber{position:absolute;left:4%;bottom:44px;width:46px;height:46px;animation:q-climb 9s cubic-bezier(.6,0,.3,1) infinite;--s1x:calc(var(--sw) * 1);--s1y:-44px;--s2x:calc(var(--sw) * 2);--s2y:-88px;--s3x:calc(var(--sw) * 3);--s3y:-132px;--s4x:calc(var(--sw) * 4);--s4y:-176px}
+.dc-Main .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;perspective:900px}
+.dc-Main .tile{min-height:84px;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;opacity:0}
+.dc-Main .rv.in .tile{animation:q-flip .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl)}
+.dc-Main .term{background:#0C0C0E;color:#E6E6E8;border-radius:18px;border:1px solid rgba(255,255,255,.08);font-family:var(--fm);font-size:13px;overflow:hidden}
+.dc-Main .term .tl{display:flex;gap:14px;padding:6px 20px;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.dc-Main .rv.in .term .tl{opacity:1;transform:none}
+.dc-Main .band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.dc-Main .band>div{background:var(--card);padding:30px 28px}
+.dc-Main .bignum{font-family:var(--fd);font-size:clamp(48px,5cqw,76px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.dc-Main .rings{position:relative;width:100%;max-width:460px;aspect-ratio:1}
+.dc-Main .bi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;width:100%;text-align:left;padding:16px 14px;border:0;border-top:1px solid var(--line);background:transparent;cursor:pointer;font:inherit;color:inherit;border-radius:0;transition:background .3s}
+.dc-Main .bi:hover,.dc-Main .bi:focus-visible{background:var(--card)}
+.dc-Main .cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dc-Main .road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding-top:34px}
+.dc-Main .road::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line2);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.7,0,.25,1)}
+.dc-Main .rv.in .road::before{transform:scaleX(1)}
+.dc-Main .road .rd{position:relative}
+.dc-Main .road .rd::before{content:"";position:absolute;left:0;top:-31px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line2)}
+.dc-Main .road .rd.now::before{background:var(--accF);border-color:var(--accF);box-shadow:0 0 0 5px var(--accSoft)}
+.dc-Main .twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.dc-Main .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dc-Main .feat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.dc-Main .feat .f1,.dc-Main .feat .f2{grid-column:span 3}
+.dc-Main .feat .f3,.dc-Main .feat .f4,.dc-Main .feat .f5{grid-column:span 2}
+.dc-Main .cmp{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;align-items:center}
+.dc-Main .cmp>div{padding:14px 18px;border-top:1px solid var(--line)}
+.dc-Main .eye{transform-origin:center;transform-box:fill-box;animation:q-blinkEye 4.2s infinite}
+.dc-Main .wordmark{font-family:var(--fd);font-weight:600;letter-spacing:-.06em;line-height:.8;font-size:23cqw;color:transparent;-webkit-text-stroke:1px var(--line2);white-space:nowrap;transition:color 1.4s ease}
+.dc-Main .rv.in .wordmark{color:var(--grid2)}
+.dc-Main .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+@container (max-width: 1100px){.dc-Main .lanes{grid-template-columns:minmax(0,1fr);gap:14px}
+.dc-Main .wire{height:44px}
+.dc-Main .wire .ln{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto!important;background:repeating-linear-gradient(180deg,var(--line2) 0 5px,transparent 5px 10px)}
+.dc-Main .wire .pk{display:none}
+.dc-Main .cons,.dc-Main .three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dc-Main .road{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+.dc-Main .feat .f1,.dc-Main .feat .f2,.dc-Main .feat .f3,.dc-Main .feat .f4,.dc-Main .feat .f5{grid-column:span 3}}
+@container (max-width: 760px){.dc-Main .h1{font-size:clamp(42px,12cqw,64px)}
+.dc-Main .h2{font-size:clamp(32px,9.5cqw,48px)}
+.dc-Main .hideS{display:none!important}
+.dc-Main .sec{padding:96px 6%}
+.dc-Main .sh{margin-bottom:40px}
+.dc-Main .flow{grid-template-columns:minmax(0,1fr);gap:14px}
+.dc-Main .track{overflow-x:auto;padding:6px 0}
+.dc-Main .twocol{grid-template-columns:minmax(0,1fr);gap:40px}
+.dc-Main .cons,.dc-Main .three,.dc-Main .band{grid-template-columns:minmax(0,1fr)}
+.dc-Main .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dc-Main .road{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:28px}
+.dc-Main .road::before{left:4px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+.dc-Main .rv.in .road::before{transform:scaleY(1)}
+.dc-Main .road .rd::before{left:-29px;top:4px}
+.dc-Main .feat{grid-template-columns:minmax(0,1fr)}
+.dc-Main .feat .f1,.dc-Main .feat .f2,.dc-Main .feat .f3,.dc-Main .feat .f4,.dc-Main .feat .f5{grid-column:span 1}
+.dc-Main .foot{grid-template-columns:1fr 1fr}
+.dc-Main .sieve{padding-left:46px}
+.dc-Main .sieve .sr{height:auto;min-height:56px;grid-template-columns:28px minmax(0,1fr);padding:10px 0}
+.dc-Main .sieve .sr .chip{grid-column:2;justify-self:start}
+.dc-Main .cmp{font-size:13px}}
+@container (max-width: 760px){.dc-Main .tok{display:none}}
+.dc-Main .lp{container-type:inline-size;position:relative;width:100%;overflow-x:clip}
