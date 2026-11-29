@@ -10,7 +10,9 @@ RUN python3 -m venv /opt/slither && /opt/slither/bin/pip install --no-cache-dir 
  && apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* \
  && curl -fsSL -o /usr/local/bin/solc https://github.com/ethereum/solidity/releases/download/v0.8.24/solc-static-linux \
  && chmod +x /usr/local/bin/solc && solc --version
-ENV PATH="/opt/slither/bin:${PATH}" SLITHER_ENABLED=true NODE_ENV=production
+# Native solc for verification too: it runs in a child process, so a long compile never blocks the server
+# (on a 0.1-CPU instance solc-js blocked health checks long enough to get the instance restarted).
+ENV PATH="/opt/slither/bin:${PATH}" SLITHER_ENABLED=true NODE_ENV=production SOLC_PATH=/usr/local/bin/solc
 
 RUN corepack enable && corepack prepare pnpm@10.12.1 --activate
 WORKDIR /app
