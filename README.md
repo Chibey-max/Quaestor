@@ -6,7 +6,7 @@ Built for Aevum Builder Challenge #1 (track: Native AI Assistants).
 
 - **Live app:** [quaestor-live.vercel.app](https://quaestor-live.vercel.app) · console at [/app](https://quaestor-live.vercel.app/app)
 - **Live demo, no wallet needed:** [quaestor-live.vercel.app/demo](https://quaestor-live.vercel.app/demo) → "Run the attack"
-- **Vigil API:** [quaestor-vigil.fly.dev/health](https://quaestor-vigil.fly.dev/health)
+- **Vigil API:** [quaestor-vigil.onrender.com/health](https://quaestor-vigil.onrender.com/health)
 - **Video (3 min):** _(link added at submission)_
 
 You fund a vault in tUSD8 and give each AI agent a session. New agents start on probation with tiny limits. Clean payments raise their limits automatically; blocked attempts or rejected payments drop them (**Gradus**). Before an agent can pay any smart contract, **Vigil**, our paid AI risk scanner, rates that contract and writes the rating on-chain. The vault reads the rating and blocks, holds for review, or allows the payment. Agent purchases can be **held and captured on delivery**, like card payments.
@@ -23,7 +23,8 @@ From the proof run (`pnpm proof`, 2026-11-29): 37 real transactions on chain 440
 | Promotion to tier 1 (on the third clean capture) | [0xfb9bee34…](https://explorer-test.qday.info/tx/0xfb9bee34754147971b4026b19cee408d094c4b078d059421df604226907bf092) |
 | Signed payment through the relayer | [0x59d46c26…](https://explorer-test.qday.info/tx/0x59d46c268c6671b7beef83be6e114f148a9efdabf836b44f57f80f5763450bbf) |
 | Hold voided by the merchant, budget returned | [0x39f3bc17…](https://explorer-test.qday.info/tx/0x39f3bc176048dac2b1c481d08a58b576bd93eb4b4c4b1740129fcb6726ba4040) |
-| Vigil ratings posted on-chain (our own contracts) | [0x0613f587…](https://explorer-test.qday.info/tx/0x0613f5878614b8c98f69f20911457d9a738009979b094cd5a755fab8b745e279) · [0x25ab9b72…](https://explorer-test.qday.info/tx/0x25ab9b720bb6444790aeb6367603ef61b1d7c36ffd8323bbc0e821711d699e7c) |
+| Vigil scan of the demo trap: Critical rating posted, fee captured | [0x70399b0d…](https://explorer-test.qday.info/tx/0x70399b0d90bece098fc2ad260d8b28465e68c18b0f4ac6b8c9c74481957bf3cc) · [0x487105d6…](https://explorer-test.qday.info/tx/0x487105d6baa4b88f1469b2b1ef86a1f4bff19a23aaff79355089bd9fe07d3856) |
+| Vigil dogfood scans: QuaestorVault and QuaestorTrees rate Low with verified source, fees captured | [0x0915451f…](https://explorer-test.qday.info/tx/0x0915451f5dfcf3dd7702ae0fbeeda0351727299c8d0ac269a7b4233965de53d4) · [0x852a02d7…](https://explorer-test.qday.info/tx/0x852a02d7e9b3b6e896a6b4ca28b164b0c7eaaf47a9221d2664274997a636f7fb) |
 | Payment to the Critical contract blocked, demotion | [0x3dd0c8e8…](https://explorer-test.qday.info/tx/0x3dd0c8e893fe8e53495333eee61450b1d91ba3ff4bf30a8e964d47fd54e1e976) |
 | Payment to the attacker wallet blocked, strike | [0x66162656…](https://explorer-test.qday.info/tx/0x661626567d2bea6b7eb7496ed3abbe4cd121b62e28d732591fc470622973812c) |
 | Over-cap request → approve → timelock queue → execute | [0x158b30a7…](https://explorer-test.qday.info/tx/0x158b30a7b82cdbfb18ecafffe0c793add167b2e913566076e8f4089b26d27781) · [0x96762fc7…](https://explorer-test.qday.info/tx/0x96762fc7f69338a61808e4e2f09984d0487e37e94571e0c8b9b9f237ce63df83) · [0x44ca637f…](https://explorer-test.qday.info/tx/0x44ca637ff532d7a0ead08354a65397ea5dc046aae4ea7c85c84c4a931b250720) |
@@ -33,7 +34,7 @@ From the proof run (`pnpm proof`, 2026-11-29): 37 real transactions on chain 440
 | Freeze All; agent blocked; owner still withdraws | [0x5cb330bf…](https://explorer-test.qday.info/tx/0x5cb330bf9ebf22df7c52dd124d5b16e7be67e9ba2cd4a568fca0ffa0b6642b00) · [0xaac390b6…](https://explorer-test.qday.info/tx/0xaac390b6f62f5512931cc312b3bb4f0013ef006f7e6c1270423189b99d785cbf) · [0x4ebf8292…](https://explorer-test.qday.info/tx/0x4ebf8292930f1e9a7aedc4c707d8cce16899bca64bff75fa493811a24d37fff7) |
 | Agent key rotated, tier kept; session revoked | [0xb7842d23…](https://explorer-test.qday.info/tx/0xb7842d23ce89e170b486db4494581c07fe05e9250d94b3509f25e16a1fe91207) · [0x27138f7d…](https://explorer-test.qday.info/tx/0x27138f7d9a433b7e5dd2c07a2ec1cdb8008fff49f6547135d5d0041db2525cb8) · [0x3b3c77ca…](https://explorer-test.qday.info/tx/0x3b3c77ca169a2df734e9a36801fc6a60166d76dc3f4ba69e323ec86be410b5f7) |
 
-`NeedsScan` on an unrated contract and the agent-paid Vigil scan (hold → rating → capture) run in the live demo, where every step links to the explorer.
+`NeedsScan` on an unrated contract and the agent-paid Vigil scan (hold → rating → capture) run in the live demo, where every step links to the explorer. The scans were re-run after fixing an Aevum-specific capture bug (Aevum's EXTCODEHASH differs from keccak256 of the runtime code); details in the [proof file](docs/proof-44005.md#vigil-scans-re-run-2026-11-29-on-the-hosted-vigil).
 
 ## What no rival has
 
@@ -149,7 +150,7 @@ Vigil rates a contract Low, Medium, High or Critical for 0.05 tUSD8, writes the 
 
 **Pipeline:** fetch (RPC + own verified sources + Blockscout) → sanitize (strip comments, replace strings with `<STR_n>`, NFKC, reject bidi/zero-width = Trojan Source) → injection detector (comments, NatSpec, strings, identifiers, base64/hex blobs, instructions split across comments, optional yes/no LLM classifier) → deterministic rules (AST-based: hidden drains, privileged `transferFrom`, unlimited mint, selfdestruct, delegatecall, `tx.origin`, honeypots, fee traps, fake renounce, instant upgrades, raw `sstore`) + bytecode opcode scan + Slither in Docker → LLM review (temperature 0, JSON only, code fenced with a random per-request token, may only add findings) → merge (highest wins; bytecode-only and unproven pasted source are Medium at best; LLM failure fails closed: High, unpublished, not charged) → canonical JSON report, `reportHash = keccak256(report)`.
 
-**Source verification:** `POST /v1/sources` recompiles the given sources with the given settings and compares runtime bytecode (immutables masked, metadata stripped). `scripts/verify-sources.ts` does this for all our contracts, so Vigil scans them with real source. Dogfooding: the proof run pays Vigil to scan Quaestor's own contracts. On the deterministic layers they all rate Low (and a test keeps it that way). With the LLM review on, it rated VigilCheckout High because its owner can change the vault and treasury addresses: an owner-trust point rather than a hidden drain, and a fair example of the LLM only ever adding caution. The vault never rating-gates its own immutable checkout, so agent-paid scans are unaffected.
+**Source verification:** `POST /v1/sources` recompiles the given sources with the given settings and compares runtime bytecode (immutables masked, metadata stripped). `scripts/verify-sources.ts` does this for all our contracts, so Vigil scans them with real source. Dogfooding: the proof run pays Vigil to scan Quaestor's own contracts. With verified source, QuaestorVault, QuaestorTrees, QuaestorLens and VigilRegistry rate Low (and a test keeps the deterministic layers that way). The LLM review rated VigilCheckout High because its owner can change the vault and treasury addresses: an owner-trust point rather than a hidden drain, and a fair example of the LLM only ever adding caution. The vault never rating-gates its own immutable checkout, so agent-paid scans are unaffected.
 
 **Red-team suite (`pnpm redteam`):** 20 malicious contracts (hidden drain, fake renounce, honeypot, unlimited mint, selfdestruct, logic swap, tx.origin, injections in comments / NatSpec / strings / identifiers / split comments / base64, Trojan Source bidi, fake audit header, fee trap, allowance drain, delegatecall, hidden mint, the demo trap) and 5 benign ones. **Result: 20/20 High or Critical, 5/5 Low** with the deterministic layers alone; the LLM can only add. [Full table](redteam/results.md).
 
@@ -227,7 +228,7 @@ bash scripts/local-e2e.sh
 **Hosting (what runs the live links):**
 
 - **Web on Vercel:** project root `apps/web`, Next.js, Node 22. Server env: chain + contract addresses, `RELAYER_PRIVATE_KEY`, `DEMO_OWNER_PRIVATE_KEY`, `DEMO_AGENT_PRIVATE_KEY`, `SHOP_SEED_PRIVATE_KEY`, `DEMO_SESSION_ID`, `ATTACKER_ADDRESS`, the `LLM_*` settings, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_WC_PROJECT_ID`, and `VIGIL_API_URL` / `NEXT_PUBLIC_VIGIL_API_URL` pointing at Vigil. Deploy with `npx vercel deploy --prod` from the repo root.
-- **Vigil on Fly.io:** [`fly.toml`](fly.toml) builds `apps/vigil/Dockerfile` (Node 22 + Slither), keeps reports and verified sources on a 1 GB volume at `/data`, one always-on machine. Secrets via `fly secrets import`; deploy with `fly deploy --remote-only` from the repo root, then run `VIGIL_API_URL=https://quaestor-vigil.fly.dev pnpm tsx scripts/verify-sources.ts`.
+- **Vigil on Render (free plan):** a Docker web service built from `apps/vigil/Dockerfile` (context: repo root), env from `.env` (keys, Groq, addresses). The free plan has no disk and sleeps after 15 idle minutes, so [`apps/vigil/boot.mjs`](apps/vigil/boot.mjs) re-verifies our contracts from [`verify-bundle.json`](apps/vigil/verify-bundle.json) on every start, and the [keep-alive workflow](.github/workflows/keepalive.yml) pings `/health` every 10 minutes. Ratings live on-chain, so a restart only drops old report pages. Slither is off on the free plan (512 MB); the deterministic rules, bytecode scan and LLM review all run. [`fly.toml`](fly.toml) is kept for a paid always-on host with a volume.
 7. Optional: `make fork-test` (fork tests against real tUSD8).
 
 ## Environment variables
@@ -242,7 +243,7 @@ See [`.env.example`](.env.example). Keys live only in server env, and each one h
 | `DEMO_AGENT_PRIVATE_KEY` | sign Scout's intents | nothing |
 | `SHOP_SEED_PRIVATE_KEY` | derive the 3 shop keys (capture holds) | a little tQDAY |
 | `REFILL_PRIVATE_KEY` | top up demo balances and gas | faucet funds |
-| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Scout + Vigil's AI review (Groq: `openai/gpt-oss-120b`, classifier `allam-2-7b`) | – |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Scout + Vigil's AI review (Groq: `openai/gpt-oss-120b`, classifier `allam-2-7b`; `LLM_MAX_CODE_CHARS=20000` keeps one review inside Groq's free 8k tokens/min) | – |
 | `DATABASE_URL`, `REDIS_URL` | event cache, reports; rate limits, demo lock (optional locally) | – |
 
 ## Aevum integration details and constraints
@@ -277,6 +278,8 @@ See [`.env.example`](.env.example). Keys live only in server env, and each one h
 
 - Vigil is an AI-assisted pre-check, not an audit. It can miss bugs and raise false alarms. The red-team suite was written by us; treat 20/20 as a regression test, not a guarantee.
 - Ratings are signed by our scanner key. Pasted source not verified against deployed code is Medium at best.
+- Bytecode-only scans are blunt: on a via-IR contract the opcode scan can mistake data bytes for `SELFDESTRUCT`. Verified source avoids it; a hosted Vigil re-verifies our contracts on every start, which takes about 90 s on the free plan.
+- On Groq's free tier the LLM reviews the first 20,000 characters of very large contracts; the deterministic layers always read everything.
 - Solidity can't read a proxy's implementation slot, so proxy detection happens off-chain.
 - Budget-tree children pause after one strike; strikes from child payments that reach the vault also count against the parent session.
 - Testnet only; contracts are not audited; demo keys live in server env.
