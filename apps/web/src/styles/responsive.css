@@ -1,0 +1,270 @@
+/* ==========================================================================================
+   Quaestor · responsive layer
+   Phones (320–430), foldables (280 folded / ~700 open), tablets (768–1024), laptops (1280–1512).
+   Loaded after glass.css. Console: sidebar ≥ 900px, glass tab bar below.
+   ========================================================================================== */
+
+/* ---- icons used by the tab bar and sheet ---------------------------------------------------- */
+.q-ico { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.q-ico .f { fill: currentColor; stroke: none; opacity: 0; transition: opacity .3s; }
+.q-ico .d { fill: currentColor; stroke: none; }
+
+/* ---- premium buttons (all sizes) ------------------------------------------------------------- */
+.q .btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.q .btn-p:hover, .q a.btn-p:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), inset 0 -1px 0 rgba(0, 0, 0, .4), 0 14px 30px -12px rgba(15, 18, 24, .75), 0 0 0 4px rgba(20, 184, 166, .12); }
+.q .btn-a:hover, .q a.btn-a:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 0 rgba(0, 60, 52, .3), 0 16px 34px -12px rgba(20, 184, 166, 1), 0 0 0 4px rgba(20, 184, 166, .16); }
+.q .btn-d, .q a.btn-d { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+.q .btn svg { flex: none; }
+/* a soft sheen that slides across on hover (uses a gradient layer, not a pseudo-element) */
+.q .btn-p, .q .btn-a { background-size: 100% 100%; }
+@media (hover: hover) {
+  .q .btn-p:hover, .q .btn-a:hover { transform: translateY(-1px); }
+}
+
+.tb-mark, .q .ws { display: none; }
+.q-mnav-root { display: none; }
+
+/* ==========================================================================================
+   Console below 900px: tab bar + compact top bar
+   ========================================================================================== */
+@media (max-width: 899px) {
+  .q .app { display: block; }
+  .q .side { display: none !important; }
+  .q .main { min-height: 100vh; min-height: 100dvh; }
+
+  .q .topb {
+    flex-wrap: nowrap; gap: 6px;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  }
+  .q .topb .hide-m, .q .topb > .chip { display: none !important; }
+  .tb-mark { display: flex; flex: none; margin-right: 4px; }
+  .q .tb-title { flex: 1 1 auto; min-width: 0; }
+  .q .tb-title > span:last-child { font-size: 16.5px !important; font-weight: 600 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .q .topb .btn-i { width: 40px; min-height: 40px; }
+  .q .topb [data-wallet-btn] { min-height: 40px; padding: 0 14px; max-width: 120px; }
+  .q .topb .wl { display: none; }
+  .q .topb .ws { display: inline; }
+
+  /* status banners under the top bar */
+  .q .main > [role="status"] { padding: 12px 16px !important; gap: 10px !important; font-size: 13.5px; }
+  .q .main > [role="status"] .btn { margin-left: 0 !important; }
+
+  .q .pg { padding: 18px 14px calc(112px + env(safe-area-inset-bottom)); gap: 14px; }
+  .q .pg h1.h-l, .q .pg .h-l { font-size: clamp(32px, 9.5vw, 44px) !important; }
+  .q .pg > div:first-child { gap: 14px !important; }
+  .q .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .q .g2, .q .g3 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .q .stat { padding: 16px; gap: 8px; }
+  .q .stat .v { font-size: 28px; }
+  .q .stat > div:first-child { flex-wrap: wrap; gap: 6px; }
+  .q .stat .lab { font-size: 10px; letter-spacing: .12em; }
+  .q .card-h { padding: 14px 16px; flex-wrap: wrap; }
+
+  /* tables become stacked rows */
+  html .dc-App .scroll-x { -webkit-mask-image: none; mask-image: none; overflow: visible; animation: none; }
+  html .dc-App .tt, html .dc-App .tt .tbg { display: block; }
+  html .dc-App .tt .thg { display: none; }
+  html .dc-App .tt .tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  html .dc-App .tt .tbg .tr:last-child { border-bottom: 0; }
+  html .dc-App .tt .td { display: block; padding: 0; border: 0 !important; white-space: normal; }
+  html .dc-App .tt .td:first-child { flex: 1 1 100%; font-weight: 600; font-size: 15px; }
+  html .dc-App .tt .td:last-child:has(.btn) { margin-left: auto; }
+  .q .tbl th, .q .tbl td { padding: 12px; }
+
+  /* sheets instead of centred dialogs */
+  .q [role="dialog"][aria-modal="true"], .q .q-scrim, html .dc-App .vmodal { align-items: flex-end !important; padding: 0 !important; }
+  .q [role="dialog"][aria-modal="true"] > .card, .q .q-sheet, html .dc-App .vwin {
+    width: 100% !important; max-width: none !important; max-height: 92dvh !important; overflow: auto;
+    border-radius: 28px 28px 0 0 !important; padding-bottom: env(safe-area-inset-bottom);
+    animation: q-sheetup .45s cubic-bezier(.2, .9, .25, 1.05) both !important;
+  }
+  html .dc-App .vbot { min-height: 220px; }
+  html .dc-App .vcode { max-height: 38dvh; }
+  .q .q-wmenu { top: calc(60px + env(safe-area-inset-top)); left: 10px; right: 10px; width: auto; }
+
+  /* toasts sit above the tab bar */
+  .q [role="status"][aria-live="polite"] { bottom: calc(96px + env(safe-area-inset-bottom)) !important; right: 10px !important; left: 10px; width: auto !important; }
+
+  /* segmented controls fill the row instead of wrapping */
+  .q .pg .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .q .pg .seg button { padding: 0 6px; font-size: 13px; white-space: nowrap; }
+  /* rows of small action buttons become an even 2-up grid */
+  .q .pg div:has(> .btn-s + .btn-s):not(:has(> .btn-s + .btn-s + .btn-s + .btn-s + .btn-s)) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; }
+  .q .pg div:has(> .btn-s + .btn-s) > .btn-s { width: 100%; margin: 0 !important; }
+  .q-mnav-root { display: block; }
+}
+
+/* ---- tab bar -------------------------------------------------------------------------------- */
+.q .q-mnav {
+  position: fixed; z-index: 85; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+  max-width: 520px; margin: 0 auto; height: 68px; padding: 6px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-radius: 26px; background: var(--glass); border: 1px solid var(--gedge);
+  -webkit-backdrop-filter: blur(30px) saturate(210%); backdrop-filter: blur(30px) saturate(210%);
+  box-shadow: var(--gshadow-lg);
+}
+.q .q-mnav-ind {
+  position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5); border-radius: 20px;
+  background: var(--card2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 6px 16px -8px rgba(20, 184, 166, .6), 0 0 0 1px var(--gedge);
+  transition: transform .55s cubic-bezier(.3, 1.35, .45, 1);
+}
+:is(html.dark .q, .q.dark) .q-mnav-ind { background: rgba(255, 255, 255, .09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 6px 18px -8px rgba(45, 212, 191, .55); }
+.q .q-mtab {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 0; background: transparent; color: var(--lab); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font: 600 10.5px/1 var(--fb); letter-spacing: .01em; transition: color .3s;
+}
+.q .q-mtab[aria-current="page"] { color: var(--acc); }
+.q .q-mtab-i { position: relative; display: grid; place-items: center; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+.q .q-mtab:active .q-mtab-i { transform: scale(.84); }
+.q .q-mtab[aria-current="page"] .q-mtab-i { filter: drop-shadow(0 0 7px rgba(45, 212, 191, .6)); animation: q-pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.q .q-mtab[aria-current="page"] .q-ico .f { opacity: .2; }
+@keyframes q-pop { 0% { transform: scale(.78); } 60% { transform: scale(1.14); } 100% { transform: scale(1); } }
+.q .q-badge {
+  position: absolute; top: -6px; right: -11px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  display: grid; place-items: center; font: 700 10px/1 var(--fm); color: #3A2500;
+  background: linear-gradient(180deg, #FFC15C, #F5A524); box-shadow: 0 0 0 2px var(--card2), 0 4px 10px -2px rgba(245, 165, 36, .75);
+  animation: q-pop .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+/* ---- "More" sheet --------------------------------------------------------------------------- */
+.q .q-msheet-scrim { position: fixed; inset: 0; z-index: 84; display: flex; align-items: flex-end; background: var(--scrim); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%); animation: q-fadein .25s ease both; }
+.q .q-msheet {
+  width: 100%; padding: 10px 14px calc(96px + env(safe-area-inset-bottom));
+  border-radius: 30px 30px 0 0; background: var(--card2); border: 1px solid var(--gedge);
+  -webkit-backdrop-filter: blur(40px) saturate(200%); backdrop-filter: blur(40px) saturate(200%);
+  box-shadow: var(--gshadow-lg); animation: q-sheetup .48s cubic-bezier(.2, .9, .25, 1.04) both; transition: transform .3s cubic-bezier(.2, .9, .25, 1);
+}
+@keyframes q-sheetup { from { transform: translateY(100%); } to { transform: none; } }
+.q .q-grab { display: block; width: 40px; height: 5px; border-radius: 99px; background: var(--line2); margin: 2px auto 16px; }
+.q .q-mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 0 auto; }
+.q .q-mtile {
+  display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 14px 6px 12px; border-radius: 20px; cursor: pointer;
+  border: 1px solid var(--gedge); background: var(--gfill); box-shadow: var(--gshadow); color: var(--ink);
+  font: 600 12.5px/1.2 var(--fb); text-align: center; -webkit-tap-highlight-color: transparent;
+  animation: q-tilein .42s cubic-bezier(.2, .9, .3, 1.2) both; transition: transform .2s;
+}
+.q .q-mtile:active { transform: scale(.94); }
+.q .q-mtile-i { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; color: var(--acc); background: var(--accSoft); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55); }
+.q .q-mtile-i .q-ico .f { opacity: .2; }
+.q .q-mtile.on { border-color: var(--accF); box-shadow: 0 0 0 3px var(--accSoft), var(--gshadow); }
+@keyframes q-tilein { from { opacity: 0; transform: translateY(12px) scale(.95); } to { opacity: 1; transform: none; } }
+.q .q-mrow { margin: 12px auto 0; width: 100%; max-width: 520px; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; border-radius: 18px; border: 1px solid var(--gedge); background: var(--gfill); color: var(--ink); font: 600 14.5px var(--fb); cursor: pointer; }
+html.q-lock, html.q-lock body { overflow: hidden; }
+
+/* ==========================================================================================
+   Landing, demo, docs
+   ========================================================================================== */
+@media (max-width: 900px) {
+  .q .fnav { top: calc(10px + env(safe-area-inset-top)); width: calc(100% - 20px); padding: 6px 6px 6px 14px; }
+  .q .fnav .btn { min-height: 40px; }
+  .q .fnav .btn-i { width: 40px; }
+  .q .msheet { top: calc(76px + env(safe-area-inset-top)); left: 10px; right: 10px; border-radius: 26px; padding: 8px; animation: q-popin .3s cubic-bezier(.2, .9, .3, 1.1) both; }
+  .q .msheet a { min-height: 54px; font-size: 17px; font-weight: 600; border-radius: 16px; }
+  .q .msheet a + a { box-shadow: inset 0 1px 0 var(--line); }
+}
+
+@container (max-width: 760px) {
+  /* story: the chapter rail would sit on the hero buttons; the progress lives in the scroll itself */
+  html .dc-Story .rail { display: none !important; }
+  html .dc-Story .botbox { top: 62px !important; height: 25% !important; }
+  html .dc-Story .ov { top: calc(25% + 92px) !important; }
+  /* each chapter keeps its data card on phones, in a compact size */
+  html .dc-Story .ov .cardS { display: block !important; margin-top: 14px !important; max-width: none !important; }
+  html .dc-Story .ov .lab { margin-bottom: 10px !important; }
+  html .dc-Story .h2 { font-size: clamp(28px, 8.6cqw, 38px) !important; }
+  html .dc-Story .ch-p { font-size: 14.5px; margin-top: 8px; line-height: 1.45; }
+  html .dc-Story .ladder .row { padding: 6px 12px; font-size: 13px; grid-template-columns: 30px 1fr 52px 56px; }
+  html .dc-Story .step { padding: 4px 0; }
+  html .dc-Story .step span { font-size: 13px !important; }
+  html .dc-Story .log .ln { padding: 6px 12px; font-size: 11.5px; gap: 8px; }
+  html .dc-Story .log .ln .chip { height: 20px; font-size: 9.5px; padding: 0 7px; }
+  html .dc-Story .log .ln > span:first-child { width: 40px !important; }
+  html .dc-Story .log .disp { font-size: 30px !important; }
+  html .dc-Story .log > div:last-child { padding: 8px 12px !important; }
+  html .dc-Story .cardS[style*="padding"] { padding: 12px 14px !important; }
+  html .dc-Story .lede { font-size: 15.5px !important; }
+  html .dc-Story .ch-p { font-size: 15px; }
+
+  html .dc-Main .sec { padding: 72px 20px; }
+  html .dc-Main .h2 { font-size: clamp(32px, 10cqw, 46px); }
+  html .dc-Main .sh { gap: 18px; margin-bottom: 28px; }
+  html .dc-Main .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  html .dc-Main .tile { min-height: 58px; padding: 8px 9px; border-radius: 11px; font-size: 11.5px; line-height: 1.25; }
+  html .dc-Main .pband { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  html .dc-Main .pt { min-height: 0 !important; padding: 18px 16px 16px; gap: 8px; }
+  html .dc-Main .pv { font-size: clamp(38px, 12cqw, 52px) !important; }
+  html .dc-Main .pl { font-size: 13px; }
+  html .dc-Main .mcpx { padding: 6px; }
+  html .dc-Main .mcpx-r { min-height: 46px; padding: 0 10px; }
+  html .dc-Main .mcpx-f { flex-wrap: wrap; }
+  html .dc-Main .twocol { gap: 28px !important; }
+
+  /* button pairs sit side by side, equal width */
+  html .dc-Story .ov div:has(> .btn + .btn), html .dc-Main div:has(> .btn + .btn) { flex-wrap: nowrap !important; gap: 10px !important; }
+  html .dc-Story .ov div:has(> .btn + .btn) > .btn, html .dc-Main div:has(> .btn + .btn) > .btn { flex: 1 1 0; min-width: 0; padding: 0 14px; font-size: 14.5px; }
+
+  /* how it works: compact lanes */
+  html .dc-Main .lanes { gap: 8px !important; }
+  html .dc-Main .node { padding: 12px 14px; border-radius: 14px; gap: 2px; }
+  html .dc-Main .node .mono { font-size: 11px; }
+  html .dc-Main .wire { height: 22px !important; }
+
+  /* the MCP log already shows the tools */
+  html .dc-Main #mcp .ri > div:has(> .chip) { display: none !important; }
+}
+@container (max-width: 340px) {
+  html .dc-Story .ov div:has(> .btn + .btn), html .dc-Main div:has(> .btn + .btn) { flex-wrap: wrap !important; }
+  html .dc-Story .ov div:has(> .btn + .btn) > .btn, html .dc-Main div:has(> .btn + .btn) > .btn { flex: 1 1 100%; }
+  html .dc-Main .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html .dc-Main .pband { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* very narrow (folded phones, 280–340) */
+@media (max-width: 360px) {
+  .q .topb { padding-left: 8px; padding-right: 8px; }
+  .tb-mark { display: none; }
+  .q .q-mnav { left: 6px; right: 6px; height: 64px; }
+  .q .q-mtab-t { font-size: 9.5px; }
+  .q .q-mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .q .g4 { grid-template-columns: minmax(0, 1fr); }
+  .q .btn { padding: 0 16px; }
+}
+
+/* tablets and small laptops: tighter sidebar, roomier content */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .q .side { flex-basis: 220px; max-width: 228px; min-width: 210px; padding: 18px 10px; }
+  .q .pg { padding: 24px 22px; }
+  .q .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .q .topb { padding: 12px 22px; }
+  .q .topb label.hide-m { flex-basis: 220px !important; }
+}
+
+/* touch devices: bigger hit areas, no hover-only affordances */
+@media (hover: none) {
+  .q .btn-s { min-height: 40px; }
+  .q .side .it, .q .seg button { min-height: 44px; }
+  .q .lift:hover { transform: none; }
+}
+
+/* narrow navs on docs/demo: the CTA shrinks so nothing spills */
+@media (max-width: 430px) {
+  .q .fnav .fnr { gap: 6px; }
+  .q .fnav .fnr .btn-p { padding: 0 14px; font-size: 13.5px; }
+  .q .fnav .fnr .btn-p svg, .q .fnav .chip { display: none; }
+  .q .fnav > a span.chip, .q .fnav > a .lab { display: none; }
+}
+
+/* phone top bar: the brand, alive (eyes blink), instead of the page title */
+.tb-mark { align-items: center; gap: 9px; }
+.tb-mark .eye { transform-box: fill-box; transform-origin: center; animation: q-blinkEye 4.2s ease-in-out infinite; }
+.tb-mark .eye + .eye { animation-delay: .04s; }
+.tb-mark svg { filter: drop-shadow(0 4px 10px rgba(20, 184, 166, .35)); animation: q-float 5s ease-in-out infinite; }
+.tb-name { font-family: var(--fd); font-size: 20px; font-weight: 600; letter-spacing: -.045em; color: var(--ink); }
+@media (max-width: 899px) {
+  .q .tb-title { display: none !important; }
+  .q .topb .tb-mark { flex: 1 1 auto; min-width: 0; }
+}
+@media (max-width: 360px) { .tb-mark { display: flex !important; } .tb-name { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .tb-mark .eye, .tb-mark svg { animation: none; } }
