@@ -1,0 +1,30 @@
+# Keeps the hosted Vigil awake (Render's free web services sleep after 15 min without requests)
+# and checks that the live app answers. Runs every 10 minutes; also runnable by hand.
+name: keep-alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Override with the repo variable VIGIL_URL if Vigil moves.
+      VIGIL_URL: ${{ vars.VIGIL_URL || 'https://quaestor-vigil.onrender.com' }}
+      APP_URL: https://quaestor-live.vercel.app
+    steps:
+      - name: Wake Vigil and wait until healthy
+        run: |
+          test -n "$VIGIL_URL" || { echo "VIGIL_URL repo variable is not set"; exit 1; }
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 20 "$VIGIL_URL/health"; then echo; echo "Vigil is up"; exit 0; fi
+            echo "waiting for Vigil to wake ($i/30)"; sleep 20
+          done
+          echo "Vigil did not answer in 10 minutes"; exit 1
+      - name: Check the live app
+        run: curl -fsS --max-time 30 "$APP_URL/api/health" | head -c 300; echo
